@@ -1,0 +1,6 @@
+# Allowlist: ignore everything, then unignore intended files.
+*
+!.gitignore
+!README.md
+!runs/
+!runs/*.md
