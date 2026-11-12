@@ -4,3 +4,7 @@
 !README.md
 !runs/
 !runs/*.md
+!results/
+!results/*/
+!results/*/*.md
+!results/*/*.txt
