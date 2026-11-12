@@ -22,3 +22,13 @@ Keep this repo **private**: the trace files contain full prompts and model answe
 | real-1-qwen3-14b-awq | Qwen3-14B-AWQ (vLLM, thinking off) | 200 | 2026-11-11 |
 
 Run notes are in `runs/`. To fetch an archive: `gh release download <tag> --repo nicolevanderhoeven/gambit-data`.
+
+## Results
+
+The analysis of the real-1 runs (200 games each for Claude Haiku 4.5, gpt-5.4-mini, Claude Sonnet 5.5 and Claude Haiku 5.5) is in [`results/real-1/`](results/real-1/):
+
+- [`report.md`](results/real-1/report.md): findings, method, costs, caveats and recommendations.
+- [`clickhouse-results.txt`](results/real-1/clickhouse-results.txt): output of the SQL correlation queries.
+- [`stratified-auc.txt`](results/real-1/stratified-auc.txt), [`stratified-auc-per-move.txt`](results/real-1/stratified-auc-per-move.txt): blunder-prediction AUC with move number matched.
+
+In short: trace features predict blunders only for the models that think before answering (matched AUC 0.60 to 0.66); for Haiku 4.5 and gpt-5.4-mini they add nothing beyond move number.
