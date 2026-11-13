@@ -8,3 +8,8 @@
 !results/*/
 !results/*/*.md
 !results/*/*.txt
+!results/*/*.csv
+!results/*/code/
+!results/*/code/*
+!results/*/raw/
+!results/*/raw/*.gz
