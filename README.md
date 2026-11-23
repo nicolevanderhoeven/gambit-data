@@ -20,6 +20,10 @@ Keep this repo **private**: the trace files contain full prompts and model answe
 | real-1-claude-sonnet-5-5 | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | 200 | 2026-11-11/12 |
 | real-1-claude-haiku-5-5 | Claude Haiku 5.5 (`claude-haiku-5-5`) | 200 | 2026-11-11 |
 | real-1-qwen3-14b-awq | Qwen3-14B-AWQ (vLLM, thinking off) | 200 | 2026-11-11 |
+| real-2-claude-haiku-5-5 | Claude Haiku 5.5 (`claude-haiku-5-5`, native client, `--effort medium`, visible thinking captured) | 200 | 2026-11-22/23 |
+| real-2-gpt-5.4-mini | OpenAI `gpt-5.4-mini` (Responses client, `--effort low`, reasoning summaries captured) | 200 | 2026-11-23 |
+
+The real-2 archives (same layout) hold the first runs with model reasoning captured (`gen_ai.usage.reasoning.output_tokens` and the reasoning text). They hold the 200 games' spans only; logs and metrics are not included.
 
 Run notes are in `runs/`. To fetch an archive: `gh release download <tag> --repo nicolevanderhoeven/gambit-data`.
 
