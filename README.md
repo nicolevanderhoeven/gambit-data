@@ -3,7 +3,7 @@
 Run recordings for the Observability Gambit talk (Open Source Summit Japan, 7 Dec 2026).
 Code lives in the public repo sonalgaud12/Observability-Gambit; this repo holds only run data.
 
-**For the dataset itself, use the Hugging Face dataset: it is the canonical download and the one to cite.** It holds the `moves`, `games` and `positions` of the 14 real-1, real-2 and real-3 settings: <https://huggingface.co/datasets/OWNER/NAME> (placeholder until the upload). This repo holds the raw recordings it was built from, and the analysis.
+**For the dataset itself, use the Hugging Face dataset: it is the canonical download and the one to cite.** It holds the `moves`, `games` and `positions` of the 14 real-1, real-2 and real-3 settings: <https://huggingface.co/datasets/nicolevdh/observability-gambit> (proposed id; live once uploaded). This repo holds the raw recordings it was built from, and the analysis.
 
 Each run is a **release** with its archive attached. An archive holds:
 

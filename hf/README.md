@@ -52,7 +52,8 @@ The dataset was built to test one question: **can an agent's observability signa
 
 ## Dataset details
 
-- **Curated by:** Nicole van der Hoeven and Sonal Gaud
+- **Curated by:** Nicole van der Hoeven (Grafana Labs) and Sonal Gaud
+- **Funded by:** Grafana Labs (model API costs; see [Acknowledgements and funding](#acknowledgements-and-funding))
 - **Language(s):** English (model reply text); chess notation (FEN, SAN, UCI, PGN)
 - **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see `LICENSE`). Training on the model outputs is out of scope; see [Out-of-scope use](#out-of-scope-use).
 - **Code that produced the data:** https://github.com/sonalgaud12/Observability-Gambit (the Go harness `gambit`)
@@ -229,13 +230,21 @@ The CC BY 4.0 licence covers this compilation and the Stockfish-derived labels. 
 - **Qwen3-14B:** open weights under Apache 2.0.
 - **Stockfish (GPLv3):** the GNU GPL FAQ says "The output of a program is not, in general, covered by the copyright on the code of the program". Publishing evaluations does not distribute Stockfish.
 
+## Acknowledgements and funding
+
+Grafana Labs funded the model API costs for these runs.
+
 ## Citation
+
+Nicole van der Hoeven (Grafana Labs) and Sonal Gaud.
 
 ```bibtex
 @misc{observability_gambit_2026,
   title        = {Observability Gambit: LLM chess moves with engine labels, difficulty and telemetry},
   author       = {van der Hoeven, Nicole and Gaud, Sonal},
+  note         = {Nicole van der Hoeven (Grafana Labs) and Sonal Gaud},
   year         = {2026},
-  howpublished = {Hugging Face dataset}
+  howpublished = {Hugging Face dataset},
+  url          = {https://huggingface.co/datasets/nicolevdh/observability-gambit}
 }
 ```
