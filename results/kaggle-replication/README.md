@@ -2,6 +2,8 @@
 
 The OG matched-AUC test, run on Kaggle's public Game Arena chess games (`kaggle/chess-text-gameplay`, CC BY 4.0). Every one of 946,931 LLM moves was graded with Stockfish 15.1 at depth 14, the OG grader's depth. The OG difficulty measures were computed on the 204,981 contested positions. 43 models, 495,386 contested moves with telemetry, 26,908 blunders. No model calls. About $0.93 of spot-VM time.
 
+The graded moves and positions are on Hugging Face: [nicolevdh/kaggle-game-arena-chess-graded](https://huggingface.co/datasets/nicolevdh/kaggle-game-arena-chess-graded) (946,931 moves, 631,813 positions, CC BY 4.0).
+
 | | Kaggle (43 models) | OG (14 settings) |
 |---|---|---|
 | Latency AUC, matched on move number x difficulty | 0.60 to 0.75 per model, every 95% interval above 0.5. Pooled 0.666 [0.662, 0.670] | 0.59 to 0.67 for thinking models, about 0.45 to 0.49 without reasoning |

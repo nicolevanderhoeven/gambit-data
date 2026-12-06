@@ -221,6 +221,10 @@ All labels are automatic: Stockfish evaluations before and after each move, at d
 
 Report results per setting, matched on move number (and on difficulty), with intervals bootstrapped over games, not moves. Use the `contested` subset for blunder analyses.
 
+## Related dataset
+
+[Kaggle Game Arena chess, graded](https://huggingface.co/datasets/nicolevdh/kaggle-game-arena-chess-graded) holds 946,931 Stockfish-graded moves (depth 14) from Kaggle's public Game Arena chess games, used to replicate the matched-AUC analysis.
+
 ## Terms of the source models
 
 The CC BY 4.0 licence covers this compilation and the Stockfish-derived labels. It cannot remove the obligations that the providers' terms put on anyone who uses their outputs. As fetched on 5 December 2026:
