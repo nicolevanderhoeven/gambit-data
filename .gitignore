@@ -22,3 +22,4 @@
 !hf/games/
 !hf/positions/
 !hf/*/*.parquet
+!LICENSE

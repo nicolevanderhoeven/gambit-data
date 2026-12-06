@@ -56,6 +56,7 @@ The dataset was built to test one question: **can an agent's observability signa
 - **Language(s):** English (model reply text); chess notation (FEN, SAN, UCI, PGN)
 - **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see `LICENSE`). Training on the model outputs is out of scope; see [Out-of-scope use](#out-of-scope-use).
 - **Code that produced the data:** https://github.com/sonalgaud12/Observability-Gambit (the Go harness `gambit`)
+- **Raw recordings and analysis:** https://github.com/nicolevanderhoeven/gambit-data
 - **Talk:** *Observability Gambit*, Open Source Summit Japan, 7 December 2026
 
 ### What is in it
@@ -120,7 +121,7 @@ There is one `train` split per config. Batches are separate Parquet files (`move
 | `ply`, `move_number` | int | half-move index (1 = White's first move) and full-move number |
 | `color` | string | the side the agent played |
 | `provider`, `model` | string | API route and model id. `og-model` is the vLLM name for Qwen3-14B-AWQ. |
-| `trace_id` | string | OpenTelemetry trace id of the move. The traces themselves are not published. |
+| `trace_id` | string | OpenTelemetry trace id of the move. The raw traces are not part of this dataset; see [Raw recordings](#raw-recordings). |
 | `fen_before` | string | the position before the move (FEN) |
 | `san`, `uci` | string | the move played |
 | `legal_move_count`, `in_check`, `material_balance` | int, bool, int | position features recorded by the app |
@@ -175,10 +176,14 @@ Observability tools record the latency and token counts of every agent step, and
   - real-2 and real-3 used the native Anthropic Messages and OpenAI Responses clients with an explicit `effort`.
 - **Packaging:** `scripts/build_hf_dataset.py` in the curators' data repo reads each run's `moves.jsonl` and `games.jsonl` and adds `run`, `batch`, `effort`, `max_tokens` and `contested`. The empty human-play fields (`mode`, `player`, `timed_out`) are dropped; the build refuses to run if any of them is set.
 - **Excluded from the release:**
-  - The raw traces, logs and metrics. They contain the full prompts, the reasoning summaries and encrypted reasoning fields.
+  - The raw traces, logs and metrics, which contain the full prompts and the providers' reasoning summaries (see [Raw recordings](#raw-recordings)).
   - Two 5-game pilot runs, and a single-game Qwen run with thinking on.
   - Runs that were discarded or aborted: a GPT-6 Luna batch without a collector, two Luna batches with bad ports, and calibration games.
   - Every game a human played. None of the batch files contains one.
+
+### Raw recordings
+
+The raw OTLP traces, logs and metrics of every run, including the pilots and a single-game Qwen run with thinking on, are release archives of https://github.com/nicolevanderhoeven/gambit-data. They hold the full prompts, the model answers and, from real-2 on, the reasoning text the providers returned (Anthropic's summarized thinking, OpenAI's reasoning summaries), joined to this dataset by `trace_id`. They are not part of this dataset, and they have the same licence and the same out-of-scope note on training.
 
 ### Who are the source data producers?
 
