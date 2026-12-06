@@ -3,7 +3,7 @@
 Run recordings for the Observability Gambit talk (Open Source Summit Japan, 7 Dec 2026).
 Code lives in the public repo sonalgaud12/Observability-Gambit; this repo holds only run data.
 
-**For the dataset itself, use the Hugging Face dataset: it is the canonical download and the one to cite.** It holds the `moves`, `games` and `positions` of the 14 real-1, real-2 and real-3 settings: <https://huggingface.co/datasets/nicolevdh/observability-gambit> (the link goes live once the dataset is uploaded). This repo holds the raw recordings it was built from, and the analysis.
+**For the dataset itself, use the Hugging Face dataset: it is the canonical download and the one to cite.** It holds the `moves`, `games` and `positions` of the 14 real-1, real-2 and real-3 settings: <https://huggingface.co/datasets/nicolevdh/observability-gambit> (release `hf-v1`). This repo holds the raw recordings it was built from, and the analysis.
 
 Each run is a **release** with its archive attached. An archive holds:
 
@@ -39,7 +39,7 @@ The real-2 archives (same layout) hold the first runs with model reasoning captu
 
 Run notes for pilot, real-1 and real-2 are in `runs/`; the real-3 and real-4 notes are in each release's description. To fetch an archive: `gh release download <tag> --repo nicolevanderhoeven/gambit-data`.
 
-## Hugging Face release (prepared, not published)
+## Hugging Face release
 
 [`hf/`](hf/) is the curated public dataset: the `moves`, `games` and `positions` of the 14 real-1, real-2 and real-3 settings (2,200 games, 78,744 moves, 22,272 contested positions) as Parquet, with the dataset card ([`hf/README.md`](hf/README.md)) and a CC BY 4.0 [`LICENSE`](hf/LICENSE). It has no traces, logs, metrics, prompts or reasoning summaries; those are only in the release archives above.
 
