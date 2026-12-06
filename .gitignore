@@ -13,3 +13,12 @@
 !results/*/code/*
 !results/*/raw/
 !results/*/raw/*.gz
+!scripts/
+!scripts/*.py
+!hf/
+!hf/README.md
+!hf/LICENSE
+!hf/moves/
+!hf/games/
+!hf/positions/
+!hf/*/*.parquet

@@ -27,6 +27,15 @@ The real-2 archives (same layout) hold the first runs with model reasoning captu
 
 Run notes are in `runs/`. To fetch an archive: `gh release download <tag> --repo nicolevanderhoeven/gambit-data`.
 
+## Hugging Face release (prepared, not published)
+
+[`hf/`](hf/) is the curated public dataset: the `moves`, `games` and `positions` of the 14 real-1, real-2 and real-3 settings (2,200 games, 78,744 moves, 22,272 contested positions) as Parquet, with the dataset card ([`hf/README.md`](hf/README.md)) and a CC BY 4.0 [`LICENSE`](hf/LICENSE). It has no traces, logs, metrics, prompts or reasoning summaries; the release archives above keep those, and they stay private.
+
+- [`scripts/build_hf_dataset.py`](scripts/build_hf_dataset.py) rebuilds `hf/` from the release archives and the difficulty table (it reads only `data/moves.jsonl` and `data/games.jsonl`).
+- [`scripts/upload_hf.py`](scripts/upload_hf.py) uploads `hf/` to a Hugging Face dataset repo. It is a dry run unless `--execute` is given, and reads the token only from `HF_TOKEN`.
+
+Making this repo public would also make every release archive public, so the archives have to move out first.
+
 ## Results
 
 The analysis of the real-1 runs (200 games each for Claude Haiku 4.5, gpt-5.4-mini, Claude Sonnet 5.5 and Claude Haiku 5.5) is in [`results/real-1/`](results/real-1/):
