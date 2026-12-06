@@ -141,4 +141,6 @@ On a Debian 12 machine with `apt install stockfish` (15.1) and a venv with `ches
 
 To re-run only the analysis from the committed files, rebuild `graded_moves.jsonl.gz` and `difficulty_table.csv` from the two `raw/` CSVs, or run `analysis.py` on the VM outputs.
 
+The local rerun that added number of calls reproduced every matched-AUC value and interval exactly. The held-out-gain columns (`oof_pos_diff_trace`, `oof_gain` and their intervals) moved by at most about 2e-6 in 5 models, from solver floating-point noise, so no number shown to 3 decimals changed.
+
 The dataset is CC BY 4.0: Kaggle, "Chess Text Gameplay" (Game Arena). Attribution is required when the derived data is shared.
