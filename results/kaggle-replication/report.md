@@ -9,7 +9,7 @@ Run 6 Dec 2026. The question is the one the OG analysis asked about its own game
 | Latency predicts a blunder beyond move number and position difficulty, in every model | **Solid** | All 43 Kaggle models: matched AUC 0.60 to 0.75. Every 95% interval is above 0.5 (lowest lower bound 0.557). Pooled over models: 0.666 [0.662, 0.670]. |
 | Position difficulty is still the stronger predictor | **Solid** | The difficulty index alone reaches AUC 0.74 to 0.85 per model, against 0.60 to 0.75 for latency. |
 | The trace adds a small held-out gain over position plus difficulty | **Solid** | +0.019 to +0.069 out-of-fold AUC in all 43 models, every interval above 0. OG measured +0.02 to +0.03. |
-| Latency, reasoning tokens, output tokens and time to first token are one signal | **Solid** | Within each model, latency and reasoning tokens correlate at Spearman 0.89 to 1.00. Their matched AUCs differ by a median of −0.002. Time to first token is 40 to 100% of the latency (the first visible token arrives after the reasoning), so it is not a separate signal here. |
+| Latency, reasoning tokens, output tokens and time to first token are one signal; number of calls is not | **Solid** | Within each model, latency and reasoning tokens correlate at Spearman 0.89 to 1.00. Their matched AUCs differ by a median of −0.002. Time to first token is 40 to 100% of the latency (the first visible token arrives after the reasoning), so it is not a separate signal here. Number of calls is a separate, near-chance signal (pooled matched AUC 0.503, per model 0.495 to 0.541), because 99.19% of moves used one call. |
 | The models in both datasets agree | **Solid** for Opus 5.5, Sonnet 5.5, Haiku 5.5 and GPT-6 Luna. **Suggestive** for GPT-5.4 mini. | Opus 5.5: 0.665 against OG's 0.666. Sonnet 5.5: 0.672 against 0.646 and 0.657. Haiku 5.5: 0.617 against 0.593 to 0.631. Luna: 0.636 against 0.570 (low) and 0.595 (medium), with overlapping intervals. GPT-5.4 mini is higher on Kaggle: 0.683 against 0.598 at OG's low effort and 0.490 with reasoning off. |
 | Models that blunder less carry a stronger signal | **Suggestive** | Across the 43 models, Spearman −0.69 (p < 0.001) between blunder rate and matched AUC. This is cross-model and confounded by opponent strength and by base rate. |
 | The signal fades as models reason more | **Not supported** across models; **not testable** within a model | Across models, median reasoning tokens against matched AUC gives Spearman −0.28 (p = 0.07). Kaggle records only each provider's default effort, so OG's Luna-high result (0.49) cannot be tested here. Kaggle's Luna (default effort) gives 0.636. |
@@ -65,6 +65,9 @@ The full tables are in `tables.md`, `kaggle_per_model.csv`, `kaggle_pooled.csv` 
 | Reasoning tokens | 0.673 [0.669, 0.677] | 0.669 [0.666, 0.673] | 0.679 [0.675, 0.683] |
 | Output tokens | 0.673 [0.670, 0.677] | 0.669 [0.666, 0.673] | 0.679 [0.675, 0.683] |
 | Time to first token | 0.669 [0.666, 0.673] | 0.665 [0.661, 0.670] | 0.675 [0.671, 0.679] |
+| Number of calls | 0.503 [0.502, 0.504] | 0.503 [0.502, 0.504] | 0.504 [0.502, 0.504] |
+
+Number of calls is close to chance. 99.19% of the 495,386 contested moves used one call and 4,034 used two (a retry after an illegal answer). Per model the matched AUC (m11xdiff) is 0.495 to 0.541, median 0.501. In 9 of the 43 models the interval excludes 0.5, and the largest is Claude Opus 4.8 at 0.541 [0.526, 0.555]. The pooled AUC is 0.503, so a retry carries a very small signal, far below latency or tokens. The per-model values are in `kaggle_per_model.csv` (`n_calls_*` columns) and `tables.md`.
 
 Matching on difficulty barely moves the Kaggle AUCs: the median per-model change from m11 to m11xdiff is −0.004. OG's real-1 Sonnet 5.5 dropped by 0.02 under the same control. The engine-only score, which is not fitted on labels, gives slightly higher AUCs than the fitted index, so the result does not depend on the fitted index.
 
@@ -116,7 +119,7 @@ The Kaggle token was piped to the VM over SSH, never printed, and deleted from t
 
 ## Files
 
-- `kaggle_per_model.csv`: one row per model, with blunders, difficulty AUC, the matched AUCs of all four signals (m11, m11xdiff, m11xeng) with intervals and coverage, and the held-out gain.
+- `kaggle_per_model.csv`: one row per model, with blunders, difficulty AUC, the matched AUCs of all five signals (latency, reasoning, output tokens, time to first token, number of calls) (m11, m11xdiff, m11xeng) with intervals and coverage, and the held-out gain.
 - `kaggle_pooled.csv`, `og_comparison.csv`, `tables.md`: the pooled estimates, the OG comparison, and every table above.
 - `rho_per_model.csv`: per model, the Spearman correlation of latency with reasoning tokens and with time to first token, and the median share of latency spent before the first token.
 - `label_check_depth20.md`: the depth-20 label check.

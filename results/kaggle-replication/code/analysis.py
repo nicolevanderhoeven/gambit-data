@@ -28,7 +28,7 @@ POS = ['move_number', 'log_legal', 'in_check', 'material_balance']
 DIFF = ['log_n_near_50', 'log_gap', 'wc_swing_8_14', 'wc_swing_4_14', 'best_changed_8_14', 'best_changed_4_14',
         'frac_blunder_moves', 'frac_ok_wc10', 'abs_eval']
 TRACE = ['log_latency', 'log_ttft', 'log_out_tok', 'log_reason', 'log_in_tok', 'n_calls', 'finish_length']
-SIGS = [('log_latency', 'latency'), ('log_reason', 'reasoning tokens'), ('log_out_tok', 'output tokens'), ('log_ttft', 'time to first token')]
+SIGS = [('log_latency', 'latency'), ('log_reason', 'reasoning tokens'), ('log_out_tok', 'output tokens'), ('log_ttft', 'time to first token'), ('n_calls', 'number of calls')]
 # Kaggle agent name -> OG run keys (run_overall.csv) for the comparison table
 OGMAP = {'Claude Sonnet 5.5': ['r1-sonnet55', 'r3-sonnet'], 'Claude Haiku 5.5': ['r1-haiku55', 'r2-haiku55', 'r3-haiku-low', 'r3-haiku-high'],
          'Claude Opus 5.5': ['r3-opus'], 'GPT-5.4 mini': ['r1-gpt54', 'r2-gpt54'], 'GPT-6 Luna': ['r3-luna-low', 'r3-luna-med', 'r3-luna-high']}
@@ -118,10 +118,11 @@ def per_model(agent):
     for fc, _ in SIGS:
         x = d[fc].values
         if np.nanstd(x) < 1e-9: continue
+        srng = np.random.default_rng(zlib.crc32((agent + '|n_calls').encode())) if fc == 'n_calls' else rng
         for nm, s in S.items():
             f = lambda ix, x=x, s=s: pooled(x, y, s, ix)[0]
             a, cov = pooled(x, y, s, full); r[f'{fc}_{nm}'] = a; r[f'{fc}_{nm}_cov'] = cov
-            r[f'{fc}_{nm}_lo'], r[f'{fc}_{nm}_hi'] = boot(groups, f, rng) if not np.isnan(a) else (np.nan, np.nan)
+            r[f'{fc}_{nm}_lo'], r[f'{fc}_{nm}_hi'] = boot(groups, f, srng) if not np.isnan(a) else (np.nan, np.nan)
         r[f'rho_{fc}_diff'] = spearmanr(d[fc], d.dindex)[0]
     if nb >= MIN_BLUNDERS:
         pb = oof(d, POS + DIFF); pd_ = oof(d, POS + DIFF + TRACE)
@@ -170,7 +171,8 @@ for agent, keys in OGMAP.items():
                          kg_contested=k.get('contested'), kg_blunders=k.get('blunders'), kg_rate=k.get('rate'), kg_dindex_auc=k.get('dindex_auc'),
                          kg_lat=k.get('log_latency_m11xdiff'), kg_lat_lo=k.get('log_latency_m11xdiff_lo'), kg_lat_hi=k.get('log_latency_m11xdiff_hi'),
                          kg_reason=k.get('log_reason_m11xdiff'), kg_reason_lo=k.get('log_reason_m11xdiff_lo'), kg_reason_hi=k.get('log_reason_m11xdiff_hi'),
-                         kg_ttft=k.get('log_ttft_m11xdiff'), kg_ttft_lo=k.get('log_ttft_m11xdiff_lo'), kg_ttft_hi=k.get('log_ttft_m11xdiff_hi')))
+                         kg_ttft=k.get('log_ttft_m11xdiff'), kg_ttft_lo=k.get('log_ttft_m11xdiff_lo'), kg_ttft_hi=k.get('log_ttft_m11xdiff_hi'),
+                         kg_calls=k.get('n_calls_m11xdiff'), kg_calls_lo=k.get('n_calls_m11xdiff_lo'), kg_calls_hi=k.get('n_calls_m11xdiff_hi')))
 Cmp = pd.DataFrame(comp); Cmp.to_csv(f'{OUT}/og_comparison.csv', index=False)
 
 # ------------------------------------------------------------------ markdown
@@ -185,20 +187,20 @@ def ci(r, c, p=3):
 W('# Kaggle Game Arena replication: tables\n'); W('```'); W(json.dumps(summary, indent=1)); W('```\n')
 W(f'Bootstrap: {BOOT} reps over whole games. Matched = 11 move-number bins x tertiles of the per-model difficulty index (m11xdiff), or of the engine-only score (m11xeng).\n')
 W('## Per model (contested moves with telemetry)\n')
-W('| Model | games | contested | blunders | rate | difficulty AUC | latency m11 | latency m11xdiff | latency m11xeng | reasoning m11xdiff | TTFT m11xdiff | held-out gain (trace over pos+diff) | share with reasoning |')
-W('|---|---|---|---|---|---|---|---|---|---|---|---|---|')
+W('| Model | games | contested | blunders | rate | difficulty AUC | latency m11 | latency m11xdiff | latency m11xeng | reasoning m11xdiff | TTFT m11xdiff | calls m11xdiff | held-out gain (trace over pos+diff) | share with reasoning |')
+W('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|')
 for _, r in R.iterrows():
     r = r.to_dict()
-    W(f"| {r['agent']} | {r['games']} | {r['contested']} | {r['blunders']} | {r['rate']*100:.1f}% | {r.get('dindex_auc', np.nan):.3f} | {ci(r,'log_latency_m11')} | {ci(r,'log_latency_m11xdiff')} | {ci(r,'log_latency_m11xeng')} | {ci(r,'log_reason_m11xdiff')} | {ci(r,'log_ttft_m11xdiff')} | {ci(r,'oof_gain')} | {r['share_reason']*100:.0f}% |")
+    W(f"| {r['agent']} | {r['games']} | {r['contested']} | {r['blunders']} | {r['rate']*100:.1f}% | {r.get('dindex_auc', np.nan):.3f} | {ci(r,'log_latency_m11')} | {ci(r,'log_latency_m11xdiff')} | {ci(r,'log_latency_m11xeng')} | {ci(r,'log_reason_m11xdiff')} | {ci(r,'log_ttft_m11xdiff')} | {ci(r,'n_calls_m11xdiff')} | {ci(r,'oof_gain')} | {r['share_reason']*100:.0f}% |")
 W('\n## Pooled across models (strata within model)\n')
 W('| Subset | models | contested | blunders | signal | strata | AUC [95% CI] |'); W('|---|---|---|---|---|---|---|')
 for _, r in P.iterrows(): W(f"| {r.subset} | {r.models} | {r.contested} | {r.blunders} | {r.signal} | {r.strata} | {r.auc:.3f} [{r.lo:.3f}, {r.hi:.3f}] |")
 W('\n## Shared models: OG against Kaggle (matched on move number x difficulty tertiles)\n')
-W('| Model | OG run | OG contested / blunders | Kaggle contested / blunders | OG latency | Kaggle latency | OG reasoning | Kaggle reasoning | Kaggle TTFT |')
-W('|---|---|---|---|---|---|---|---|---|')
+W('| Model | OG run | OG contested / blunders | Kaggle contested / blunders | OG latency | Kaggle latency | OG reasoning | Kaggle reasoning | Kaggle TTFT | Kaggle calls |')
+W('|---|---|---|---|---|---|---|---|---|---|')
 for _, r in Cmp.iterrows():
     r = r.to_dict()
     f = lambda a: '-' if r.get(a) is None or pd.isna(r.get(a)) else f"{r[a]:.3f} [{r[a+'_lo']:.3f}, {r[a+'_hi']:.3f}]"
     kc = '-' if r.get('kg_contested') is None or pd.isna(r.get('kg_contested')) else f"{int(r['kg_contested'])} / {int(r['kg_blunders'])}"
-    W(f"| {r['agent']} | {r['og_label']} | {r['og_contested']} / {r['og_blunders']} | {kc} | {f('og_lat')} | {f('kg_lat')} | {f('og_reason')} | {f('kg_reason')} | {f('kg_ttft')} |")
+    W(f"| {r['agent']} | {r['og_label']} | {r['og_contested']} / {r['og_blunders']} | {kc} | {f('og_lat')} | {f('kg_lat')} | {f('og_reason')} | {f('kg_reason')} | {f('kg_ttft')} | {f('kg_calls')} |")
 open(f'{OUT}/tables.md', 'w').write('\n'.join(md) + '\n'); print('\n'.join(md))
