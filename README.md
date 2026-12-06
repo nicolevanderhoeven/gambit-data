@@ -58,6 +58,8 @@ In short: trace features predict blunders only for the models that think before 
 
 The follow-up, [`results/difficulty-real-1/`](results/difficulty-real-1/), adds Stockfish position difficulty as a control and stratifier (no new model calls): difficulty alone predicts a blunder at AUC about 0.78, and for Sonnet 5.5 and Haiku 5.5 the trace signal shrinks but survives (matched latency AUC 0.65 and 0.60, +0.02 to +0.03 held-out AUC over position + difficulty).
 
+The Kaggle replication, [`results/kaggle-replication/`](results/kaggle-replication/), runs the same test on Kaggle's public Game Arena chess games (43 models, 946,931 moves graded with Stockfish at depth 14, no model calls). Latency still predicts a blunder after matching on move number and difficulty, in every model: matched AUC 0.60 to 0.75, pooled 0.666. Difficulty alone stays stronger (0.74 to 0.85). Four of the five models shared with OG match OG within the intervals; GPT-5.4 mini is higher on Kaggle.
+
 ## Licence and terms of use
 
 Everything in this repo, and the data in its release archives, is licensed under [CC BY 4.0](LICENSE). The Hugging Face dataset uses the same licence. Please cite the Hugging Face dataset (see [`hf/README.md`](hf/README.md#citation)).
