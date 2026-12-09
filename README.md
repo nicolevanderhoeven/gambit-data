@@ -46,6 +46,49 @@ Run notes for pilot, real-1 and real-2 are in `runs/`; the real-3 and real-4 not
 - [`scripts/build_hf_dataset.py`](scripts/build_hf_dataset.py) rebuilds `hf/` from the release archives and the difficulty table (it reads only `data/moves.jsonl` and `data/games.jsonl`).
 - [`scripts/upload_hf.py`](scripts/upload_hf.py) uploads `hf/` to a Hugging Face dataset repo. It is a dry run unless `--execute` is given, and reads the token only from `HF_TOKEN`.
 
+## Loading the recordings onto Grafana Play
+
+[`scripts/play_loader.py`](scripts/play_loader.py) puts the 14 real-1, real-2 and real-3 settings on a Grafana Cloud stack (Grafana Play) as Tempo traces, Loki logs and Mimir metrics, shifted so that each run ends 5 minutes before the load:
+
+- **Traces:** all 78,744 moves (539,865 spans), with the original trace IDs and the full content: prompts, model answers and reasoning summaries. Grafana Cloud drops `gen_ai.input.messages` and `gen_ai.output.messages` from stored spans, so the loader copies them to `gambit.prompt.input`, `gambit.prompt.output` and `gambit.prompt.system` (as the game's `collector/cloud.yaml` does) and adds the plain text as `gambit.reasoning` and `gambit.answer`. Tempo cuts any attribute value at 2,048 bytes, so a longer value is split: `<key>` is part 1, then `<key>.part02`, `<key>.part03` and so on, and `<key>.parts` gives the count.
+- **Logs:** one `gen_ai.evaluation.result` record per move, with the Stockfish explanation as the log line. real-3 records come from its logs archive; real-1 and real-2 have none, so they are rebuilt from the traces.
+- **Metrics:** the real-3 metrics, loaded once. Each run gets its own `service.instance.id` (`<run>-<load date>`), so runs of the same model do not share series.
+- **Resource attributes:** `gambit.run` is the release tag, the same as the Hugging Face `run` column. `gambit.batch`, `gambit.model` and `gambit.effort` are added.
+
+It needs Python 3.10 or later and nothing else. Credentials come only from the environment and are never written anywhere. Set them in your shell, not in a file in this repo:
+
+```sh
+export GRAFANA_OTLP_ENDPOINT=https://otlp-gateway-<region>.grafana.net/otlp
+export GRAFANA_INSTANCE_ID=<stack instance ID>
+export GRAFANA_API_TOKEN=<access policy token with traces:write, logs:write, metrics:write>
+```
+
+**Full reload by hand, every 25 days.** Play keeps traces for 30 days from the load and logs for 31 days from their timestamp, so reload before they expire. Download the archives once, then do a dry run and the reload:
+
+```sh
+for t in real-1-claude-haiku-4-5 real-1-gpt-5.4-mini real-1-claude-sonnet-5-5 real-1-claude-haiku-5-5 \
+         real-1-qwen3-14b-awq real-2-claude-haiku-5-5 real-2-gpt-5.4-mini real-3-claude-haiku-5-5-low \
+         real-3-claude-haiku-5-5-high real-3-claude-sonnet-5-5-medium real-3-claude-opus-5-5-medium \
+         real-3-gpt-6-luna-low real-3-gpt-6-luna-medium real-3-gpt-6-luna-high; do
+  gh release download "$t" --repo nicolevanderhoeven/gambit-data -D "archives/$t" --skip-existing
+done
+python3 scripts/play_loader.py reload --archives archives --dry-run   # counts and sizes, sends nothing
+python3 scripts/play_loader.py reload --archives archives             # sends traces and logs
+```
+
+`--dry-run` needs no credentials. It prepares everything and prints, per run and in total, the traces, spans and log records, the OTLP/JSON bytes and requests, how many values were split, and the largest trace. `--runs <tag>,<tag>` limits a run to some settings. The command exits non-zero if any request fails, and prints the HTTP status and response body of each error. It retries 429 and 5xx responses, and stops at once on 401 or 403.
+
+**How long it takes.** Preparing all 14 runs takes about a minute. A reload sends about 1.57 GB of OTLP/JSON (1.43 GB of traces, 145 MB of logs) in about 1,070 requests. It is capped at 3 MB/s (`--max-bytes-per-s`; Loki accepts 5 MB/s per stack), so it takes at least 9 minutes, and longer on a slow uplink. Allow about 40 minutes after the load before you use the data: Tempo search returns incomplete results until then. Do not reload more often than every 25 days. Tempo ignores spans it already holds, but Loki stores a second copy of every log line.
+
+**Metrics, once.** Mimir accepts only samples less than 2 hours old, so `metrics` sends each export when its shifted time comes. It starts 100 minutes in the past and runs the seven real-3 runs in parallel. It takes about 9 hours, and the longest run is real-3 Haiku 5.5 high. Run it in a terminal that stays open:
+
+```sh
+python3 scripts/play_loader.py metrics --archives archives --dry-run
+python3 scripts/play_loader.py metrics --archives archives
+```
+
+Tests run offline: `python3 -m unittest discover -s tests`.
+
 ## Results
 
 The analysis of the real-1 runs (200 games each for Claude Haiku 4.5, gpt-5.4-mini, Claude Sonnet 5.5 and Claude Haiku 5.5) is in [`results/real-1/`](results/real-1/):
