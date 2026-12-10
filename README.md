@@ -78,7 +78,15 @@ python3 scripts/play_loader.py reload --archives archives             # sends tr
 
 `--dry-run` needs no credentials. It prepares everything and prints, per run and in total, the traces, spans and log records, the OTLP/JSON bytes and requests, how many values were split, and the largest trace. `--runs <tag>,<tag>` limits a run to some settings. The command exits non-zero if any request fails, and prints the HTTP status and response body of each error. It retries 429 and 5xx responses, and stops at once on 401 or 403.
 
-**How long it takes.** Preparing all 14 runs takes about a minute. A reload sends about 1.57 GB of OTLP/JSON (1.43 GB of traces, 145 MB of logs) in about 1,070 requests. It is capped at 3 MB/s (`--max-bytes-per-s`; Loki accepts 5 MB/s per stack), so it takes at least 9 minutes, and longer on a slow uplink. Allow about 40 minutes after the load before you use the data: Tempo search returns incomplete results until then. Do not reload more often than every 25 days. Tempo ignores spans it already holds, but Loki stores a second copy of every log line.
+**How long it takes.** Preparing all 14 runs takes about a minute. A reload sends about 1.57 GB of OTLP/JSON (1.43 GB of traces, 145 MB of logs) in about 1,070 requests. Traces are capped at 0.1 MB/s (`--max-trace-bytes-per-s`) and logs at 3 MB/s (`--max-bytes-per-s`; Loki accepts 5 MB/s per stack), so a reload takes about 4 hours. Run it in a terminal that stays open, or with `nohup`. Keep the trace cap: on Grafana Play, traces sent at about 0.9 MB/s were all accepted (HTTP 200), but only about 3% of them were stored, and a resend at 0.1 MB/s stored every one. Allow about 40 minutes after the load before you use the data: Tempo search returns incomplete results until then. Do not reload more often than every 25 days. Tempo ignores spans it already holds, but Loki stores a second copy of every log line.
+
+**Resending only the traces.** If traces are missing but the logs are complete, resend the traces alone, at the times of the logs already there, so the links between traces and logs still match. Use the output that the earlier reload printed (keep it, for example `reload ... > reload.log`):
+
+```sh
+python3 scripts/play_loader.py reload --archives archives --signals traces --shift-from reload.log
+```
+
+To check a load, fetch a random sample of trace IDs from the archives by ID (`gcx traces get`). The ones that a Loki query or a TraceQL search returns are not a random sample. Count logs with a range query over the whole time span of the runs (up to 13 hours before the load for each run), not a short window around the load.
 
 **Metrics, once.** Mimir accepts only samples less than 2 hours old, so `metrics` sends each export when its shifted time comes. It starts 100 minutes in the past and runs the seven real-3 runs in parallel. It takes about 9 hours, and the longest run is real-3 Haiku 5.5 high. Run it in a terminal that stays open:
 
