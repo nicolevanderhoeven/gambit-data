@@ -323,6 +323,26 @@ class Sending(unittest.TestCase):
         self.assertIn("rejectedSpans", r["partial_success_examples"][0])
 
 
+    def test_empty_partial_success_is_not_a_failure(self):
+        # Grafana Cloud's OTLP gateway answers every accepted request like this.
+        with mock.patch.dict(os.environ, ENV):
+            snd = pl.Sender("traces", False, 10_000, 0,
+                            opener=lambda req, timeout: FakeResponse(b'{"partialSuccess":{}}'),
+                            sleep=lambda s: None)
+            snd.add({"a": 1})
+            r = snd.report()
+        self.assertFalse(snd.failed)
+        self.assertNotIn("partial_success_examples", r)
+
+    def test_rejected(self):
+        for body in ("", "{}", '{"partialSuccess":{}}', '{"partialSuccess":{"rejectedSpans":"0"}}',
+                     '{"partialSuccess":{"rejectedLogRecords":0,"errorMessage":""}}'):
+            self.assertFalse(pl.rejected(body), body)
+        for body in ('{"partialSuccess":{"rejectedSpans":"2"}}', '{"partialSuccess":{"rejectedDataPoints":1}}',
+                     '{"partialSuccess":{"errorMessage":"too old"}}', "not json", '{"other":1}'):
+            self.assertTrue(pl.rejected(body), body)
+
+
 class EndToEndDryRun(unittest.TestCase):
     """reload --dry-run on a tiny fake archive: counts, shift to now, no network."""
 
@@ -351,6 +371,19 @@ class EndToEndDryRun(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertIn("DRY RUN, nothing sent: 1 runs, 3 traces, 12 spans, 3 evaluation log records",
                           buf.getvalue())
+            with redirect_stdout(io.StringIO()) as buf, mock.patch.dict(os.environ, {}, clear=True):
+                code = pl.main(["reload", "--archives", tmp, "--runs", RUN, "--dry-run", "--signals", "traces"])
+            self.assertEqual(code, 0)
+            r = json.loads(buf.getvalue().splitlines()[0])
+            self.assertEqual((r["traces_send"]["requests"], r["logs_send"]), (1, {"kind": "logs", "skipped": True}))
+            prev = Path(tmp) / "reload.log"
+            prev.write_text("header\n" + json.dumps({"run": RUN, "shift_s": 1234}) + "\n")
+            with redirect_stdout(io.StringIO()) as buf, mock.patch.dict(os.environ, {}, clear=True):
+                code = pl.main(["reload", "--archives", tmp, "--runs", RUN, "--dry-run", "--signals", "traces",
+                                "--shift-from", str(prev)])
+            self.assertEqual((code, json.loads(buf.getvalue().splitlines()[0])["shift_s"]), (0, 1234))
+            with redirect_stdout(io.StringIO()), mock.patch("sys.stderr", io.StringIO()), self.assertRaises(SystemExit):
+                pl.main(["reload", "--archives", tmp, "--runs", RUN, "--dry-run", "--signals", "metrics"])
 
 
 if __name__ == "__main__":

@@ -87,6 +87,7 @@ ROOT = {"traces": "resourceSpans", "logs": "resourceLogs", "metrics": "resourceM
 EVAL_EVENT = "gen_ai.evaluation.result"
 DETAILS_EVENT = "gen_ai.client.inference.operation.details"
 NS = 1_000_000_000
+SIGNALS = ("traces", "logs")  # what reload sends
 
 
 # --------------------------------------------------------------------------- archives
@@ -459,6 +460,32 @@ def prep_metric_doc(doc: dict, run: str, instance_id: str, delta_ns: int) -> int
 
 # --------------------------------------------------------------------------- sending
 
+REJECTED_KEYS = ("rejectedSpans", "rejectedLogRecords", "rejectedDataPoints")
+
+
+def rejected(text: str) -> bool:
+    """Whether an OTLP/JSON response body reports rejected items.
+
+    Grafana Cloud answers every accepted request with {"partialSuccess":{}}: an empty
+    partial success means nothing was rejected. Only a rejected count above 0 or an
+    error message counts. A body that is not JSON is kept as a rejection, to be read.
+    """
+    if text in ("", "{}"):
+        return False
+    try:
+        body = json.loads(text)
+    except ValueError:
+        return True
+    ps = body.get("partialSuccess") if isinstance(body, dict) else None
+    if not isinstance(ps, dict):
+        return not (isinstance(body, dict) and set(body) <= {"partialSuccess"})
+    try:
+        count = sum(int(ps.get(k) or 0) for k in REJECTED_KEYS)
+    except (TypeError, ValueError):
+        return True
+    return count > 0 or bool(ps.get("errorMessage"))
+
+
 class Sender:
     """Batched OTLP/JSON POSTs with retries. Credentials from the environment only."""
 
@@ -516,7 +543,7 @@ class Sender:
                     resp = r.read()
                 self.stats["requests_ok"] += 1
                 text = resp.strip().decode("utf-8", "replace") if resp else ""
-                if text not in ("", "{}"):  # OTLP partial success: some items were rejected
+                if rejected(text):  # OTLP partial success: some items were rejected
                     self.stats["partial_success_bodies"] += 1
                     if len(self.partial) < 5:
                         self.partial.append(text[:300])
@@ -580,24 +607,34 @@ def reload_run(args, run: str, log: Callable[[str], None]) -> dict:
     # The run ends --end-lag-s before now: spans must be recent when loaded, or
     # Tempo's attribute search will not find them (Play Dev test, section 2).
     delta_ns = int((time.time() - args.end_lag_s) * NS) - last_ns
+    shifts = getattr(args, "shifts", None)
+    if shifts:
+        if run not in shifts:
+            raise SystemExit(f"{run}: no shift_s for it in --shift-from")
+        delta_ns = shifts[run] * NS
     instance_id = run
+
+    signals = getattr(args, "signals", SIGNALS)
 
     # Pass 2: send the spans.
     stats = Stats()
-    traces = Sender("traces", args.dry_run, args.batch_bytes, args.max_bytes_per_s)
     trace_bytes: Counter = Counter()
-    for line in archive_lines(args.archives, run, "data/traces/traces.jsonl"):
-        for rs in prep_trace_doc(json.loads(line), run, instance_id, delta_ns, args.max_attr_bytes, stats):
-            for ss in rs.get("scopeSpans") or []:
-                for sp in ss.get("spans") or []:
-                    trace_bytes[sp["traceId"]] += len(json.dumps(sp, separators=(",", ":")))
-            traces.add(rs)
-    tr = traces.report()
+    traces = Sender("traces", args.dry_run, args.batch_bytes, args.max_bytes_per_s) \
+        if "traces" in signals else None
+    if traces:
+        for line in archive_lines(args.archives, run, "data/traces/traces.jsonl"):
+            for rs in prep_trace_doc(json.loads(line), run, instance_id, delta_ns, args.max_attr_bytes, stats):
+                for ss in rs.get("scopeSpans") or []:
+                    for sp in ss.get("spans") or []:
+                        trace_bytes[sp["traceId"]] += len(json.dumps(sp, separators=(",", ":")))
+                traces.add(rs)
+    tr = traces.report() if traces else {"kind": "traces", "skipped": True}
 
-    logs = Sender("logs", args.dry_run, args.batch_bytes, args.max_bytes_per_s)
-    for item in prep_logs(records, run, instance_id, delta_ns):
-        logs.add(item)
-    lr = logs.report()
+    logs = Sender("logs", args.dry_run, args.batch_bytes, args.max_bytes_per_s) if "logs" in signals else None
+    if logs:
+        for item in prep_logs(records, run, instance_id, delta_ns):
+            logs.add(item)
+    lr = logs.report() if logs else {"kind": "logs", "skipped": True}
 
     result = {
         "run": run, "traces": len(index.trace_ids), "spans": stats["spans"],
@@ -613,7 +650,7 @@ def reload_run(args, run: str, log: Callable[[str], None]) -> dict:
         result["log_records_skipped"] = dict(skipped)
     if dropped:
         result["log_records_left_out"] = dict(dropped)
-    result["failed"] = traces.failed or logs.failed
+    result["failed"] = bool((traces and traces.failed) or (logs and logs.failed))
     log(json.dumps(result))
     return result
 
@@ -718,6 +755,19 @@ def cmd_metrics(args) -> int:
     return 1 if any(r["failed"] for r in results) else 0
 
 
+def read_shifts(path: Path) -> dict[str, int]:
+    """Each run's shift_s from the per-run JSON lines an earlier reload printed."""
+    shifts = {}
+    for line in path.read_text().splitlines():
+        if line.startswith("{"):
+            r = json.loads(line)
+            if "run" in r and "shift_s" in r:
+                shifts[r["run"]] = int(r["shift_s"])
+    if not shifts:
+        raise SystemExit(f"{path}: no per-run shift_s lines (use the output of an earlier reload)")
+    return shifts
+
+
 def selected_runs(args) -> list[str]:
     runs = args.runs.split(",") if args.runs else list(RUNS)
     unknown = [r for r in runs if r not in RUNS]
@@ -737,6 +787,12 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--dry-run", action="store_true", help="prepare and count, send nothing")
         p.add_argument("--batch-bytes", type=int, default=1_500_000, help="OTLP/JSON request size")
     r = sub.choices["reload"]
+    r.add_argument("--signals", default="traces,logs",
+                   help="what to send: traces, logs or both (default). Resending logs stores a second "
+                        "copy of every line; resending traces is safe, Tempo keeps the first copy")
+    r.add_argument("--shift-from", type=Path, default=None,
+                   help="reuse each run's shift_s from the output of an earlier reload, so resent traces "
+                        "land at the same times as the logs already on the stack")
     r.add_argument("--end-lag-s", type=float, default=300, help="each run ends this long before now")
     r.add_argument("--max-attr-bytes", type=int, default=TEMPO_MAX_ATTRIBUTE_BYTES,
                    help="split gambit.* values longer than this (Tempo max_attribute_bytes); 0 = never")
@@ -747,6 +803,11 @@ def main(argv: list[str] | None = None) -> int:
                    help="first export this far in the past (under Mimir's 2-hour window)")
     m.add_argument("--max-idle-s", type=float, default=600, help="shorten idle gaps longer than this")
     args = ap.parse_args(argv)
+    if args.cmd == "reload":
+        args.signals = tuple(x.strip() for x in args.signals.split(",") if x.strip())
+        if not args.signals or set(args.signals) - set(SIGNALS):
+            ap.error(f"--signals: give traces, logs or traces,logs (not {','.join(args.signals) or 'nothing'})")
+        args.shifts = read_shifts(args.shift_from) if args.shift_from else None
     return cmd_reload(args) if args.cmd == "reload" else cmd_metrics(args)
 
 
