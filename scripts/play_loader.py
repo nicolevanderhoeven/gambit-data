@@ -619,7 +619,7 @@ def reload_run(args, run: str, log: Callable[[str], None]) -> dict:
     # Pass 2: send the spans.
     stats = Stats()
     trace_bytes: Counter = Counter()
-    traces = Sender("traces", args.dry_run, args.batch_bytes, args.max_bytes_per_s) \
+    traces = Sender("traces", args.dry_run, args.batch_bytes, getattr(args, "max_trace_bytes_per_s", 0)) \
         if "traces" in signals else None
     if traces:
         for line in archive_lines(args.archives, run, "data/traces/traces.jsonl"):
@@ -680,10 +680,10 @@ def cmd_reload(args) -> int:
     print(f"  {total['values_split']:,} content values longer than {args.max_attr_bytes} bytes split into parts")
     print(f"  largest trace {total['largest_trace'] / 1e3:,.0f} KB of span JSON (Grafana Cloud limit 5 MB per trace)")
     if args.dry_run:
-        rate = args.max_bytes_per_s or 0
-        if rate:
-            print(f"  sending at the {mb(int(rate))}/s cap takes at least "
-                  f"{(total['trace_bytes'] + total['log_bytes']) / rate / 60:,.0f} min")
+        t_rate, l_rate = args.max_trace_bytes_per_s or 0, args.max_bytes_per_s or 0
+        if t_rate and l_rate:
+            print(f"  sending at the caps ({mb(int(t_rate))}/s traces, {mb(int(l_rate))}/s logs) takes at least "
+                  f"{(total['trace_bytes'] / t_rate + total['log_bytes'] / l_rate) / 60:,.0f} min")
     print(f"  {time.time() - t0:,.0f} s")
     if failed:
         print(f"FAILED for {', '.join(failed)}: see the errors above", file=sys.stderr)
@@ -797,7 +797,11 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--max-attr-bytes", type=int, default=TEMPO_MAX_ATTRIBUTE_BYTES,
                    help="split gambit.* values longer than this (Tempo max_attribute_bytes); 0 = never")
     r.add_argument("--max-bytes-per-s", type=float, default=3_000_000,
-                   help="average send rate cap (Loki ingests 5 MB/s per tenant); 0 = none")
+                   help="average send rate cap for logs (Loki ingests 5 MB/s per tenant); 0 = none")
+    r.add_argument("--max-trace-bytes-per-s", type=float, default=100_000,
+                   help="average send rate cap for traces. On Grafana Play, traces sent at about 0.9 MB/s "
+                        "were accepted (HTTP 200) but only about 3%% were stored; at 0.1 MB/s all were. "
+                        "0 = none")
     m = sub.choices["metrics"]
     m.add_argument("--head-start-s", type=float, default=6000,
                    help="first export this far in the past (under Mimir's 2-hour window)")

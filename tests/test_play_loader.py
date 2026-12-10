@@ -357,7 +357,8 @@ class EndToEndDryRun(unittest.TestCase):
                 info.size = len(data)
                 tar.addfile(info, io.BytesIO(data))
             args = pl.argparse.Namespace(archives=Path(tmp), dry_run=True, end_lag_s=300, batch_bytes=1_500_000,
-                                         max_attr_bytes=2048, max_bytes_per_s=0, runs=RUN)
+                                         max_attr_bytes=2048, max_bytes_per_s=0, max_trace_bytes_per_s=0,
+                                         runs=RUN)
             out = []
             with mock.patch.dict(os.environ, {}, clear=True), mock.patch("time.time", return_value=T0 / pl.NS + 86400):
                 r = pl.reload_run(args, RUN, out.append)
