@@ -1,0 +1,26 @@
+2026-12-11T22:11:26Z deep check
+8000 moves, 15016 positions
+deep: 12000/15016 in 750s, 16.0/s, eta 3 min
+deep: 14000/15016 in 868s, 16.1/s, eta 1 min
+deep: done 15016 in 920s
+# Label check: depth 14 against depth 20
+
+Random sample of 8000 contested human moves (seed 3), re-graded at depth 20 (Stockfish 15.1, Threads 1, Hash 64, fresh hash per search).
+
+| | value |
+|---|---|
+| moves | 8000 |
+| blunder rate, depth 14 | 6.01% |
+| blunder rate, depth 20 | 6.28% |
+| blunder label agreement | 98.29% |
+| Cohen's kappa (blunder) | 0.852 |
+| depth-14 blunders also blunders at depth 20 | 87.9% |
+| depth-20 blunders also blunders at depth 14 | 84.3% |
+| correlation of win-chance drop | 0.946 |
+| median nodes per depth-20 search (before-move position) | 811011 |
+| still contested at depth 20 | 97.2% |
+2026-12-11T22:26:54Z analysis
+| high | 4-7 s | 5.1% | 0.8% | 3.1% | 10.2% | 41492 |
+| high | 8-15 s | 7.3% | 1.0% | 3.9% | 14.1% | 27363 |
+| high | 16+ s | 8.8% | 1.4% | 4.7% | 16.1% | 17812 |
+2026-12-11T22:29:26Z AFTER DONE

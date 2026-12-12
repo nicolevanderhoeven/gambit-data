@@ -1,0 +1,15 @@
+Sizing pilot (VM, 2026-12-11): first 120,000,000 bytes of lichess_db_standard_rated_2026-11.pgn.zst (about 5 hours of 1 Nov 2026),
+every eligible game kept (rate 1), then a random 2,500 kept moves per cell graded at depth 14 (Stockfish 15.1).
+369,702 games seen; eligible games per cell: low_blitz 31,589  mid_blitz 39,355  high_blitz 18,186  low_rapid 16,096  mid_rapid 13,095  high_rapid 2,721.
+Kept moves per game (clocks > 60 s, 2nd move on): 48.5 / 53.5 / 52.8 (blitz low/mid/high), 55.3 / 63.8 / 65.2 (rapid low/mid/high).
+
+cell        kept_moves  graded  contested%  blunder%(of contested)  median_time_s  t<=0%
+high_blitz     959883     2500    88.8     3.74       2    10.2
+high_rapid     177439     2500    80.6     4.51       5     2.9
+low_blitz     1532429     2500    70.3     9.61       3     4.4
+low_rapid      890824     2500    60.6     9.71       5     2.4
+mid_blitz     2104939     2500    81.5     6.04       2     6.3
+mid_rapid      835742     2500    74.8     6.41       5     1.7
+
+Target set from this: at least 6,000 contested blunders per band (blitz about 4,200, rapid about 1,800), aimed at 8,000, i.e. about 10,000 games,
+from a 1.5 GB prefix (about 62 hours) sampled at 0.4% to 3% per cell (code/rates.json).
