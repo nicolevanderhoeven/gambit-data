@@ -3,8 +3,8 @@
 Every function below is copied verbatim from results/kaggle-replication/code/analysis.py, the estimator that the
 Kaggle replication and the Lichess human baseline (results/lichess-human-baseline/code/analysis.py, identical
 functions) already use; groups_of is copied from the Lichess script (a faster game_groups with the same groups).
-tests/test_paper_v1.py checks that each one still matches its source byte for byte, so the frozen numbers cannot
-drift from the published estimator without the test failing.
+tests/test_paper_v1.py runs each one and its source function on the same synthetic input and checks that the outputs
+are equal, so the frozen numbers cannot drift from the published estimator without the test failing.
 
 Definitions (as in those scripts):
 - auc: Mann-Whitney AUC of x for y == 1 against y == 0;

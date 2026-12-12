@@ -17,7 +17,7 @@ uv run --python 3.12 --with pandas==3.1.2,pyarrow==26.0.1,scikit-learn==1.9.1,sc
 
 The run writes intermediate files to `results/paper-v1/work/` (git ignores it) and then rewrites `paper_numbers.csv` and `paper_numbers.md`. Finished steps are reused; pass `--fresh` to start again. `--boot` sets the bootstrap reps (default 200, as in every earlier report). `--nproc` sets the worker count for the pooled step (default 4). On an 8-core laptop the full run takes about 45 minutes, most of it in the Lichess and Kaggle steps. Results do not depend on the machine: every random draw is seeded. Keep the pinned versions: scikit-learn 1.10 removed the `penalty` argument that the Lichess script's odds-ratio model uses.
 
-Offline checks (standard library only): `python3 -m unittest discover -s tests`.
+Offline checks (the estimator test skips unless the libraries above are installed): `python3 -m unittest discover -s tests`.
 
 ## Inputs (all public)
 
@@ -39,7 +39,7 @@ The per-setting and per-model numbers come from the **existing scripts, run unch
 
 `code/prepare.py` unpacks the packed CSVs that this repo keeps back into the JSON-lines and difficulty-table files that the VM jobs fed those scripts. The packed difficulty measures were rounded to 4 decimals, so a few Kaggle and Lichess AUCs differ from the VM runs by up to about 0.0002. Every OG per-setting point estimate is unchanged.
 
-The pooled numbers (`code/pooled.py`) and the judge numbers (`code/judges.py`) use the same definitions as the reports they replace. The AUC, the pooled matched AUC, the bootstrap, the binning and the out-of-fold model are imported from `code/estimators.py`. That file is a verbatim copy of the functions in the Kaggle and Lichess scripts, and `tests/test_paper_v1.py` fails if the copy drifts.
+The pooled numbers (`code/pooled.py`) and the judge numbers (`code/judges.py`) use the same definitions as the reports they replace. The AUC, the pooled matched AUC, the bootstrap, the binning and the out-of-fold model are imported from `code/estimators.py`. That file is a verbatim copy of the functions in the Kaggle and Lichess scripts, and `tests/test_paper_v1.py` fails if its outputs differ from the originals' (it needs numpy, scipy, scikit-learn and pandas; without them it skips).
 
 ## Definitions
 
