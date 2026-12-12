@@ -104,22 +104,25 @@ class EstimatorMatchesOriginals(unittest.TestCase):
 
     def test_groups(self):
         np = self.np
-        for name, ref in self.each(["game_groups", "groups_of"]):
-            expected = ref["game_groups" if name == "game_groups" else "groups_of"](self.game)
+        for label, ref, name in (("kaggle", self.kaggle, "game_groups"), ("lichess", self.lichess, "groups_of")):
+            expected = ref[name](self.game)
             for fn in (self.ours.game_groups, self.ours.groups_of):
-                got = fn(self.game)
-                self.assertEqual(len(got), len(expected))
-                for g, e in zip(got, expected):
-                    np.testing.assert_array_equal(np.sort(g), np.sort(e))
+                with self.subTest(original=label, name=name, ours=fn.__name__):
+                    got = fn(self.game)
+                    self.assertEqual(len(got), len(expected))
+                    for g, e in zip(got, expected):
+                        np.testing.assert_array_equal(np.sort(g), np.sort(e))
 
     def test_boot(self):
         np = self.np
         groups = self.ours.game_groups(self.game)
         idx_fn = lambda i: self.ours.auc(self.x[i], self.y[i])
-        for name, ref in self.each(["boot"]):
-            a = self.ours.boot(groups, idx_fn, np.random.default_rng(1), B=50)
-            b = ref["boot"](ref["game_groups"](self.game), idx_fn, np.random.default_rng(1), B=50)
-            self.assertEqual(tuple(a), tuple(b))
+        a = self.ours.boot(groups, idx_fn, np.random.default_rng(1), B=50)
+        b = self.kaggle["boot"](self.kaggle["game_groups"](self.game), idx_fn, np.random.default_rng(1), B=50)
+        self.assertEqual(tuple(a), tuple(b))
+        if "boot" in self.lichess:
+            c = self.lichess["boot"](self.lichess["groups_of"](self.game), idx_fn, np.random.default_rng(1), B=50)
+            self.assertEqual(tuple(a), tuple(c))
 
     def test_out_of_fold_predictions(self):
         np = self.np
