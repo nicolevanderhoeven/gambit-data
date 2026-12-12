@@ -1,0 +1,65 @@
+samples 9600; positions 600; contested positions 593
+
+== descriptives
+     setting  samples  kept  fallback  illegal_attempt_samples  finish_length  llm_error_samples  positions  blunder_rate  mistake_or_worse_rate  informative_positions  within_pairs  positions_all_blunder  positions_no_blunder  distinct_moves_per_position_mean  median_output_tokens  median_reasoning_tokens  median_latency_s  median_ttft_answer_s  cost_usd  within_position_sd_log_out  between_position_sd_log_out
+haiku-medium     4744  4744         0                      114              0                  0        593        0.1998                 0.2696                    248          2688                     30                   315                              2.80                1638.0                   1498.0             10.83                 10.80    5.1528                       0.266                        0.543
+ luna-medium     4744  4744         0                       12              0                  3        593        0.2873                 0.3636                    321          3763                     36                   236                              3.14                 883.5                    854.0              8.46                  8.38    3.1008                       0.505                        0.709
+
+== primary
+     setting        signal  within_auc    ci_lo    ci_hi  p_perm  informative_positions  pairs  clogit_or_per_sd  clogit_or_lo  clogit_or_hi  pooled_auc  pooled_lo  pooled_hi  stratum_matched_auc  stratum_matched_lo  stratum_matched_hi  p_holm
+haiku-medium output_tokens    0.448847 0.410762 0.484958  0.0022                    248   2688          0.876473      0.797232      0.963591    0.654888   0.617536   0.690970             0.625559            0.581475            0.667655  0.0022
+ luna-medium output_tokens    0.417885 0.387471 0.449611  0.0002                    321   3763          0.740465      0.679301      0.807137    0.605445   0.574845   0.635896             0.587727            0.557405            0.622451  0.0004
+
+== secondary_signals
+     setting           signal  within_auc    ci_lo    ci_hi  informative_positions  pairs
+haiku-medium reasoning_tokens    0.445685 0.411793 0.484732                    248   2688
+haiku-medium       latency_ms    0.463914 0.426074 0.501579                    248   2688
+haiku-medium   ttft_answer_ms    0.463170 0.426554 0.502867                    248   2688
+haiku-medium          ttfe_ms    0.499256 0.467052 0.531125                    248   2688
+haiku-medium     input_tokens    0.489397 0.457446 0.522047                    248   2688
+haiku-medium       chat_calls    0.504278 0.481788 0.528948                    248   2688
+haiku-medium       tool_calls    0.503534 0.477597 0.530282                    248   2688
+haiku-medium         minority    0.657366 0.612877 0.704757                    248   2688
+ luna-medium reasoning_tokens    0.418018 0.386441 0.452079                    321   3763
+ luna-medium       latency_ms    0.428647 0.401215 0.458816                    321   3763
+ luna-medium   ttft_answer_ms    0.429710 0.401280 0.461067                    321   3763
+ luna-medium          ttfe_ms    0.506511 0.478723 0.534622                    321   3763
+ luna-medium     input_tokens    0.460537 0.435982 0.485061                    321   3763
+ luna-medium       chat_calls    0.474621 0.458297 0.493219                    321   3763
+ luna-medium       tool_calls    0.474223 0.455760 0.491831                    321   3763
+ luna-medium         minority    0.603109 0.561899 0.642340                    321   3763
+
+== by_stratum
+     setting  stratum  positions  blunder_rate  within_auc    ci_lo    ci_hi  informative_positions  pairs
+haiku-medium        1         47        0.0239    0.385965 0.192308 0.526352                      6     57
+haiku-medium        2         70        0.0643    0.353535 0.244434 0.465530                     19    198
+haiku-medium        3        106        0.1238    0.384401 0.296375 0.482370                     34    359
+haiku-medium        4        150        0.2008    0.471272 0.395561 0.548678                     68    731
+haiku-medium        5        220        0.3165    0.470588 0.420151 0.523850                    121   1343
+ luna-medium        1         47        0.0532    0.258065 0.122449 0.462963                      7     62
+ luna-medium        2         70        0.1143    0.399371 0.295201 0.498242                     32    318
+ luna-medium        3        106        0.1922    0.357911 0.281392 0.430675                     55    651
+ luna-medium        4        150        0.3008    0.435231 0.380592 0.488788                     85   1019
+ luna-medium        5        220        0.4290    0.439580 0.388660 0.484709                    142   1713
+
+== sensitivity
+     setting                               variant  samples  within_auc    ci_lo    ci_hi  informative_positions  pairs
+haiku-medium            no illegal-attempt samples     4630    0.446688 0.410163 0.482800                    243   2551
+haiku-medium                     no capped samples     4744    0.448847 0.411834 0.487375                    248   2688
+haiku-medium                  no llm-error samples     4744    0.448847 0.413611 0.487912                    248   2688
+haiku-medium                    fallbacks included     4744    0.448847 0.414415 0.484201                    248   2688
+haiku-medium             positions with all 8 kept     4744    0.448847 0.412190 0.485533                    248   2688
+haiku-medium label: mistake or worse (drop >= 0.2)     4744    0.468491 0.432618 0.505176                    275   3015
+haiku-medium                 single chat call only     2570    0.490358 0.421238 0.559785                    116    726
+ luna-medium            no illegal-attempt samples     4732    0.418821 0.387987 0.451255                    319   3714
+ luna-medium                     no capped samples     4744    0.417885 0.388277 0.449238                    321   3763
+ luna-medium                  no llm-error samples     4741    0.417996 0.388781 0.450634                    321   3762
+ luna-medium                    fallbacks included     4744    0.417885 0.387654 0.450017                    321   3763
+ luna-medium             positions with all 8 kept     4744    0.417885 0.385558 0.450538                    321   3763
+ luna-medium label: mistake or worse (drop >= 0.2)     4744    0.422358 0.393126 0.451011                    352   4173
+ luna-medium                 single chat call only       20         NaN      NaN      NaN                      0      0
+
+== extra
+     setting  hassid_gap_longest_minus_shortest  hassid_lo  hassid_hi  hassid_positions  clogit_minority_or  clogit_both_minority_or  clogit_both_tokens_or  lr_tokens_over_minority         lr_p  spearman_posmean_tokens_vs_blunder_rate  spearman_p1  spearman_posmean_tokens_vs_risk_index  spearman_p2  positions
+haiku-medium                          -0.096774  -0.189516  -0.016028               248            3.331265                 3.695990               0.770638                25.974925 3.458808e-07                                 0.426494 1.310797e-27                               0.241464 2.585355e-09        593
+ luna-medium                          -0.137072  -0.214953  -0.065343               321            2.422430                 2.924926               0.644645                92.407653 7.054076e-22                                 0.445339 3.129777e-30                               0.179021 1.155976e-05        593
