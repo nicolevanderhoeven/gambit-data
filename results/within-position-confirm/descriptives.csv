@@ -1,0 +1,9 @@
+cell,role,model,samples,kept,fallback,refusal_samples,illegal_attempt_samples,finish_length,llm_error_samples,positions,blunder_rate,mistake_or_worse_rate,informative_positions,within_pairs,positions_all_blunder,positions_no_blunder,distinct_moves_per_position_mean,median_output_tokens,median_reasoning_tokens,median_latency_s,median_ttft_answer_s,cost_usd,within_position_sd_log_out,between_position_sd_log_out
+haiku-medium/hard,pilot,claude-haiku-5-5,4744,4744,0,0,114,0,0,593,0.1998,0.2696,248,2688,30,315,2.8,1638.0,1498.0,10.83,10.8,5.1528,0.266,0.543
+luna-medium/hard,pilot,gpt-6-luna,4744,4744,0,0,12,0,3,593,0.2873,0.3636,321,3763,36,236,3.14,883.5,854.0,8.46,8.38,3.1008,0.505,0.709
+opus-medium/hard,confirm,claude-opus-5-5,9484,9484,0,0,152,0,0,1192,0.0778,0.129,183,1979,29,980,1.89,628.0,376.0,8.28,6.54,174.3131,0.235,0.664
+gemini-medium/hard,confirm,gemini-3.8-flash,9920,9920,0,0,31,0,0,1240,0.0338,0.0654,101,1065,9,1130,1.71,1460.5,1436.0,14.29,14.21,76.617,0.33,0.559
+sonnet-low/hard,confirm,claude-sonnet-5-5,9568,9175,393,424,623,0,0,1196,0.1357,0.2036,305,2925,53,837,2.31,435.0,0.0,4.83,0.71,65.5593,0.236,0.624
+sonnet-high/hard,confirm,claude-sonnet-5-5,8123,8123,0,0,359,0,0,1019,0.1065,0.1722,214,2328,30,775,2.23,924.0,761.0,8.67,8.3,106.3245,0.264,0.811
+haiku-medium/natural,confirm,claude-haiku-5-5,8000,8000,0,0,100,0,0,1000,0.1228,0.1852,311,3326,18,671,2.68,1476.0,1342.0,9.26,9.23,7.6676,0.261,0.747
+luna-medium/natural,confirm,gpt-6-luna,8000,8000,0,0,16,0,0,1000,0.2046,0.2789,439,5117,32,529,3.08,766.5,740.0,6.79,6.74,4.8691,0.479,0.924

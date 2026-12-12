@@ -111,3 +111,11 @@ There is no interim look at the outcome: the analysis runs once, after every cel
 ## Deviations
 
 Any change after this commit is listed here, with the reason, in a later commit.
+
+Added after the main run (the code and the plan above are unchanged; `code/` is byte-for-byte the code of the pre-registration commit):
+
+- **Precision fell short of the projection.** The hard-mix blunder rates of the new settings were lower than in the 20-position dry run (Gemini 3.8 Flash 3.4% against 10%, Opus 5.5 7.8% against 12.5%, Sonnet 5.5 low 13.6% and high 10.7%), so fewer positions were informative: 183 (Opus), 101 (Gemini), 305 (Sonnet low), 214 (Sonnet high) instead of the roughly 400 projected. The achieved 95% half-widths are ±0.048, ±0.059, ±0.034 and ±0.039 for the four hard cells, ±0.036 and ±0.028 for the two natural cells, and ±0.024 for the pooled test (projected ±0.03 per cell and ±0.015 pooled). The rules above were applied as written.
+- **Extra hard positions per cell, by the pre-registered cost rule:** 599 for Opus, 647 for Gemini, 603 for Sonnet low and 426 for Sonnet high (fewer than the 760 drawn, because the phase-1 cost per sample was 5% to 29% above the dry run's). Opus and Sonnet high then reached their budgets just before the end of phase 2, so 48 and 27 of their positions have fewer than 8 samples (4,740 of 4,792 and 3,379 of 3,408 phase-2 samples). As pre-registered, these are kept, and the "positions with all 8 kept" sensitivity row reports them dropped (Opus 0.489, Sonnet high 0.535).
+- **Sonnet 5.5 low:** 424 samples had a refusal, all in the `reasoning_extraction` category, and 393 of them ended in a fallback (4.1% of the cell's samples, and every fallback of the cell), under the pre-registered 10% flag. No other cell had a refusal. Gemini had 9 transport-error redraws; no other cell had any.
+- **Grading:** Docker Desktop stopped during the grading pass (the machine was heavily loaded). The resumable pass was run again with the same image and settings once Docker was back; the 2,240 positions and every sampled move are graded once. All 2,240 positions were contested under the recomputed evaluation.
+- Total model spend USD 438.74, under the USD 450 cap; the cap's abort never fired.

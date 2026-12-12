@@ -1,0 +1,4 @@
+pool,cells,within_auc,ci_lo,ci_hi,p_perm,informative_groups,positions,pairs
+"four new settings, hard mix (primary pooled test)",opus-medium/hard + gemini-medium/hard + sonnet-low/hard + sonnet-high/hard,0.516813306014222,0.49255431413402895,0.5410963126543737,0.07338532293541292,803,432,8297
+"all six settings, hard mix (with the pilot)",opus-medium/hard + gemini-medium/hard + sonnet-low/hard + sonnet-high/hard + haiku-medium/hard + luna-medium/hard,0.4791836181177109,0.4615785290087786,0.4971800861755547,0.0021995600879824036,1372,619,14748
+"Haiku and Luna, natural mix",haiku-medium/natural + luna-medium/natural,0.4316001421295748,0.40830609832954257,0.45396683314107006,0.0001999600079984003,750,511,8443

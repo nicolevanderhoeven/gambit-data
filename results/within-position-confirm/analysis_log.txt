@@ -1,0 +1,231 @@
+samples 62695; positions 2247; contested positions 2240; cells ['gemini-medium/hard', 'haiku-medium/hard', 'haiku-medium/natural', 'luna-medium/hard', 'luna-medium/natural', 'opus-medium/hard', 'sonnet-high/hard', 'sonnet-low/hard']
+
+== descriptives
+                cell    role             model  samples  kept  fallback  refusal_samples  illegal_attempt_samples  finish_length  llm_error_samples  positions  blunder_rate  mistake_or_worse_rate  informative_positions  within_pairs  positions_all_blunder  positions_no_blunder  distinct_moves_per_position_mean  median_output_tokens  median_reasoning_tokens  median_latency_s  median_ttft_answer_s  cost_usd  within_position_sd_log_out  between_position_sd_log_out
+   haiku-medium/hard   pilot  claude-haiku-5-5     4744  4744         0                0                      114              0                  0        593        0.1998                 0.2696                    248          2688                     30                   315                              2.80                1638.0                   1498.0             10.83                 10.80    5.1528                       0.266                        0.543
+    luna-medium/hard   pilot        gpt-6-luna     4744  4744         0                0                       12              0                  3        593        0.2873                 0.3636                    321          3763                     36                   236                              3.14                 883.5                    854.0              8.46                  8.38    3.1008                       0.505                        0.709
+    opus-medium/hard confirm   claude-opus-5-5     9484  9484         0                0                      152              0                  0       1192        0.0778                 0.1290                    183          1979                     29                   980                              1.89                 628.0                    376.0              8.28                  6.54  174.3131                       0.235                        0.664
+  gemini-medium/hard confirm  gemini-3.8-flash     9920  9920         0                0                       31              0                  0       1240        0.0338                 0.0654                    101          1065                      9                  1130                              1.71                1460.5                   1436.0             14.29                 14.21   76.6170                       0.330                        0.559
+     sonnet-low/hard confirm claude-sonnet-5-5     9568  9175       393              424                      623              0                  0       1196        0.1357                 0.2036                    305          2925                     53                   837                              2.31                 435.0                      0.0              4.83                  0.71   65.5593                       0.236                        0.624
+    sonnet-high/hard confirm claude-sonnet-5-5     8123  8123         0                0                      359              0                  0       1019        0.1065                 0.1722                    214          2328                     30                   775                              2.23                 924.0                    761.0              8.67                  8.30  106.3245                       0.264                        0.811
+haiku-medium/natural confirm  claude-haiku-5-5     8000  8000         0                0                      100              0                  0       1000        0.1228                 0.1852                    311          3326                     18                   671                              2.68                1476.0                   1342.0              9.26                  9.23    7.6676                       0.261                        0.747
+ luna-medium/natural confirm        gpt-6-luna     8000  8000         0                0                       16              0                  0       1000        0.2046                 0.2789                    439          5117                     32                   529                              3.08                 766.5                    740.0              6.79                  6.74    4.8691                       0.479                        0.924
+
+== primary
+                cell    role        signal  within_auc    ci_lo    ci_hi   p_perm  informative_positions  pairs  clogit_or_per_sd  clogit_or_lo  clogit_or_hi  pooled_auc  pooled_lo  pooled_hi  stratum_matched_auc  stratum_matched_lo  stratum_matched_hi   p_holm
+   haiku-medium/hard   pilot output_tokens    0.448847 0.412445 0.486199 0.002000                    248   2688          0.876473      0.797232      0.963591    0.654888   0.614140   0.688850             0.625559            0.579431            0.664855      NaN
+    luna-medium/hard   pilot output_tokens    0.417885 0.387061 0.451260 0.000200                    321   3763          0.740465      0.679301      0.807137    0.605445   0.576634   0.633444             0.587727            0.553730            0.616974      NaN
+    opus-medium/hard confirm output_tokens    0.491662 0.441838 0.538732 0.667467                    183   1979          0.960698      0.865819      1.065974    0.749065   0.713061   0.787062             0.712477            0.673594            0.749512 1.000000
+  gemini-medium/hard confirm output_tokens    0.553521 0.497479 0.615894 0.049190                    101   1065          1.191662      1.041197      1.363870    0.770539   0.731662   0.813203             0.751639            0.705309            0.791659 0.241952
+     sonnet-low/hard confirm output_tokens    0.506154 0.471979 0.539896 0.691462                    305   2925          1.080483      0.978161      1.193509    0.746332   0.719938   0.773420             0.712154            0.678346            0.744930 1.000000
+    sonnet-high/hard confirm output_tokens    0.534794 0.496352 0.574022 0.054589                    214   2328          1.095561      0.995134      1.206123    0.755955   0.725364   0.788995             0.714545            0.678222            0.750220 0.241952
+haiku-medium/natural confirm output_tokens    0.470084 0.433984 0.505412 0.048390                    311   3326          0.939439      0.865204      1.020044    0.719506   0.692894   0.745769             0.685419            0.655174            0.715775 0.241952
+ luna-medium/natural confirm output_tokens    0.406586 0.378156 0.434900 0.000200                    439   5117          0.732027      0.681881      0.785862    0.672204   0.648631   0.696310             0.647347            0.622218            0.672698 0.001200
+
+== pooled
+                                             pool                                                                                                             cells  within_auc    ci_lo    ci_hi   p_perm  informative_groups  positions  pairs
+four new settings, hard mix (primary pooled test)                                        opus-medium/hard + gemini-medium/hard + sonnet-low/hard + sonnet-high/hard    0.516813 0.492554 0.541096 0.073385                 803        432   8297
+      all six settings, hard mix (with the pilot) opus-medium/hard + gemini-medium/hard + sonnet-low/hard + sonnet-high/hard + haiku-medium/hard + luna-medium/hard    0.479184 0.461579 0.497180 0.002200                1372        619  14748
+                      Haiku and Luna, natural mix                                                                        haiku-medium/natural + luna-medium/natural    0.431600 0.408306 0.453967 0.000200                 750        511   8443
+
+== contrasts
+                                                    contrast  difference     ci_lo    ci_hi
+ Sonnet 5.5 high minus low, hard mix (paired over positions)    0.028640 -0.021836 0.077769
+haiku-medium: natural minus hard mix (independent positions)    0.021237 -0.030761 0.071615
+ luna-medium: natural minus hard mix (independent positions)   -0.011299 -0.055156 0.028937
+
+== secondary_signals
+                cell           signal  within_auc    ci_lo    ci_hi  informative_positions  pairs
+   haiku-medium/hard reasoning_tokens    0.445685 0.409600 0.480755                    248   2688
+   haiku-medium/hard       latency_ms    0.463914 0.425476 0.503381                    248   2688
+   haiku-medium/hard   ttft_answer_ms    0.463170 0.423654 0.502232                    248   2688
+   haiku-medium/hard          ttfe_ms    0.499256 0.467579 0.531233                    248   2688
+   haiku-medium/hard     input_tokens    0.489397 0.454100 0.521546                    248   2688
+   haiku-medium/hard       chat_calls    0.504278 0.478630 0.530212                    248   2688
+   haiku-medium/hard       tool_calls    0.503534 0.476979 0.528583                    248   2688
+   haiku-medium/hard         minority    0.657366 0.613204 0.702983                    248   2688
+    luna-medium/hard reasoning_tokens    0.418018 0.386760 0.449200                    321   3763
+    luna-medium/hard       latency_ms    0.428647 0.395181 0.460046                    321   3763
+    luna-medium/hard   ttft_answer_ms    0.429710 0.399787 0.461928                    321   3763
+    luna-medium/hard          ttfe_ms    0.506511 0.479218 0.535815                    321   3763
+    luna-medium/hard     input_tokens    0.460537 0.436569 0.484510                    321   3763
+    luna-medium/hard       chat_calls    0.474621 0.458289 0.491109                    321   3763
+    luna-medium/hard       tool_calls    0.474223 0.455165 0.492855                    321   3763
+    luna-medium/hard         minority    0.603109 0.555871 0.641331                    321   3763
+    opus-medium/hard reasoning_tokens    0.483830 0.437085 0.534088                    183   1979
+    opus-medium/hard       latency_ms    0.488631 0.446274 0.535618                    183   1979
+    opus-medium/hard   ttft_answer_ms    0.484083 0.434124 0.535343                    183   1979
+    opus-medium/hard          ttfe_ms    0.482567 0.442109 0.523966                    183   1979
+    opus-medium/hard     input_tokens    0.476251 0.449130 0.503524                    183   1979
+    opus-medium/hard       chat_calls    0.483072 0.458562 0.507319                    183   1979
+    opus-medium/hard       tool_calls    0.487620 0.467246 0.508223                    183   1979
+    opus-medium/hard         minority    0.689490 0.627096 0.745253                    183   1979
+  gemini-medium/hard reasoning_tokens    0.553052 0.491418 0.611832                    101   1065
+  gemini-medium/hard       latency_ms    0.569953 0.512281 0.626744                    101   1065
+  gemini-medium/hard   ttft_answer_ms    0.568075 0.511256 0.631634                    101   1065
+  gemini-medium/hard          ttfe_ms    0.459155 0.404531 0.510331                    101   1065
+  gemini-medium/hard     input_tokens    0.463850 0.409707 0.508687                    101   1065
+  gemini-medium/hard       chat_calls    0.492488 0.452986 0.534376                    101   1065
+  gemini-medium/hard       tool_calls    0.515962 0.494236 0.536018                    101   1065
+  gemini-medium/hard         minority    0.699531 0.616489 0.782778                    101   1065
+     sonnet-low/hard reasoning_tokens    0.497942 0.490599 0.504466                    305   2915
+     sonnet-low/hard       latency_ms    0.514872 0.480230 0.547282                    305   2925
+     sonnet-low/hard   ttft_answer_ms    0.481538 0.449397 0.511069                    305   2925
+     sonnet-low/hard          ttfe_ms    0.480513 0.450916 0.511195                    305   2925
+     sonnet-low/hard     input_tokens    0.500684 0.488272 0.512251                    305   2925
+     sonnet-low/hard       chat_calls    0.501026 0.488952 0.512559                    305   2925
+     sonnet-low/hard       tool_calls    0.496752 0.491621 0.501039                    305   2925
+     sonnet-low/hard         minority    0.655385 0.611034 0.705949                    305   2925
+    sonnet-high/hard reasoning_tokens    0.539304 0.498480 0.578907                    214   2328
+    sonnet-high/hard       latency_ms    0.524485 0.485829 0.563388                    214   2328
+    sonnet-high/hard   ttft_answer_ms    0.521907 0.482074 0.562569                    214   2328
+    sonnet-high/hard          ttfe_ms    0.501289 0.464431 0.537489                    214   2328
+    sonnet-high/hard     input_tokens    0.486254 0.467302 0.502936                    214   2328
+    sonnet-high/hard       chat_calls    0.489905 0.474227 0.506341                    214   2328
+    sonnet-high/hard       tool_calls    0.492268 0.483352 0.500225                    214   2328
+    sonnet-high/hard         minority    0.657002 0.597845 0.712239                    214   2328
+haiku-medium/natural reasoning_tokens    0.469483 0.434231 0.503033                    311   3326
+haiku-medium/natural       latency_ms    0.464221 0.429535 0.498699                    311   3326
+haiku-medium/natural   ttft_answer_ms    0.465424 0.433502 0.500768                    311   3326
+haiku-medium/natural          ttfe_ms    0.515334 0.487373 0.543834                    311   3326
+haiku-medium/natural     input_tokens    0.466927 0.440118 0.492944                    311   3326
+haiku-medium/natural       chat_calls    0.482862 0.461003 0.503274                    311   3326
+haiku-medium/natural       tool_calls    0.482562 0.462513 0.504258                    311   3326
+haiku-medium/natural         minority    0.654089 0.610834 0.695808                    311   3326
+ luna-medium/natural reasoning_tokens    0.405706 0.376788 0.435467                    439   5117
+ luna-medium/natural       latency_ms    0.407856 0.378992 0.437195                    439   5117
+ luna-medium/natural   ttft_answer_ms    0.408052 0.378804 0.436313                    439   5117
+ luna-medium/natural          ttfe_ms    0.460328 0.437120 0.486258                    439   5117
+ luna-medium/natural     input_tokens    0.444401 0.424497 0.465738                    439   5117
+ luna-medium/natural       chat_calls    0.468243 0.451108 0.486191                    439   5117
+ luna-medium/natural       tool_calls    0.468634 0.451438 0.486496                    439   5117
+ luna-medium/natural         minority    0.607680 0.571151 0.645254                    439   5117
+
+== by_stratum
+                cell  stratum  positions  blunder_rate  within_auc    ci_lo    ci_hi  informative_positions  pairs
+   haiku-medium/hard        1         47        0.0239    0.385965 0.212766 0.516129                      6     57
+   haiku-medium/hard        2         70        0.0643    0.353535 0.242711 0.470270                     19    198
+   haiku-medium/hard        3        106        0.1238    0.384401 0.287293 0.479781                     34    359
+   haiku-medium/hard        4        150        0.2008    0.471272 0.391309 0.543397                     68    731
+   haiku-medium/hard        5        220        0.3165    0.470588 0.419296 0.523043                    121   1343
+    luna-medium/hard        1         47        0.0532    0.258065 0.129630 0.456140                      7     62
+    luna-medium/hard        2         70        0.1143    0.399371 0.304273 0.503232                     32    318
+    luna-medium/hard        3        106        0.1922    0.357911 0.284681 0.425547                     55    651
+    luna-medium/hard        4        150        0.3008    0.435231 0.384363 0.492582                     85   1019
+    luna-medium/hard        5        220        0.4290    0.439580 0.392938 0.491710                    142   1713
+    opus-medium/hard        1         99        0.0101    0.500000 0.127273 0.894737                      4     42
+    opus-medium/hard        2        139        0.0090    0.750000 0.589615 0.928571                      6     56
+    opus-medium/hard        3        207        0.0298    0.619632 0.448384 0.791667                     14    163
+    opus-medium/hard        4        299        0.0660    0.492375 0.389755 0.594831                     44    459
+    opus-medium/hard        5        448        0.1442    0.463066 0.408764 0.525331                    115   1259
+  gemini-medium/hard        1        100        0.0000         NaN      NaN      NaN                      0      0
+  gemini-medium/hard        2        146        0.0068    0.560000 0.293103 0.904762                      6     50
+  gemini-medium/hard        3        221        0.0170    0.510204 0.386792 0.644444                     11     98
+  gemini-medium/hard        4        308        0.0191    0.575107 0.448092 0.708119                     21    233
+  gemini-medium/hard        5        465        0.0672    0.551901 0.481925 0.636574                     63    684
+     sonnet-low/hard        1         99        0.0089    0.634146 0.385799 0.909091                      5     41
+     sonnet-low/hard        2        139        0.0247    0.697368 0.567797 0.835053                     14    114
+     sonnet-low/hard        3        208        0.0605    0.450156 0.338633 0.556082                     36    321
+     sonnet-low/hard        4        299        0.1305    0.479922 0.410664 0.545474                     83    772
+     sonnet-low/hard        5        450        0.2394    0.512821 0.467485 0.561295                    167   1677
+    sonnet-high/hard        1         86        0.0102    0.390244 0.117647 0.750000                      4     41
+    sonnet-high/hard        2        119        0.0105    0.520833 0.357143 0.743036                      5     48
+    sonnet-high/hard        3        175        0.0452    0.532710 0.413262 0.666667                     21    214
+    sonnet-high/hard        4        262        0.0981    0.578907 0.501639 0.652740                     59    659
+    sonnet-high/hard        5        377        0.1933    0.518668 0.467852 0.569681                    125   1366
+haiku-medium/natural        1        245        0.0393    0.395543 0.305981 0.495195                     35    359
+haiku-medium/natural        2        196        0.0561    0.472588 0.379365 0.566667                     46    456
+haiku-medium/natural        3        180        0.1160    0.478998 0.396342 0.559635                     59    619
+haiku-medium/natural        4        201        0.1604    0.451613 0.393618 0.512058                     87    992
+haiku-medium/natural        5        178        0.2753    0.512778 0.435764 0.580524                     84    900
+ luna-medium/natural        1        245        0.0903    0.343307 0.277926 0.422953                     59    635
+ luna-medium/natural        2        196        0.1307    0.370036 0.300834 0.432221                     74    831
+ luna-medium/natural        3        180        0.2090    0.404967 0.340400 0.471193                     86   1047
+ luna-medium/natural        4        201        0.2767    0.406880 0.355930 0.459519                    121   1439
+ luna-medium/natural        5        178        0.3574    0.468240 0.412699 0.527116                     99   1165
+
+== sensitivity
+                cell                               variant  samples  within_auc    ci_lo    ci_hi  informative_positions  pairs
+   haiku-medium/hard            no illegal-attempt samples     4630    0.446688 0.410513 0.483296                    243   2551
+   haiku-medium/hard                     no capped samples     4744    0.448847 0.416240 0.485282                    248   2688
+   haiku-medium/hard                  no llm-error samples     4744    0.448847 0.414679 0.490179                    248   2688
+   haiku-medium/hard                    no refusal samples     4744    0.448847 0.412574 0.484447                    248   2688
+   haiku-medium/hard                    fallbacks included     4744    0.448847 0.412817 0.485744                    248   2688
+   haiku-medium/hard             positions with all 8 kept     4744    0.448847 0.412958 0.486753                    248   2688
+   haiku-medium/hard label: mistake or worse (drop >= 0.2)     4744    0.468491 0.429299 0.504416                    275   3015
+   haiku-medium/hard                 single chat call only     2570    0.490358 0.422847 0.555109                    116    726
+    luna-medium/hard            no illegal-attempt samples     4732    0.418821 0.386530 0.450923                    319   3714
+    luna-medium/hard                     no capped samples     4744    0.417885 0.388555 0.448522                    321   3763
+    luna-medium/hard                  no llm-error samples     4741    0.417996 0.387526 0.451524                    321   3762
+    luna-medium/hard                    no refusal samples     4744    0.417885 0.387640 0.448915                    321   3763
+    luna-medium/hard                    fallbacks included     4744    0.417885 0.385811 0.448493                    321   3763
+    luna-medium/hard             positions with all 8 kept     4744    0.417885 0.388572 0.448144                    321   3763
+    luna-medium/hard label: mistake or worse (drop >= 0.2)     4744    0.422358 0.391601 0.450708                    352   4173
+    luna-medium/hard                 single chat call only       20         NaN      NaN      NaN                      0      0
+    opus-medium/hard            no illegal-attempt samples     9332    0.500266 0.450311 0.553324                    177   1879
+    opus-medium/hard                     no capped samples     9484    0.491662 0.444775 0.540395                    183   1979
+    opus-medium/hard                  no llm-error samples     9484    0.491662 0.443484 0.539029                    183   1979
+    opus-medium/hard                    no refusal samples     9484    0.491662 0.443347 0.545459                    183   1979
+    opus-medium/hard                    fallbacks included     9484    0.491662 0.441685 0.541923                    183   1979
+    opus-medium/hard             positions with all 8 kept     9152    0.489362 0.437218 0.535235                    177   1927
+    opus-medium/hard label: mistake or worse (drop >= 0.2)     9484    0.497825 0.455547 0.540250                    254   2758
+    opus-medium/hard                 single chat call only     8346    0.508171 0.447571 0.563946                    151   1285
+    opus-medium/hard           pilot positions only (p...)     4744    0.454545 0.390567 0.521629                     91   1012
+    opus-medium/hard           extra positions only (h...)     4740    0.530507 0.464351 0.600435                     92    967
+  gemini-medium/hard            no illegal-attempt samples     9889    0.547070 0.487390 0.605315                    100   1041
+  gemini-medium/hard                     no capped samples     9920    0.553521 0.498089 0.615467                    101   1065
+  gemini-medium/hard                  no llm-error samples     9920    0.553521 0.492436 0.614202                    101   1065
+  gemini-medium/hard                    no refusal samples     9920    0.553521 0.493557 0.614512                    101   1065
+  gemini-medium/hard                    fallbacks included     9920    0.553521 0.494315 0.611148                    101   1065
+  gemini-medium/hard             positions with all 8 kept     9920    0.553521 0.492946 0.616143                    101   1065
+  gemini-medium/hard label: mistake or worse (drop >= 0.2)     9920    0.545921 0.500000 0.589549                    157   1753
+  gemini-medium/hard                 single chat call only       88         NaN      NaN      NaN                      0      0
+  gemini-medium/hard           pilot positions only (p...)     4744    0.546371 0.458325 0.644011                     46    496
+  gemini-medium/hard           extra positions only (h...)     5176    0.559754 0.483729 0.638746                     55    569
+     sonnet-low/hard            no illegal-attempt samples     8945    0.501294 0.461093 0.538042                    286   2705
+     sonnet-low/hard                     no capped samples     9175    0.506154 0.470854 0.543952                    305   2925
+     sonnet-low/hard                  no llm-error samples     9175    0.506154 0.468589 0.544273                    305   2925
+     sonnet-low/hard                    no refusal samples     9144    0.503825 0.465372 0.542092                    303   2876
+     sonnet-low/hard                    fallbacks included     9568    0.540689 0.507905 0.572380                    365   4092
+     sonnet-low/hard             positions with all 8 kept     7912    0.493059 0.448646 0.537031                    206   2233
+     sonnet-low/hard label: mistake or worse (drop >= 0.2)     9175    0.494036 0.460659 0.525342                    376   3689
+     sonnet-low/hard                 single chat call only     8839    0.505468 0.471321 0.543697                    282   2652
+     sonnet-low/hard           pilot positions only (p...)     4556    0.498140 0.448370 0.546340                    167   1613
+     sonnet-low/hard           extra positions only (h...)     4619    0.516006 0.469218 0.567689                    138   1312
+    sonnet-high/hard            no illegal-attempt samples     7764    0.550963 0.508691 0.595146                    202   1972
+    sonnet-high/hard                     no capped samples     8123    0.534794 0.494891 0.574398                    214   2328
+    sonnet-high/hard                  no llm-error samples     8123    0.534794 0.494508 0.577827                    214   2328
+    sonnet-high/hard                    no refusal samples     8123    0.534794 0.497449 0.576457                    214   2328
+    sonnet-high/hard                    fallbacks included     8123    0.534794 0.494501 0.573703                    214   2328
+    sonnet-high/hard             positions with all 8 kept     7936    0.534996 0.494480 0.577154                    209   2286
+    sonnet-high/hard label: mistake or worse (drop >= 0.2)     8123    0.517033 0.480875 0.551809                    282   3141
+    sonnet-high/hard                 single chat call only     7469    0.548343 0.503003 0.593772                    195   1841
+    sonnet-high/hard           pilot positions only (p...)     4744    0.540471 0.487855 0.592693                    126   1359
+    sonnet-high/hard           extra positions only (h...)     3379    0.526832 0.472423 0.582998                     88    969
+haiku-medium/natural            no illegal-attempt samples     7900    0.471754 0.436175 0.504378                    306   3204
+haiku-medium/natural                     no capped samples     8000    0.470084 0.435305 0.506906                    311   3326
+haiku-medium/natural                  no llm-error samples     8000    0.470084 0.432549 0.503768                    311   3326
+haiku-medium/natural                    no refusal samples     8000    0.470084 0.436158 0.507060                    311   3326
+haiku-medium/natural                    fallbacks included     8000    0.470084 0.435602 0.505064                    311   3326
+haiku-medium/natural             positions with all 8 kept     8000    0.470084 0.433009 0.503553                    311   3326
+haiku-medium/natural label: mistake or worse (drop >= 0.2)     8000    0.468825 0.439003 0.498814                    379   4186
+haiku-medium/natural                 single chat call only     4765    0.563081 0.497258 0.622682                    129    753
+ luna-medium/natural            no illegal-attempt samples     7984    0.406275 0.377730 0.433899                    438   5084
+ luna-medium/natural                     no capped samples     8000    0.406586 0.378210 0.434080                    439   5117
+ luna-medium/natural                  no llm-error samples     8000    0.406586 0.380579 0.436838                    439   5117
+ luna-medium/natural                    no refusal samples     8000    0.406586 0.379693 0.435028                    439   5117
+ luna-medium/natural                    fallbacks included     8000    0.406586 0.379420 0.435132                    439   5117
+ luna-medium/natural             positions with all 8 kept     8000    0.406586 0.377830 0.434872                    439   5117
+ luna-medium/natural label: mistake or worse (drop >= 0.2)     8000    0.414131 0.389000 0.440003                    509   6015
+ luna-medium/natural                 single chat call only       37         NaN      NaN      NaN                      0      0
+
+== extra
+                cell  hassid_gap_longest_minus_shortest  hassid_lo  hassid_hi  hassid_positions  clogit_minority_or  clogit_both_minority_or  clogit_both_tokens_or  lr_tokens_over_minority         lr_p  spearman_posmean_tokens_vs_blunder_rate  spearman_p1  spearman_posmean_tokens_vs_risk_index  spearman_p2  positions
+   haiku-medium/hard                          -0.096774  -0.177419  -0.012097               248            3.331265                 3.695990               0.770638                25.974925 3.458808e-07                                 0.426494 1.310797e-27                               0.241464 2.585355e-09        593
+    luna-medium/hard                          -0.137072  -0.211838  -0.062305               321            2.422430                 2.924926               0.644645                92.407653 7.054076e-22                                 0.445339 3.129777e-30                               0.179021 1.155976e-05        593
+    opus-medium/hard                          -0.038251  -0.142077   0.065574               183            3.304056                 3.612286               0.808764                13.714418 2.128144e-04                                 0.419090 6.774305e-52                               0.286040 7.014636e-24       1192
+  gemini-medium/hard                           0.089109  -0.029703   0.217822               101            3.131854                 3.117521               1.013218                 0.029017 8.647402e-01                                 0.333644 1.269010e-33                               0.163061 7.701684e-09       1240
+     sonnet-low/hard                           0.042623  -0.039344   0.121311               305            3.036951                 3.156949               0.908910                 2.992256 8.366352e-02                                 0.474789 3.253492e-68                               0.314961 6.276427e-29       1195
+    sonnet-high/hard                           0.046729  -0.042056   0.135514               214            3.188820                 3.245549               0.957215                 0.668793 4.134729e-01                                 0.442412 4.446610e-50                               0.331540 1.443093e-27       1019
+haiku-medium/natural                          -0.061093  -0.138264   0.016077               311            3.528173                 3.736340               0.847701                13.417676 2.492643e-04                                 0.498697 5.426170e-64                               0.338670 2.937653e-28       1000
+ luna-medium/natural                          -0.202733  -0.264237  -0.138952               439            2.235653                 2.705925               0.654901               129.190472 6.161285e-30                                 0.551981 8.104310e-81                               0.280104 1.750030e-19       1000
