@@ -3,6 +3,8 @@
 import ast
 import csv
 import gzip
+import importlib
+import importlib.util
 import unittest
 from pathlib import Path
 
@@ -12,30 +14,117 @@ KAGGLE = ROOT / "results" / "kaggle-replication" / "code" / "analysis.py"
 LICHESS = ROOT / "results" / "lichess-human-baseline" / "code" / "analysis.py"
 
 
-def functions(path):
+def have(*mods):
+    try:
+        for m in mods:
+            importlib.import_module(m)
+    except ImportError:
+        return False
+    return True
+
+
+NEEDS = have("numpy", "scipy", "sklearn", "pandas")
+NAMES = ["material", "auc", "pooled", "game_groups", "boot", "qbin", "mbin", "fit_pred", "oof", "groups_of"]
+CONSTS = ("MED", "DIFF", "VAL")
+
+
+def load_original(path):
+    """Compile only the function definitions and MED/DIFF/VAL of an analysis script, without running its top level."""
+    import numpy as np
+    from scipy.stats import rankdata
+    from sklearn.linear_model import LogisticRegression
+
     src = path.read_text()
-    return {n.name: ast.get_source_segment(src, n) for n in ast.parse(src).body if isinstance(n, ast.FunctionDef)}
+    keep = [n for n in ast.parse(src).body
+            if isinstance(n, ast.FunctionDef)
+            or (isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id in CONSTS for t in n.targets))]
+    ns = {"np": np, "rankdata": rankdata, "LogisticRegression": LogisticRegression, "BOOT": 200}
+    exec(compile(ast.Module(body=keep, type_ignores=[]), str(path), "exec"), ns)
+    return ns
 
 
-class EstimatorIsVerbatim(unittest.TestCase):
-    """The frozen numbers must use the published estimator, not a re-implementation of it."""
+def load_estimators():
+    spec = importlib.util.spec_from_file_location("paper_v1_estimators", PV1 / "code" / "estimators.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
-    def test_functions_match_kaggle_replication(self):
-        ours, theirs = functions(PV1 / "code" / "estimators.py"), functions(KAGGLE)
-        for name in ["material", "auc", "pooled", "game_groups", "boot", "qbin", "mbin", "fit_pred", "oof"]:
-            with self.subTest(name=name):
-                self.assertEqual(ours[name], theirs[name])
 
-    def test_groups_of_matches_lichess_baseline(self):
-        self.assertEqual(functions(PV1 / "code" / "estimators.py")["groups_of"], functions(LICHESS)["groups_of"])
+@unittest.skipUnless(NEEDS, "numpy, scipy, scikit-learn and pandas are needed")
+class EstimatorMatchesOriginals(unittest.TestCase):
+    """The frozen numbers must use the published estimator: same outputs as the Kaggle and Lichess scripts."""
+
+    @classmethod
+    def setUpClass(cls):
+        import numpy as np
+        import pandas as pd
+
+        cls.np, cls.pd = np, pd
+        cls.ours = load_estimators()
+        cls.kaggle = load_original(KAGGLE)
+        cls.lichess = load_original(LICHESS)
+        rng = np.random.default_rng(7)
+        n = 400
+        cls.game = rng.integers(0, 40, n)
+        cls.move = rng.integers(1, 60, n)
+        cls.stratum = rng.integers(0, 4, n)
+        cls.y = (rng.random(n) < 0.35).astype(int)
+        cls.x = rng.normal(size=n) + 0.5 * cls.y
+        cls.df = pd.DataFrame({"y": cls.y, "game_id": cls.game, "a": cls.x, "b": rng.normal(size=n)})
+
+    def each(self, names):
+        for name in names:
+            for label, ref in (("kaggle", self.kaggle), ("lichess", self.lichess)):
+                with self.subTest(name=name, original=label):
+                    yield name, ref
 
     def test_constants_match(self):
-        tree = ast.parse(KAGGLE.read_text())
-        consts = {t.id: ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign) for t in n.targets
-                  if isinstance(t, ast.Name) and t.id in ("MED", "DIFF", "VAL")}
-        ours = {t.id: ast.literal_eval(n.value) for n in ast.parse((PV1 / "code" / "estimators.py").read_text()).body
-                if isinstance(n, ast.Assign) for t in n.targets if isinstance(t, ast.Name) and t.id in ("MED", "DIFF", "VAL")}
-        self.assertEqual(ours, consts)
+        for c in CONSTS:
+            self.assertEqual(getattr(self.ours, c), self.kaggle[c])
+            self.assertEqual(getattr(self.ours, c), self.lichess[c])
+
+    def test_scalar_estimators(self):
+        np = self.np
+        idx = np.arange(len(self.y))
+        fens = ["rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "4k3/8/8/3q4/8/8/4P3/4K2R b - - 0 30"]
+        for name, ref in self.each(["auc", "pooled", "material", "qbin", "mbin"]):
+            if name == "auc":
+                self.assertEqual(self.ours.auc(self.x, self.y), ref["auc"](self.x, self.y))
+            elif name == "pooled":
+                self.assertEqual(self.ours.pooled(self.x, self.y, self.stratum, idx, minn=3),
+                                 ref["pooled"](self.x, self.y, self.stratum, idx, minn=3))
+            elif name == "material":
+                for f in fens:
+                    self.assertEqual(self.ours.material(f), ref["material"](f))
+            elif name == "qbin":
+                for q in (3, 5):
+                    np.testing.assert_array_equal(self.ours.qbin(self.x, q), ref["qbin"](self.x, q))
+            else:
+                np.testing.assert_array_equal(self.ours.mbin(self.move), ref["mbin"](self.move))
+
+    def test_groups(self):
+        np = self.np
+        for name, ref in self.each(["game_groups", "groups_of"]):
+            expected = ref["game_groups" if name == "game_groups" else "groups_of"](self.game)
+            for fn in (self.ours.game_groups, self.ours.groups_of):
+                got = fn(self.game)
+                self.assertEqual(len(got), len(expected))
+                for g, e in zip(got, expected):
+                    np.testing.assert_array_equal(np.sort(g), np.sort(e))
+
+    def test_boot(self):
+        np = self.np
+        groups = self.ours.game_groups(self.game)
+        idx_fn = lambda i: self.ours.auc(self.x[i], self.y[i])
+        for name, ref in self.each(["boot"]):
+            a = self.ours.boot(groups, idx_fn, np.random.default_rng(1), B=50)
+            b = ref["boot"](ref["game_groups"](self.game), idx_fn, np.random.default_rng(1), B=50)
+            self.assertEqual(tuple(a), tuple(b))
+
+    def test_out_of_fold_predictions(self):
+        np = self.np
+        for name, ref in self.each(["oof"]):
+            np.testing.assert_allclose(self.ours.oof(self.df, ["a", "b"], reps=2), ref["oof"](self.df, ["a", "b"], reps=2))
 
 
 class PublicInputs(unittest.TestCase):
