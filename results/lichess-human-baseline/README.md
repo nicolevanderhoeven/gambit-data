@@ -9,7 +9,7 @@ Data: the first 1.5 GB (about 62 hours, from 1 Nov 2026) of `lichess_db_standard
 | Time matched AUC (move number x difficulty thirds) | 0.588 [0.580, 0.595] | 0.603 [0.597, 0.611] | 0.620 [0.613, 0.627] | 0.610 [0.606, 0.615] | 0.666 [0.662, 0.670] |
 | Held-out gain of time over position + difficulty | +0.007 | +0.007 | +0.010 | +0.008 [+0.008, +0.009] | +0.019 to +0.069 per model |
 
-Read the full write-up in the firstmate report (`data/og-lichess-human-baseline/report.md`); every table is in [`tables.md`](tables.md) and the CSVs, and the side-by-side with Kaggle and OG is in [`comparison.md`](comparison.md).
+Every table is in [`tables.md`](tables.md) and the CSVs, and the side-by-side with Kaggle and OG is in [`comparison.md`](comparison.md).
 
 ## Files
 
