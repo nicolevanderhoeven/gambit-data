@@ -59,3 +59,8 @@ In the OG games and the Kaggle replication, a longer think (latency, tokens) goe
 ## Deviations
 
 Any change after this commit is listed here, with the reason, in a later commit.
+
+Added after the main run (the code and the plan above are unchanged):
+
+- 7 of the 600 positions were not contested under the recomputed Stockfish 15.1 evaluation (|d14| > 400 cp), so the rule above dropped them, leaving 593, where none had been expected to drop out. Their OG-game grading (another Stockfish build for some batches) had them as contested, but the Stockfish 15.1 value in the Hugging Face difficulty table was already over 400 cp. The selection script should have filtered on that column.
+- 7 samples (5 Haiku, 2 Luna) were redrawn 6 times without success during a short network outage, and were filled by a second run of the same resumable command after the main run.

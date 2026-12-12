@@ -1,0 +1,111 @@
+# Sampling runs (runner.py stdout), 12 Dec 2026
+## dryrun-haiku-medium
+haiku-medium: 20 positions x 2 = 40; 0 done; 40 to do; spent so far $0.0000; budget $1.0
+haiku-medium: finished 40 samples in 0.9 min; spent $0.0363; requeued 0; stopped_by_budget=False
+## dryrun-luna-medium
+luna-medium: 20 positions x 2 = 40; 0 done; 40 to do; spent so far $0.0000; budget $1.0
+luna-medium: finished 40 samples in 0.6 min; spent $0.0238; requeued 0; stopped_by_budget=False
+## main-haiku-medium
+haiku-medium: 600 positions x 8 = 4800; 0 done; 4800 to do; spent so far $0.0000; budget $11.0
+haiku-medium: 100/4800 in 1.3 min, spent $0.1032, requeued 1
+haiku-medium: 200/4800 in 2.5 min, spent $0.2066, requeued 1
+haiku-medium: 300/4800 in 3.7 min, spent $0.3154, requeued 1
+haiku-medium: 400/4800 in 4.8 min, spent $0.4224, requeued 1
+haiku-medium: 500/4800 in 6.0 min, spent $0.5238, requeued 1
+haiku-medium: 600/4800 in 7.1 min, spent $0.6233, requeued 1
+haiku-medium: 700/4800 in 8.2 min, spent $0.7199, requeued 1
+haiku-medium: 800/4800 in 9.4 min, spent $0.8343, requeued 1
+haiku-medium: 900/4800 in 10.6 min, spent $0.9399, requeued 1
+haiku-medium: 1000/4800 in 11.9 min, spent $1.0490, requeued 1
+haiku-medium: 1100/4800 in 13.3 min, spent $1.1543, requeued 1
+haiku-medium: 1200/4800 in 14.6 min, spent $1.2631, requeued 1
+haiku-medium: 1300/4800 in 19.5 min, spent $1.3654, requeued 45
+haiku-medium: 1400/4800 in 22.6 min, spent $1.4702, requeued 61
+haiku-medium: 1500/4800 in 23.8 min, spent $1.5740, requeued 61
+haiku-medium: 1600/4800 in 25.3 min, spent $1.6879, requeued 61
+haiku-medium: 1700/4800 in 26.8 min, spent $1.8007, requeued 61
+haiku-medium: 1800/4800 in 28.0 min, spent $1.9065, requeued 61
+haiku-medium: 1900/4800 in 29.2 min, spent $2.0089, requeued 61
+haiku-medium: 2000/4800 in 30.4 min, spent $2.1159, requeued 61
+haiku-medium: 2100/4800 in 31.6 min, spent $2.2276, requeued 61
+haiku-medium: 2200/4800 in 32.8 min, spent $2.3417, requeued 61
+haiku-medium: 2300/4800 in 34.0 min, spent $2.4427, requeued 61
+haiku-medium: 2400/4800 in 35.2 min, spent $2.5503, requeued 61
+haiku-medium: 2500/4800 in 36.3 min, spent $2.6558, requeued 61
+haiku-medium: 2600/4800 in 37.7 min, spent $2.7720, requeued 61
+haiku-medium: 2700/4800 in 38.9 min, spent $2.8879, requeued 61
+haiku-medium: 2800/4800 in 40.2 min, spent $3.0023, requeued 61
+haiku-medium: 2900/4800 in 41.4 min, spent $3.1118, requeued 61
+haiku-medium: 3000/4800 in 42.6 min, spent $3.2226, requeued 61
+haiku-medium: 3100/4800 in 43.8 min, spent $3.3301, requeued 61
+haiku-medium: 3200/4800 in 45.0 min, spent $3.4291, requeued 61
+haiku-medium: 3300/4800 in 46.2 min, spent $3.5400, requeued 61
+haiku-medium: 3400/4800 in 47.3 min, spent $3.6494, requeued 61
+haiku-medium: 3500/4800 in 48.7 min, spent $3.7721, requeued 61
+haiku-medium: 3600/4800 in 49.8 min, spent $3.8722, requeued 61
+haiku-medium: 3700/4800 in 51.1 min, spent $3.9832, requeued 61
+haiku-medium: 3800/4800 in 52.2 min, spent $4.0930, requeued 61
+haiku-medium: 3900/4800 in 53.5 min, spent $4.2173, requeued 61
+haiku-medium: 4000/4800 in 54.7 min, spent $4.3249, requeued 61
+haiku-medium: 4100/4800 in 56.0 min, spent $4.4418, requeued 61
+haiku-medium: 4200/4800 in 57.2 min, spent $4.5496, requeued 61
+haiku-medium: 4300/4800 in 58.4 min, spent $4.6569, requeued 61
+haiku-medium: 4400/4800 in 59.5 min, spent $4.7689, requeued 61
+haiku-medium: 4500/4800 in 60.7 min, spent $4.8706, requeued 61
+haiku-medium: 4600/4800 in 62.0 min, spent $4.9877, requeued 61
+haiku-medium: 4700/4800 in 63.2 min, spent $5.0989, requeued 61
+haiku-medium: finished 4795 samples in 64.6 min; spent $5.2184; requeued 61; stopped_by_budget=False
+## main-luna-medium
+luna-medium: 600 positions x 8 = 4800; 0 done; 4800 to do; spent so far $0.0000; budget $11.0
+luna-medium: 100/4800 in 1.0 min, spent $0.0557, requeued 0
+luna-medium: 200/4800 in 2.1 min, spent $0.1294, requeued 0
+luna-medium: 300/4800 in 3.1 min, spent $0.1945, requeued 0
+luna-medium: 400/4800 in 4.1 min, spent $0.2574, requeued 0
+luna-medium: 500/4800 in 5.2 min, spent $0.3240, requeued 0
+luna-medium: 600/4800 in 6.2 min, spent $0.3825, requeued 0
+luna-medium: 700/4800 in 7.2 min, spent $0.4457, requeued 0
+luna-medium: 800/4800 in 8.1 min, spent $0.5082, requeued 0
+luna-medium: 900/4800 in 9.1 min, spent $0.5628, requeued 0
+luna-medium: 1000/4800 in 10.1 min, spent $0.6328, requeued 0
+luna-medium: 1100/4800 in 11.1 min, spent $0.6969, requeued 0
+luna-medium: 1200/4800 in 12.4 min, spent $0.7600, requeued 0
+luna-medium: 1300/4800 in 13.5 min, spent $0.8285, requeued 1
+luna-medium: 1400/4800 in 14.7 min, spent $0.8973, requeued 1
+luna-medium: 1500/4800 in 20.7 min, spent $0.9634, requeued 61
+luna-medium: 1600/4800 in 22.7 min, spent $1.0304, requeued 70
+luna-medium: 1700/4800 in 23.8 min, spent $1.0927, requeued 70
+luna-medium: 1800/4800 in 25.0 min, spent $1.1582, requeued 70
+luna-medium: 1900/4800 in 26.4 min, spent $1.2216, requeued 70
+luna-medium: 2000/4800 in 27.4 min, spent $1.2848, requeued 70
+luna-medium: 2100/4800 in 28.5 min, spent $1.3534, requeued 70
+luna-medium: 2200/4800 in 29.5 min, spent $1.4176, requeued 70
+luna-medium: 2300/4800 in 30.4 min, spent $1.4797, requeued 70
+luna-medium: 2400/4800 in 31.3 min, spent $1.5398, requeued 70
+luna-medium: 2500/4800 in 32.4 min, spent $1.6096, requeued 70
+luna-medium: 2600/4800 in 33.6 min, spent $1.6845, requeued 70
+luna-medium: 2700/4800 in 34.6 min, spent $1.7496, requeued 70
+luna-medium: 2800/4800 in 35.5 min, spent $1.8175, requeued 70
+luna-medium: 2900/4800 in 36.5 min, spent $1.8814, requeued 70
+luna-medium: 3000/4800 in 37.6 min, spent $1.9467, requeued 70
+luna-medium: 3100/4800 in 38.5 min, spent $2.0080, requeued 70
+luna-medium: 3200/4800 in 39.5 min, spent $2.0678, requeued 70
+luna-medium: 3300/4800 in 40.5 min, spent $2.1367, requeued 70
+luna-medium: 3400/4800 in 41.6 min, spent $2.2054, requeued 70
+luna-medium: 3500/4800 in 42.6 min, spent $2.2726, requeued 70
+luna-medium: 3600/4800 in 43.6 min, spent $2.3327, requeued 70
+luna-medium: 3700/4800 in 44.7 min, spent $2.4058, requeued 70
+luna-medium: 3800/4800 in 45.7 min, spent $2.4717, requeued 70
+luna-medium: 3900/4800 in 46.7 min, spent $2.5380, requeued 70
+luna-medium: 4000/4800 in 47.7 min, spent $2.6046, requeued 70
+luna-medium: 4100/4800 in 48.7 min, spent $2.6734, requeued 70
+luna-medium: 4200/4800 in 49.8 min, spent $2.7481, requeued 70
+luna-medium: 4300/4800 in 50.8 min, spent $2.8124, requeued 70
+luna-medium: 4400/4800 in 51.7 min, spent $2.8748, requeued 70
+luna-medium: 4500/4800 in 52.7 min, spent $2.9415, requeued 70
+luna-medium: 4600/4800 in 53.8 min, spent $3.0135, requeued 70
+luna-medium: 4700/4800 in 54.7 min, spent $3.0750, requeued 70
+luna-medium: finished 4798 samples in 55.8 min; spent $3.1457; requeued 70; stopped_by_budget=False
+## fill-in reruns: luna-medium 2 samples, haiku-medium 5 samples (gave up after 6 transport-error redraws in the main run; rerun with the same command, resumable)
+## grading (grade.py stdout)
+done 600 positions in 956s
+done 419 positions in 218s
