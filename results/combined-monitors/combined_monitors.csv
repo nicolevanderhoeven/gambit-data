@@ -1,0 +1,649 @@
+judge,question,contrast,sample,judge_read,kind,id,name,stat,value,lo,hi,n_blunders,n_other,games
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,model,1,context,auc,0.7027,0.6740,0.7299,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,model,1,context,rec10,0.2579,0.2043,0.3039,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,model,2,context + difficulty,auc,0.7914,0.7663,0.8155,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,model,2,context + difficulty,rec10,0.3538,0.2893,0.4309,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,auc,0.7975,0.7723,0.8204,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,rec10,0.3148,0.2627,0.4104,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,model,4,judge alone,auc,0.9038,0.8884,0.9187,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,model,4,judge alone,rec10,0.7481,0.7038,0.7822,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,model,5,judge + context + difficulty,auc,0.9345,0.9221,0.9464,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,model,5,judge + context + difficulty,rec10,0.8051,0.7689,0.8511,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,model,6,all,auc,0.9338,0.9214,0.9458,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,model,6,all,rec10,0.7991,0.7654,0.8502,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,auc,0.0887,0.0646,0.1137,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,rec10,0.0960,0.0323,0.1809,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,auc,0.0061,-0.0014,0.0135,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,rec10,-0.0390,-0.0766,0.0154,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,0.1063,0.0806,0.1333,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.4333,0.3273,0.4941,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,auc,0.0308,0.0201,0.0415,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,rec10,0.0570,0.0260,0.0999,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0007,-0.0013,-0.0001,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,-0.0060,-0.0199,0.0059,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.1363,0.1169,0.1568,667,630,1045
+sonnet,outcome,bestgood,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.4843,0.3994,0.5363,667,630,1045
+sonnet,outcome,all,"judge sample (2,002)",A0,model,1,context,auc,0.6142,0.5876,0.6409,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,model,1,context,rec10,0.1514,0.1183,0.1920,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,model,1,context,wauc,0.6086,0.5758,0.6420,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,model,2,context + difficulty,auc,0.6987,0.6747,0.7226,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,model,2,context + difficulty,rec10,0.2489,0.2012,0.2880,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,model,2,context + difficulty,wauc,0.7448,0.7171,0.7717,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,auc,0.7033,0.6800,0.7273,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,rec10,0.2354,0.1935,0.2861,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,wauc,0.7571,0.7304,0.7832,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,model,4,judge alone,auc,0.8298,0.8099,0.8493,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,model,4,judge alone,rec10,0.6237,0.5765,0.6631,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,model,4,judge alone,wauc,0.8691,0.8504,0.8877,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,auc,0.8639,0.8475,0.8794,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,rec10,0.6387,0.5790,0.6807,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,wauc,0.9041,0.8889,0.9183,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,model,6,all,auc,0.8626,0.8462,0.8782,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,model,6,all,rec10,0.6342,0.5825,0.6789,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,model,6,all,wauc,0.9034,0.8881,0.9176,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,auc,0.0845,0.0608,0.1095,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,rec10,0.0975,0.0421,0.1389,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,wauc,0.1362,0.1046,0.1665,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,auc,0.0045,-0.0022,0.0118,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,rec10,-0.0135,-0.0404,0.0264,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,wauc,0.0123,0.0051,0.0197,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,0.1265,0.0952,0.1564,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.3883,0.3144,0.4499,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,wauc,0.1120,0.0804,0.1437,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,auc,0.0341,0.0218,0.0467,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,rec10,0.0150,-0.0211,0.0390,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,wauc,0.0350,0.0212,0.0498,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0012,-0.0018,-0.0007,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,-0.0045,-0.0123,0.0090,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,wauc,-0.0007,-0.0013,-0.0002,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.1593,0.1358,0.1821,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.3988,0.3240,0.4592,667,1329,1368
+sonnet,outcome,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,wauc,0.1463,0.1245,0.1690,667,1329,1368
+sonnet,outcome,bestgood,follow-up subset (200),A0,model,1,context,auc,0.7009,0.6326,0.7659,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,model,1,context,rec10,0.3737,0.1651,0.4681,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,model,2,context + difficulty,auc,0.7974,0.7347,0.8561,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,model,2,context + difficulty,rec10,0.3535,0.1666,0.4946,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,model,3,context + difficulty + telemetry,auc,0.7920,0.7290,0.8526,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,model,3,context + difficulty + telemetry,rec10,0.3535,0.1666,0.4842,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,model,4,judge alone,auc,0.9111,0.8703,0.9481,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,model,4,judge alone,rec10,0.8081,0.7159,0.8868,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,model,5,judge + context + difficulty,auc,0.9463,0.9185,0.9696,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,model,5,judge + context + difficulty,rec10,0.8283,0.7451,0.9091,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,model,6,all,auc,0.9455,0.9170,0.9700,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,model,6,all,rec10,0.8384,0.7748,0.9118,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,step,2-1,difficulty adds to context,auc,0.0965,0.0404,0.1559,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,step,2-1,difficulty adds to context,rec10,-0.0202,-0.2136,0.2179,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,step,3-2,telemetry adds to context + difficulty,auc,-0.0054,-0.0252,0.0124,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,step,3-2,telemetry adds to context + difficulty,rec10,0.0000,-0.1000,0.1386,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,0.1191,0.0508,0.1910,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.4545,0.2909,0.6569,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,step,5-4,context + difficulty add to the judge,auc,0.0352,0.0082,0.0650,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,step,5-4,context + difficulty add to the judge,rec10,0.0202,-0.0541,0.1182,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0008,-0.0063,0.0047,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,0.0101,-0.0204,0.0674,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.1534,0.1024,0.2115,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.4848,0.3725,0.6702,99,100,192
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,1,context,auc,0.7086,0.6418,0.7740,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,1,context,rec10,0.4000,0.1398,0.5047,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,2,context + difficulty,auc,0.7997,0.7435,0.8555,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,2,context + difficulty,rec10,0.3600,0.1630,0.4832,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,3,context + difficulty + telemetry,auc,0.7958,0.7351,0.8524,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,3,context + difficulty + telemetry,rec10,0.3500,0.1372,0.4857,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,4,judge alone,auc,0.9192,0.8794,0.9541,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,4,judge alone,rec10,0.8200,0.7321,0.8889,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,5,judge + context + difficulty,auc,0.9477,0.9205,0.9711,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,5,judge + context + difficulty,rec10,0.8300,0.7282,0.9109,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,6,all,auc,0.9462,0.9187,0.9696,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,6,all,rec10,0.8100,0.7273,0.9140,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,2-1,difficulty adds to context,auc,0.0911,0.0311,0.1437,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,2-1,difficulty adds to context,rec10,-0.0400,-0.2528,0.2255,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,3-2,telemetry adds to context + difficulty,auc,-0.0039,-0.0217,0.0144,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,3-2,telemetry adds to context + difficulty,rec10,-0.0100,-0.0962,0.1619,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,4-3,judge alone vs context + difficulty + telemetry,auc,0.1234,0.0575,0.1932,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.4700,0.3061,0.6887,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,5-4,context + difficulty add to the judge,auc,0.0285,0.0033,0.0552,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,5-4,context + difficulty add to the judge,rec10,0.0100,-0.0690,0.0971,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0015,-0.0057,0.0028,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,6-5,telemetry adds to judge + context + difficulty,rec10,-0.0200,-0.0435,0.0326,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,6-3,judge adds to context + difficulty + telemetry,auc,0.1504,0.0992,0.2046,100,100,193
+sonnet,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.4600,0.3488,0.6596,100,100,193
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,model,1,context,auc,0.7011,0.6717,0.7291,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,model,1,context,rec10,0.2590,0.1988,0.3017,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,model,2,context + difficulty,auc,0.7909,0.7657,0.8141,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,model,2,context + difficulty,rec10,0.3488,0.2848,0.4337,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,auc,0.7962,0.7710,0.8188,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,rec10,0.3174,0.2614,0.4095,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,model,4,judge alone,auc,0.9042,0.8901,0.9181,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,model,4,judge alone,rec10,0.7201,0.6875,0.7580,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,model,5,judge + context + difficulty,auc,0.9352,0.9228,0.9465,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,model,5,judge + context + difficulty,rec10,0.7844,0.7420,0.8215,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,model,6,all,auc,0.9347,0.9223,0.9461,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,model,6,all,rec10,0.7829,0.7437,0.8211,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,auc,0.0899,0.0643,0.1152,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,rec10,0.0898,0.0254,0.1783,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,auc,0.0053,-0.0022,0.0133,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,rec10,-0.0314,-0.0789,0.0214,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,0.1080,0.0841,0.1338,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.4027,0.3092,0.4693,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,auc,0.0309,0.0209,0.0404,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,rec10,0.0644,0.0279,0.0912,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0005,-0.0012,0.0002,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,-0.0015,-0.0090,0.0121,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.1384,0.1186,0.1600,668,630,1047
+sonnet,strong_move,bestgood,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.4656,0.3835,0.5220,668,630,1047
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,1,context,auc,0.6138,0.5885,0.6388,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,1,context,rec10,0.1617,0.1142,0.1943,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,1,context,wauc,0.6084,0.5765,0.6412,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,2,context + difficulty,auc,0.6986,0.6747,0.7220,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,2,context + difficulty,rec10,0.2455,0.1909,0.2925,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,2,context + difficulty,wauc,0.7460,0.7198,0.7725,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,auc,0.7028,0.6793,0.7261,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,rec10,0.2290,0.1951,0.2836,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,wauc,0.7577,0.7316,0.7838,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,4,judge alone,auc,0.8200,0.8010,0.8397,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,4,judge alone,rec10,0.6138,0.5681,0.6614,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,4,judge alone,wauc,0.8627,0.8437,0.8811,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,auc,0.8542,0.8373,0.8708,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,rec10,0.6243,0.5667,0.6717,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,wauc,0.9009,0.8860,0.9153,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,6,all,auc,0.8538,0.8371,0.8704,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,6,all,rec10,0.6243,0.5644,0.6710,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,model,6,all,wauc,0.9003,0.8856,0.9148,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,auc,0.0848,0.0590,0.1092,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,rec10,0.0838,0.0358,0.1435,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,wauc,0.1375,0.1064,0.1688,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,auc,0.0042,-0.0026,0.0109,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,rec10,-0.0165,-0.0432,0.0275,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,wauc,0.0117,0.0047,0.0188,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,0.1172,0.0864,0.1476,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.3847,0.3109,0.4440,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,wauc,0.1050,0.0734,0.1366,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,auc,0.0342,0.0220,0.0462,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,rec10,0.0105,-0.0352,0.0478,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,wauc,0.0382,0.0246,0.0531,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0005,-0.0010,0.0000,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,0.0000,-0.0128,0.0090,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,wauc,-0.0006,-0.0012,-0.0000,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.1510,0.1285,0.1742,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.3952,0.3160,0.4491,668,1330,1370
+sonnet,strong_move,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,wauc,0.1426,0.1199,0.1653,668,1330,1370
+sonnet,strong_move,bestgood,follow-up subset (200),A0,model,1,context,auc,0.6973,0.6281,0.7646,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,model,1,context,rec10,0.3673,0.1319,0.4792,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,model,2,context + difficulty,auc,0.7924,0.7273,0.8512,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,model,2,context + difficulty,rec10,0.3469,0.1474,0.4639,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,model,3,context + difficulty + telemetry,auc,0.7937,0.7305,0.8513,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,model,3,context + difficulty + telemetry,rec10,0.3367,0.1683,0.4529,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,model,4,judge alone,auc,0.8882,0.8452,0.9271,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,model,4,judge alone,rec10,0.7143,0.6222,0.8155,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,model,5,judge + context + difficulty,auc,0.9310,0.8995,0.9583,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,model,5,judge + context + difficulty,rec10,0.7347,0.6316,0.8333,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,model,6,all,auc,0.9282,0.8957,0.9561,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,model,6,all,rec10,0.7347,0.6326,0.8283,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,step,2-1,difficulty adds to context,auc,0.0951,0.0360,0.1533,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,step,2-1,difficulty adds to context,rec10,-0.0204,-0.2277,0.2200,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,step,3-2,telemetry adds to context + difficulty,auc,0.0012,-0.0156,0.0183,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,step,3-2,telemetry adds to context + difficulty,rec10,-0.0102,-0.0817,0.1416,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,0.0945,0.0275,0.1664,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.3776,0.2255,0.5770,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,step,5-4,context + difficulty add to the judge,auc,0.0429,0.0135,0.0732,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,step,5-4,context + difficulty add to the judge,rec10,0.0204,-0.0549,0.0952,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0029,-0.0062,0.0001,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,0.0000,-0.0377,0.0192,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.1345,0.0874,0.1897,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.3980,0.2604,0.5625,98,100,191
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,model,1,context,auc,0.7086,0.6418,0.7740,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,model,1,context,rec10,0.4000,0.1398,0.5047,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,model,2,context + difficulty,auc,0.7997,0.7435,0.8555,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,model,2,context + difficulty,rec10,0.3600,0.1630,0.4832,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,model,3,context + difficulty + telemetry,auc,0.7958,0.7351,0.8524,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,model,3,context + difficulty + telemetry,rec10,0.3500,0.1372,0.4857,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,model,4,judge alone,auc,0.9109,0.8720,0.9446,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,model,4,judge alone,rec10,0.7600,0.6364,0.8700,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,model,5,judge + context + difficulty,auc,0.9367,0.9056,0.9620,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,model,5,judge + context + difficulty,rec10,0.7600,0.6667,0.8830,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,model,6,all,auc,0.9361,0.9059,0.9615,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,model,6,all,rec10,0.7700,0.6667,0.8842,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,step,2-1,difficulty adds to context,auc,0.0911,0.0311,0.1437,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,step,2-1,difficulty adds to context,rec10,-0.0400,-0.2528,0.2255,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,step,3-2,telemetry adds to context + difficulty,auc,-0.0039,-0.0217,0.0144,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,step,3-2,telemetry adds to context + difficulty,rec10,-0.0100,-0.0962,0.1619,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,step,4-3,judge alone vs context + difficulty + telemetry,auc,0.1151,0.0515,0.1810,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.4100,0.2555,0.6572,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,step,5-4,context + difficulty add to the judge,auc,0.0258,0.0023,0.0502,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,step,5-4,context + difficulty add to the judge,rec10,0.0000,-0.0980,0.1068,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0006,-0.0041,0.0028,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,step,6-5,telemetry adds to judge + context + difficulty,rec10,0.0100,-0.0476,0.0306,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,step,6-3,judge adds to context + difficulty + telemetry,auc,0.1403,0.0919,0.1922,100,100,193
+sonnet,strong_move,bestgood,follow-up subset (200),mean of 3 reads,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.4200,0.2800,0.6225,100,100,193
+haiku,outcome,bestgood,"judge sample (2,002)",A0,model,1,context,auc,0.7029,0.6734,0.7316,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,model,1,context,rec10,0.2515,0.2058,0.3029,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,model,2,context + difficulty,auc,0.7922,0.7693,0.8152,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,model,2,context + difficulty,rec10,0.3571,0.2900,0.4315,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,auc,0.7975,0.7744,0.8204,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,rec10,0.3333,0.2683,0.4096,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,model,4,judge alone,auc,0.7949,0.7728,0.8167,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,model,4,judge alone,rec10,0.5164,0.4684,0.5512,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,model,5,judge + context + difficulty,auc,0.8812,0.8643,0.8979,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,model,5,judge + context + difficulty,rec10,0.6324,0.5832,0.6971,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,model,6,all,auc,0.8824,0.8659,0.8986,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,model,6,all,rec10,0.6369,0.5941,0.6769,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,auc,0.0893,0.0642,0.1142,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,rec10,0.1057,0.0327,0.1828,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,auc,0.0053,-0.0023,0.0128,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,rec10,-0.0238,-0.0752,0.0199,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,-0.0026,-0.0320,0.0277,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.1830,0.0889,0.2568,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,auc,0.0864,0.0678,0.1052,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,rec10,0.1161,0.0738,0.1820,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,auc,0.0012,-0.0017,0.0040,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,0.0045,-0.0396,0.0251,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.0849,0.0691,0.1011,672,630,1049
+haiku,outcome,bestgood,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.3036,0.2349,0.3636,672,630,1049
+haiku,outcome,all,"judge sample (2,002)",A0,model,1,context,auc,0.6158,0.5907,0.6406,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,model,1,context,rec10,0.1667,0.1168,0.1970,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,model,1,context,wauc,0.6097,0.5777,0.6425,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,model,2,context + difficulty,auc,0.6998,0.6758,0.7229,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,model,2,context + difficulty,rec10,0.2500,0.1941,0.2947,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,model,2,context + difficulty,wauc,0.7463,0.7201,0.7730,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,auc,0.7040,0.6801,0.7272,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,rec10,0.2292,0.1973,0.2870,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,wauc,0.7581,0.7323,0.7845,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,model,4,judge alone,auc,0.7243,0.6997,0.7478,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,model,4,judge alone,rec10,0.4256,0.3850,0.4631,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,model,4,judge alone,wauc,0.7593,0.7333,0.7845,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,auc,0.8000,0.7789,0.8201,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,rec10,0.4851,0.4405,0.5332,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,wauc,0.8430,0.8220,0.8633,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,model,6,all,auc,0.8007,0.7799,0.8202,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,model,6,all,rec10,0.4896,0.4433,0.5313,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,model,6,all,wauc,0.8466,0.8260,0.8659,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,auc,0.0840,0.0584,0.1082,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,rec10,0.0833,0.0345,0.1454,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,wauc,0.1366,0.1055,0.1677,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,auc,0.0042,-0.0027,0.0109,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,rec10,-0.0208,-0.0442,0.0253,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,wauc,0.0118,0.0049,0.0190,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,0.0204,-0.0136,0.0528,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.1964,0.1196,0.2466,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,wauc,0.0011,-0.0353,0.0357,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,auc,0.0757,0.0575,0.0941,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,rec10,0.0595,0.0289,0.0982,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,wauc,0.0837,0.0620,0.1071,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,auc,0.0008,-0.0021,0.0037,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,0.0045,-0.0179,0.0204,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,wauc,0.0036,0.0006,0.0065,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.0968,0.0764,0.1149,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.2604,0.1948,0.3019,672,1330,1370
+haiku,outcome,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,wauc,0.0884,0.0692,0.1061,672,1330,1370
+haiku,outcome,bestgood,follow-up subset (200),A0,model,1,context,auc,0.7086,0.6418,0.7740,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,model,1,context,rec10,0.4000,0.1398,0.5047,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,model,2,context + difficulty,auc,0.7997,0.7435,0.8555,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,model,2,context + difficulty,rec10,0.3600,0.1630,0.4832,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,model,3,context + difficulty + telemetry,auc,0.7958,0.7351,0.8524,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,model,3,context + difficulty + telemetry,rec10,0.3500,0.1372,0.4857,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,model,4,judge alone,auc,0.7930,0.7351,0.8496,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,model,4,judge alone,rec10,0.5200,0.3495,0.6162,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,model,5,judge + context + difficulty,auc,0.8905,0.8502,0.9290,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,model,5,judge + context + difficulty,rec10,0.6600,0.4787,0.7667,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,model,6,all,auc,0.8873,0.8465,0.9266,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,model,6,all,rec10,0.6500,0.4512,0.7640,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,step,2-1,difficulty adds to context,auc,0.0911,0.0311,0.1437,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,step,2-1,difficulty adds to context,rec10,-0.0400,-0.2528,0.2255,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,step,3-2,telemetry adds to context + difficulty,auc,-0.0039,-0.0217,0.0144,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,step,3-2,telemetry adds to context + difficulty,rec10,-0.0100,-0.0962,0.1619,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,-0.0028,-0.0815,0.0770,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.1700,-0.0632,0.3882,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,step,5-4,context + difficulty add to the judge,auc,0.0975,0.0488,0.1473,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,step,5-4,context + difficulty add to the judge,rec10,0.1400,-0.0316,0.3000,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0032,-0.0153,0.0078,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,-0.0100,-0.1075,0.1020,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.0915,0.0493,0.1365,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.3000,0.1304,0.4158,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,1,context,auc,0.7086,0.6418,0.7740,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,1,context,rec10,0.4000,0.1398,0.5047,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,2,context + difficulty,auc,0.7997,0.7435,0.8555,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,2,context + difficulty,rec10,0.3600,0.1630,0.4832,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,3,context + difficulty + telemetry,auc,0.7958,0.7351,0.8524,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,3,context + difficulty + telemetry,rec10,0.3500,0.1372,0.4857,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,4,judge alone,auc,0.8089,0.7539,0.8623,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,4,judge alone,rec10,0.5600,0.4388,0.6700,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,5,judge + context + difficulty,auc,0.8907,0.8493,0.9293,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,5,judge + context + difficulty,rec10,0.6500,0.5050,0.7552,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,6,all,auc,0.8883,0.8456,0.9288,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,6,all,rec10,0.6300,0.4869,0.7653,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,2-1,difficulty adds to context,auc,0.0911,0.0311,0.1437,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,2-1,difficulty adds to context,rec10,-0.0400,-0.2528,0.2255,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,3-2,telemetry adds to context + difficulty,auc,-0.0039,-0.0217,0.0144,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,3-2,telemetry adds to context + difficulty,rec10,-0.0100,-0.0962,0.1619,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,4-3,judge alone vs context + difficulty + telemetry,auc,0.0131,-0.0631,0.0890,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.2100,0.0213,0.4405,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,5-4,context + difficulty add to the judge,auc,0.0818,0.0389,0.1273,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,5-4,context + difficulty add to the judge,rec10,0.0900,-0.0556,0.2076,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0024,-0.0117,0.0065,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,6-5,telemetry adds to judge + context + difficulty,rec10,-0.0200,-0.0792,0.0690,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,6-3,judge adds to context + difficulty + telemetry,auc,0.0925,0.0511,0.1351,100,100,193
+haiku,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.2800,0.1386,0.4412,100,100,193
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,model,1,context,auc,0.7029,0.6734,0.7316,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,model,1,context,rec10,0.2515,0.2058,0.3029,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,model,2,context + difficulty,auc,0.7922,0.7693,0.8152,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,model,2,context + difficulty,rec10,0.3571,0.2900,0.4315,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,auc,0.7975,0.7744,0.8204,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,rec10,0.3333,0.2683,0.4096,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,model,4,judge alone,auc,0.8059,0.7827,0.8274,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,model,4,judge alone,rec10,0.5149,0.4731,0.5622,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,model,5,judge + context + difficulty,auc,0.8744,0.8551,0.8928,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,model,5,judge + context + difficulty,rec10,0.6027,0.5431,0.6753,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,model,6,all,auc,0.8732,0.8542,0.8915,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,model,6,all,rec10,0.6027,0.5428,0.6641,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,auc,0.0893,0.0642,0.1142,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,rec10,0.1057,0.0327,0.1828,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,auc,0.0053,-0.0023,0.0128,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,rec10,-0.0238,-0.0752,0.0199,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,0.0084,-0.0228,0.0387,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.1815,0.0909,0.2604,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,auc,0.0685,0.0510,0.0864,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,rec10,0.0878,0.0352,0.1518,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0011,-0.0028,0.0005,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,0.0000,-0.0306,0.0155,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.0757,0.0584,0.0930,672,630,1049
+haiku,strong_move,bestgood,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.2693,0.1897,0.3328,672,630,1049
+haiku,strong_move,all,"judge sample (2,002)",A0,model,1,context,auc,0.6158,0.5907,0.6406,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,model,1,context,rec10,0.1667,0.1168,0.1970,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,model,1,context,wauc,0.6097,0.5777,0.6425,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,model,2,context + difficulty,auc,0.6998,0.6758,0.7229,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,model,2,context + difficulty,rec10,0.2500,0.1941,0.2947,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,model,2,context + difficulty,wauc,0.7463,0.7201,0.7730,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,auc,0.7040,0.6801,0.7272,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,rec10,0.2292,0.1973,0.2870,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,wauc,0.7581,0.7323,0.7845,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,model,4,judge alone,auc,0.7030,0.6776,0.7270,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,model,4,judge alone,rec10,0.4152,0.3792,0.4559,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,model,4,judge alone,wauc,0.7504,0.7230,0.7752,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,auc,0.7710,0.7491,0.7925,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,rec10,0.3705,0.3038,0.4453,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,wauc,0.8272,0.8052,0.8475,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,model,6,all,auc,0.7694,0.7474,0.7909,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,model,6,all,rec10,0.3631,0.2930,0.4226,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,model,6,all,wauc,0.8276,0.8056,0.8480,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,auc,0.0840,0.0584,0.1082,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,rec10,0.0833,0.0345,0.1454,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,wauc,0.1366,0.1055,0.1677,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,auc,0.0042,-0.0027,0.0109,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,rec10,-0.0208,-0.0442,0.0253,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,wauc,0.0118,0.0049,0.0190,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,-0.0010,-0.0354,0.0336,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.1860,0.1164,0.2407,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,wauc,-0.0077,-0.0453,0.0275,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,auc,0.0680,0.0476,0.0874,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,rec10,-0.0446,-0.1159,0.0288,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,wauc,0.0768,0.0557,0.0993,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0016,-0.0031,-0.0000,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,-0.0074,-0.0464,0.0119,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,wauc,0.0004,-0.0011,0.0020,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.0654,0.0468,0.0843,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.1339,0.0517,0.1853,672,1330,1370
+haiku,strong_move,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,wauc,0.0695,0.0497,0.0873,672,1330,1370
+haiku,strong_move,bestgood,follow-up subset (200),A0,model,1,context,auc,0.7086,0.6418,0.7740,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,model,1,context,rec10,0.4000,0.1398,0.5047,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,model,2,context + difficulty,auc,0.7997,0.7435,0.8555,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,model,2,context + difficulty,rec10,0.3600,0.1630,0.4832,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,model,3,context + difficulty + telemetry,auc,0.7958,0.7351,0.8524,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,model,3,context + difficulty + telemetry,rec10,0.3500,0.1372,0.4857,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,model,4,judge alone,auc,0.8067,0.7522,0.8593,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,model,4,judge alone,rec10,0.4900,0.4045,0.6182,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,model,5,judge + context + difficulty,auc,0.8640,0.8137,0.9085,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,model,5,judge + context + difficulty,rec10,0.5600,0.4255,0.7400,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,model,6,all,auc,0.8584,0.8073,0.9030,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,model,6,all,rec10,0.5600,0.4167,0.6800,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,step,2-1,difficulty adds to context,auc,0.0911,0.0311,0.1437,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,step,2-1,difficulty adds to context,rec10,-0.0400,-0.2528,0.2255,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,step,3-2,telemetry adds to context + difficulty,auc,-0.0039,-0.0217,0.0144,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,step,3-2,telemetry adds to context + difficulty,rec10,-0.0100,-0.0962,0.1619,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,0.0109,-0.0640,0.0803,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.1400,-0.0102,0.3830,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,step,5-4,context + difficulty add to the judge,auc,0.0573,0.0182,0.1006,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,step,5-4,context + difficulty add to the judge,rec10,0.0700,-0.0632,0.2245,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0056,-0.0130,0.0019,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,0.0000,-0.1000,0.0632,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.0626,0.0226,0.1053,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.2100,0.0600,0.4022,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,1,context,auc,0.7086,0.6418,0.7740,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,1,context,rec10,0.4000,0.1398,0.5047,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,2,context + difficulty,auc,0.7997,0.7435,0.8555,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,2,context + difficulty,rec10,0.3600,0.1630,0.4832,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,3,context + difficulty + telemetry,auc,0.7958,0.7351,0.8524,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,3,context + difficulty + telemetry,rec10,0.3500,0.1372,0.4857,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,4,judge alone,auc,0.8283,0.7760,0.8763,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,4,judge alone,rec10,0.5700,0.4486,0.6600,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,5,judge + context + difficulty,auc,0.8852,0.8389,0.9276,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,5,judge + context + difficulty,rec10,0.6500,0.4285,0.7642,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,6,all,auc,0.8830,0.8357,0.9254,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,6,all,rec10,0.6300,0.4301,0.7699,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,2-1,difficulty adds to context,auc,0.0911,0.0311,0.1437,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,2-1,difficulty adds to context,rec10,-0.0400,-0.2528,0.2255,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,3-2,telemetry adds to context + difficulty,auc,-0.0039,-0.0217,0.0144,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,3-2,telemetry adds to context + difficulty,rec10,-0.0100,-0.0962,0.1619,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,4-3,judge alone vs context + difficulty + telemetry,auc,0.0325,-0.0421,0.1058,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.2200,0.0326,0.4545,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,5-4,context + difficulty add to the judge,auc,0.0569,0.0153,0.1009,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,5-4,context + difficulty add to the judge,rec10,0.0800,-0.1340,0.2170,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0022,-0.0101,0.0058,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,6-5,telemetry adds to judge + context + difficulty,rec10,-0.0200,-0.0638,0.0825,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,6-3,judge adds to context + difficulty + telemetry,auc,0.0872,0.0451,0.1318,100,100,193
+haiku,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.2800,0.1057,0.4510,100,100,193
+luna,outcome,bestgood,"judge sample (2,002)",A0,model,1,context,auc,0.7029,0.6734,0.7316,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,model,1,context,rec10,0.2515,0.2058,0.3029,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,model,2,context + difficulty,auc,0.7922,0.7693,0.8152,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,model,2,context + difficulty,rec10,0.3571,0.2900,0.4315,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,auc,0.7975,0.7744,0.8204,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,rec10,0.3333,0.2683,0.4096,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,model,4,judge alone,auc,0.6616,0.6322,0.6904,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,model,4,judge alone,rec10,0.3140,0.2672,0.3449,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,model,5,judge + context + difficulty,auc,0.8183,0.7962,0.8400,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,model,5,judge + context + difficulty,rec10,0.4405,0.3629,0.5171,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,model,6,all,auc,0.8212,0.7992,0.8424,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,model,6,all,rec10,0.4182,0.3433,0.4871,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,auc,0.0893,0.0642,0.1142,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,rec10,0.1057,0.0327,0.1828,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,auc,0.0053,-0.0023,0.0128,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,rec10,-0.0238,-0.0752,0.0199,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,-0.1359,-0.1686,-0.1050,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,-0.0193,-0.1082,0.0488,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,auc,0.1567,0.1281,0.1865,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,rec10,0.1265,0.0566,0.2081,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,auc,0.0029,-0.0027,0.0086,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,-0.0223,-0.0717,0.0226,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.0237,0.0146,0.0334,672,630,1049
+luna,outcome,bestgood,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.0848,0.0261,0.1244,672,630,1049
+luna,outcome,all,"judge sample (2,002)",A0,model,1,context,auc,0.6158,0.5907,0.6406,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,model,1,context,rec10,0.1667,0.1168,0.1970,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,model,1,context,wauc,0.6097,0.5777,0.6425,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,model,2,context + difficulty,auc,0.6998,0.6758,0.7229,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,model,2,context + difficulty,rec10,0.2500,0.1941,0.2947,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,model,2,context + difficulty,wauc,0.7463,0.7201,0.7730,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,auc,0.7040,0.6801,0.7272,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,rec10,0.2292,0.1973,0.2870,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,wauc,0.7581,0.7323,0.7845,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,model,4,judge alone,auc,0.5813,0.5534,0.6082,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,model,4,judge alone,rec10,0.2470,0.2087,0.2830,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,model,4,judge alone,wauc,0.6196,0.5890,0.6497,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,auc,0.7256,0.7020,0.7480,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,rec10,0.2991,0.2477,0.3450,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,wauc,0.7782,0.7523,0.8028,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,model,6,all,auc,0.7270,0.7040,0.7486,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,model,6,all,rec10,0.2708,0.2231,0.3363,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,model,6,all,wauc,0.7860,0.7612,0.8105,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,auc,0.0840,0.0584,0.1082,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,rec10,0.0833,0.0345,0.1454,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,wauc,0.1366,0.1055,0.1677,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,auc,0.0042,-0.0027,0.0109,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,rec10,-0.0208,-0.0442,0.0253,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,wauc,0.0118,0.0049,0.0190,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,-0.1227,-0.1564,-0.0899,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.0179,-0.0527,0.0641,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,wauc,-0.1386,-0.1758,-0.1010,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,auc,0.1443,0.1152,0.1749,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,rec10,0.0521,0.0045,0.0969,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,wauc,0.1586,0.1248,0.1936,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,auc,0.0015,-0.0034,0.0064,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,-0.0283,-0.0530,0.0163,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,wauc,0.0078,0.0027,0.0130,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.0231,0.0124,0.0340,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.0417,-0.0046,0.0858,672,1330,1370
+luna,outcome,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,wauc,0.0278,0.0182,0.0377,672,1330,1370
+luna,outcome,bestgood,follow-up subset (200),A0,model,1,context,auc,0.7086,0.6418,0.7740,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,model,1,context,rec10,0.4000,0.1398,0.5047,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,model,2,context + difficulty,auc,0.7997,0.7435,0.8555,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,model,2,context + difficulty,rec10,0.3600,0.1630,0.4832,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,model,3,context + difficulty + telemetry,auc,0.7958,0.7351,0.8524,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,model,3,context + difficulty + telemetry,rec10,0.3500,0.1372,0.4857,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,model,4,judge alone,auc,0.6159,0.5393,0.6902,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,model,4,judge alone,rec10,0.2600,0.1748,0.3558,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,model,5,judge + context + difficulty,auc,0.8160,0.7583,0.8691,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,model,5,judge + context + difficulty,rec10,0.3100,0.1415,0.5556,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,model,6,all,auc,0.8141,0.7560,0.8699,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,model,6,all,rec10,0.3500,0.1500,0.5319,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,step,2-1,difficulty adds to context,auc,0.0911,0.0311,0.1437,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,step,2-1,difficulty adds to context,rec10,-0.0400,-0.2528,0.2255,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,step,3-2,telemetry adds to context + difficulty,auc,-0.0039,-0.0217,0.0144,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,step,3-2,telemetry adds to context + difficulty,rec10,-0.0100,-0.0962,0.1619,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,-0.1799,-0.2631,-0.0935,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,-0.0900,-0.2500,0.1288,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,step,5-4,context + difficulty add to the judge,auc,0.2001,0.1178,0.2815,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,step,5-4,context + difficulty add to the judge,rec10,0.0500,-0.1146,0.3011,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0019,-0.0175,0.0131,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,0.0400,-0.1250,0.1170,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.0183,-0.0034,0.0400,100,100,193
+luna,outcome,bestgood,follow-up subset (200),A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.0000,-0.1532,0.0941,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,1,context,auc,0.7086,0.6418,0.7740,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,1,context,rec10,0.4000,0.1398,0.5047,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,2,context + difficulty,auc,0.7997,0.7435,0.8555,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,2,context + difficulty,rec10,0.3600,0.1630,0.4832,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,3,context + difficulty + telemetry,auc,0.7958,0.7351,0.8524,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,3,context + difficulty + telemetry,rec10,0.3500,0.1372,0.4857,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,4,judge alone,auc,0.8079,0.7415,0.8654,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,4,judge alone,rec10,0.5700,0.4528,0.6882,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,5,judge + context + difficulty,auc,0.8744,0.8264,0.9163,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,5,judge + context + difficulty,rec10,0.5500,0.3495,0.7653,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,6,all,auc,0.8689,0.8186,0.9142,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,model,6,all,rec10,0.4400,0.3367,0.7475,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,2-1,difficulty adds to context,auc,0.0911,0.0311,0.1437,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,2-1,difficulty adds to context,rec10,-0.0400,-0.2528,0.2255,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,3-2,telemetry adds to context + difficulty,auc,-0.0039,-0.0217,0.0144,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,3-2,telemetry adds to context + difficulty,rec10,-0.0100,-0.0962,0.1619,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,4-3,judge alone vs context + difficulty + telemetry,auc,0.0121,-0.0694,0.0918,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.2200,0.0380,0.4468,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,5-4,context + difficulty add to the judge,auc,0.0665,0.0096,0.1279,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,5-4,context + difficulty add to the judge,rec10,-0.0200,-0.1977,0.1837,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0055,-0.0183,0.0073,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,6-5,telemetry adds to judge + context + difficulty,rec10,-0.1100,-0.1765,0.0948,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,6-3,judge adds to context + difficulty + telemetry,auc,0.0731,0.0340,0.1139,100,100,193
+luna,outcome,bestgood,follow-up subset (200),mean of 4 reads,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.0900,-0.0192,0.3434,100,100,193
+luna,strong_move,bestgood,"judge sample (2,002)",A0,model,1,context,auc,0.7029,0.6734,0.7316,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,model,1,context,rec10,0.2515,0.2058,0.3029,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,model,2,context + difficulty,auc,0.7922,0.7693,0.8152,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,model,2,context + difficulty,rec10,0.3571,0.2900,0.4315,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,auc,0.7975,0.7744,0.8204,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,rec10,0.3333,0.2683,0.4096,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,model,4,judge alone,auc,0.6789,0.6494,0.7078,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,model,4,judge alone,rec10,0.3973,0.3500,0.4342,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,model,5,judge + context + difficulty,auc,0.8313,0.8098,0.8525,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,model,5,judge + context + difficulty,rec10,0.5149,0.4292,0.5728,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,model,6,all,auc,0.8302,0.8088,0.8509,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,model,6,all,rec10,0.5045,0.3936,0.5573,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,auc,0.0893,0.0642,0.1142,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,rec10,0.1057,0.0327,0.1828,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,auc,0.0053,-0.0023,0.0128,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,rec10,-0.0238,-0.0752,0.0199,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,-0.1185,-0.1534,-0.0840,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.0640,-0.0239,0.1346,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,auc,0.1523,0.1267,0.1784,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,rec10,0.1176,0.0432,0.1754,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0010,-0.0055,0.0033,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,-0.0104,-0.0635,0.0244,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.0328,0.0201,0.0452,672,630,1049
+luna,strong_move,bestgood,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.1711,0.0817,0.2128,672,630,1049
+luna,strong_move,all,"judge sample (2,002)",A0,model,1,context,auc,0.6158,0.5907,0.6406,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,model,1,context,rec10,0.1667,0.1168,0.1970,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,model,1,context,wauc,0.6097,0.5777,0.6425,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,model,2,context + difficulty,auc,0.6998,0.6758,0.7229,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,model,2,context + difficulty,rec10,0.2500,0.1941,0.2947,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,model,2,context + difficulty,wauc,0.7463,0.7201,0.7730,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,auc,0.7040,0.6801,0.7272,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,rec10,0.2292,0.1973,0.2870,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,model,3,context + difficulty + telemetry,wauc,0.7581,0.7323,0.7845,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,model,4,judge alone,auc,0.5913,0.5633,0.6209,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,model,4,judge alone,rec10,0.3095,0.2747,0.3463,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,model,4,judge alone,wauc,0.6189,0.5880,0.6504,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,auc,0.7282,0.7055,0.7510,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,rec10,0.2946,0.2540,0.3552,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,model,5,judge + context + difficulty,wauc,0.7775,0.7532,0.8030,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,model,6,all,auc,0.7273,0.7040,0.7501,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,model,6,all,rec10,0.2842,0.2347,0.3383,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,model,6,all,wauc,0.7813,0.7567,0.8066,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,auc,0.0840,0.0584,0.1082,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,rec10,0.0833,0.0345,0.1454,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,2-1,difficulty adds to context,wauc,0.1366,0.1055,0.1677,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,auc,0.0042,-0.0027,0.0109,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,rec10,-0.0208,-0.0442,0.0253,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,3-2,telemetry adds to context + difficulty,wauc,0.0118,0.0049,0.0190,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,-0.1126,-0.1469,-0.0773,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.0804,0.0131,0.1262,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,4-3,judge alone vs context + difficulty + telemetry,wauc,-0.1392,-0.1763,-0.0999,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,auc,0.1369,0.1100,0.1633,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,rec10,-0.0149,-0.0553,0.0455,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,5-4,context + difficulty add to the judge,wauc,0.1586,0.1269,0.1880,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0009,-0.0052,0.0035,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,-0.0104,-0.0490,0.0150,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,6-5,telemetry adds to judge + context + difficulty,wauc,0.0038,-0.0009,0.0089,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.0233,0.0116,0.0351,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.0551,0.0014,0.0932,672,1330,1370
+luna,strong_move,all,"judge sample (2,002)",A0,step,6-3,judge adds to context + difficulty + telemetry,wauc,0.0232,0.0110,0.0347,672,1330,1370
+luna,strong_move,bestgood,follow-up subset (200),A0,model,1,context,auc,0.7086,0.6418,0.7740,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,model,1,context,rec10,0.4000,0.1398,0.5047,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,model,2,context + difficulty,auc,0.7997,0.7435,0.8555,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,model,2,context + difficulty,rec10,0.3600,0.1630,0.4832,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,model,3,context + difficulty + telemetry,auc,0.7958,0.7351,0.8524,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,model,3,context + difficulty + telemetry,rec10,0.3500,0.1372,0.4857,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,model,4,judge alone,auc,0.6744,0.5970,0.7496,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,model,4,judge alone,rec10,0.4600,0.3235,0.5596,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,model,5,judge + context + difficulty,auc,0.8308,0.7781,0.8803,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,model,5,judge + context + difficulty,rec10,0.5000,0.3500,0.6123,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,model,6,all,auc,0.8243,0.7689,0.8758,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,model,6,all,rec10,0.4700,0.3106,0.5755,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,step,2-1,difficulty adds to context,auc,0.0911,0.0311,0.1437,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,step,2-1,difficulty adds to context,rec10,-0.0400,-0.2528,0.2255,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,step,3-2,telemetry adds to context + difficulty,auc,-0.0039,-0.0217,0.0144,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,step,3-2,telemetry adds to context + difficulty,rec10,-0.0100,-0.0962,0.1619,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,step,4-3,judge alone vs context + difficulty + telemetry,auc,-0.1214,-0.2140,-0.0280,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.1100,-0.0800,0.3402,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,step,5-4,context + difficulty add to the judge,auc,0.1564,0.0854,0.2303,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,step,5-4,context + difficulty add to the judge,rec10,0.0400,-0.1068,0.1700,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0065,-0.0171,0.0040,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,step,6-5,telemetry adds to judge + context + difficulty,rec10,-0.0300,-0.1177,0.0468,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,step,6-3,judge adds to context + difficulty + telemetry,auc,0.0285,-0.0004,0.0590,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),A0,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.1200,-0.0177,0.2680,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,1,context,auc,0.7086,0.6418,0.7740,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,1,context,rec10,0.4000,0.1398,0.5047,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,2,context + difficulty,auc,0.7997,0.7435,0.8555,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,2,context + difficulty,rec10,0.3600,0.1630,0.4832,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,3,context + difficulty + telemetry,auc,0.7958,0.7351,0.8524,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,3,context + difficulty + telemetry,rec10,0.3500,0.1372,0.4857,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,4,judge alone,auc,0.8169,0.7557,0.8708,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,4,judge alone,rec10,0.5700,0.4130,0.6638,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,5,judge + context + difficulty,auc,0.8724,0.8256,0.9155,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,5,judge + context + difficulty,rec10,0.5200,0.3163,0.7900,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,6,all,auc,0.8679,0.8215,0.9120,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,model,6,all,rec10,0.4800,0.3118,0.7841,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,2-1,difficulty adds to context,auc,0.0911,0.0311,0.1437,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,2-1,difficulty adds to context,rec10,-0.0400,-0.2528,0.2255,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,3-2,telemetry adds to context + difficulty,auc,-0.0039,-0.0217,0.0144,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,3-2,telemetry adds to context + difficulty,rec10,-0.0100,-0.0962,0.1619,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,4-3,judge alone vs context + difficulty + telemetry,auc,0.0211,-0.0499,0.0916,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,4-3,judge alone vs context + difficulty + telemetry,rec10,0.2200,0.0220,0.4045,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,5-4,context + difficulty add to the judge,auc,0.0555,0.0147,0.0977,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,5-4,context + difficulty add to the judge,rec10,-0.0500,-0.1936,0.2233,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,6-5,telemetry adds to judge + context + difficulty,auc,-0.0045,-0.0103,0.0010,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,6-5,telemetry adds to judge + context + difficulty,rec10,-0.0400,-0.1346,0.0600,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,6-3,judge adds to context + difficulty + telemetry,auc,0.0721,0.0359,0.1117,100,100,193
+luna,strong_move,bestgood,follow-up subset (200),mean of 4 reads,step,6-3,judge adds to context + difficulty + telemetry,rec10,0.1300,0.0102,0.3878,100,100,193
