@@ -111,8 +111,6 @@ The follow-up, [`results/difficulty-real-1/`](results/difficulty-real-1/), adds 
 
 The Kaggle replication, [`results/kaggle-replication/`](results/kaggle-replication/), runs the same test on Kaggle's public Game Arena chess games (43 models, 946,931 moves graded with Stockfish at depth 14, no model calls). Latency still predicts a blunder after matching on move number and difficulty, in every model: matched AUC 0.60 to 0.75, pooled 0.666. Difficulty alone stays stronger (0.74 to 0.85). Four of the five models shared with OG match OG within the intervals; GPT-5.4 mini is higher on Kaggle. The graded moves are published as a [Hugging Face dataset](https://huggingface.co/datasets/nicolevdh/kaggle-game-arena-chess-graded) (CC BY 4.0).
 
-The Lichess human baseline, [`results/lichess-human-baseline/`](results/lichess-human-baseline/), runs the same test on 9,969 human blitz and rapid games from the CC0 Lichess database (541,206 moves, three rating bands, no model calls). Time spent on a move predicts a blunder in humans too, but more weakly: matched AUC 0.610 against 0.666 for the Kaggle models, held-out gain +0.008 against +0.019 to +0.069.
-
 ## Licence and terms of use
 
 Everything in this repo, and the data in its release archives, is licensed under [CC BY 4.0](LICENSE). The Hugging Face dataset uses the same licence. Please cite the Hugging Face dataset (see [`hf/README.md`](hf/README.md#citation)).
