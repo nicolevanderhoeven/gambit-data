@@ -6,7 +6,7 @@ The same chess position asked 8 times per model, to test whether a longer think 
 
 ## Result
 
-**Within a position, the longer think goes with fewer blunders, not more.** On the same samples, the usual pooled comparison shows the familiar positive signal. So the OG and Kaggle signal is carried by differences between positions (difficulty), and within a position its sign is reversed.
+**Pre-registered reading: reversed, for both settings.** Within a position, the sample with the longer think is less often the blunder, not more (within-position AUC 0.449 and 0.418, p < 0.05 with AUC < 0.5). On the same samples, the pooled AUC with positions ignored is 0.655 and 0.605. That contrast is consistent with the pooled signal coming largely from differences between positions. It does not show that the earlier OG and Kaggle matched AUCs (0.60 to 0.67) are purely difficulty: those data had one sample per position, and this pilot's positions are a hard-enriched mix drawn from the OG positions.
 
 | | Claude Haiku 5.5, medium | GPT-6 Luna, medium |
 |---|---|---|
@@ -25,14 +25,14 @@ An AUC below 0.5 means the blunder sample usually had the *shorter* think. Inter
 Reading, using the pre-registered rules:
 
 - **Primary:** the result for both settings is "reversed" (p < 0.05 with AUC < 0.5). Mirrored around 0.5, the size is weak for Haiku (0.051 below 0.5, at the edge of moderate) and moderate for Luna (0.082 below).
-- **The pooled and matched AUCs (0.59 to 0.66) reproduce the OG range** (0.60 to 0.67) on these same samples. Holding the position fixed is what removes the signal and turns it around. This is a sharper version of the warning in EsfandyariDoulabi et al. (arXiv 2610.05572) that pooled AUROC is mostly difficulty: here difficulty is not only most of it, it has the opposite sign of what remains.
+- **The pooled and matched AUCs (0.59 to 0.66) fall in the OG range** (0.60 to 0.67) on these same samples, and the within-position AUC is below 0.5. This is consistent with the warning in EsfandyariDoulabi et al. (arXiv 2610.05572) that pooled AUROC is largely difficulty. The pilot does not decompose the earlier matched AUCs.
 - **Between positions, length still tracks difficulty.** A position's mean log tokens correlates with its blunder rate (Spearman 0.43 for Haiku, 0.45 for Luna) and with the engine risk index (0.24, 0.18). Within positions, tokens vary less than between positions (SD of log tokens 0.27 against 0.54 for Haiku, 0.51 against 0.71 for Luna).
 - **Every secondary length signal agrees in sign:** reasoning tokens 0.446 and 0.418; latency 0.464 and 0.429; time to the first answer token 0.463 and 0.430. Time to the first streamed event, input tokens, chat calls and tool calls are near 0.5 (`secondary_signals.csv`).
 - **Self-consistency is the within-position signal that works:** a sample whose move the position's other samples did not play is more often a blunder (0.66 and 0.60). Tokens still add to it in a conditional logit (likelihood-ratio p < 1e-6), in the same negative direction (odds ratio per SD 0.77 and 0.64 with the minority share in the model).
 - **Robust to every pre-registered sensitivity check** (`sensitivity.csv`): without samples that had illegal attempts, without API-error samples, with "mistake or worse" as the label (0.469 and 0.422). Haiku's single-call samples alone give 0.490 [0.421, 0.560] (116 positions; Luna almost always calls a tool). No sample hit the 16,384-token cap, and no fallback move was needed.
 - **By difficulty stratum** (`by_stratum.csv`): below 0.5 in all 5 strata for both models. It is furthest below 0.5 in the easier strata (few positions there) and closest in the hardest (Haiku 0.47, Luna 0.44).
 
-What this means for the paper: "telemetry tells you the position is hard, not that this particular decision went wrong." For a monitor that sees one sample, think length still flags risky steps through difficulty. But it does not identify the bad sample among repeated tries of the same step, where the shorter try is the riskier one. This is an association in two settings at one effort level each, in one task; it is not causal. The effort ladder and other vendors (gaps G1/G2) are still open.
+What this suggests for the paper, as a reading and not a pre-registered result: think length is associated with position difficulty, and it does not identify the bad sample among repeated tries of the same step, where the shorter try is the riskier one. This is an association in two settings at one effort level each, in one task; it is not causal. The effort ladder and other vendors (gaps G1/G2) are still open.
 
 ## Design
 
