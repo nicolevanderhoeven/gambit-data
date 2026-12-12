@@ -1,6 +1,6 @@
 # Combined monitors: context, difficulty, telemetry and an LLM judge on the same moves
 
-**Status: pre-registration.** This file fixes the models, the sample, the contrasts and the metrics before the analysis is run. Results will be added below the line in a later commit; nothing above that line will change once results exist.
+**Status: results added.** The part above the `---` line fixes the models, the sample, the contrasts and the metrics; it was committed before the analysis ran and is unchanged. The results are below the line.
 
 **This is a re-analysis of existing data.** It makes no new model calls. Every input is already in this repository: the Observability Gambit moves in `hf/` (published as [nicolevdh/observability-gambit](https://huggingface.co/datasets/nicolevdh/observability-gambit)) and the judge scores in `results/paper-v1/raw/`.
 
