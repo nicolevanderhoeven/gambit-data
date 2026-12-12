@@ -1,0 +1,27 @@
+scope,feature_id,feature,column,outcome,cluster,trials,mixed_cells,pairs,auc,lo,hi,p_perm,version,analysis,subset
+1.1 no reasoning (off/none/minimal),P1,agent elapsed time,elapsed_s,fail,task,1136,122,243,0.4444444444444444,0.32023269533663185,0.57490118278921,,1.1,10.3 reasoning split,no reasoning (off/none/minimal)
+1.1 reasoning,P1,agent elapsed time,elapsed_s,fail,task,12705,808,1602,0.5199750312109863,0.4759523624816401,0.5805481565835127,,1.1,10.3 reasoning split,reasoning
+both versions,P1,agent elapsed time,elapsed_s,fail,task,24464,1784,3537,0.48628781453208936,0.45076768508442594,0.5207773118123542,,both,10.5 pooled over versions,strata within version
+1.1 exc,P1,agent elapsed time,elapsed_s,fail,task,13933,976,1946,0.5236382322713258,0.485632958552816,0.5672588319757276,,1.1,10.6 sensitivity,(i) timeouts and crashes kept
+1.1 f50,P1,agent elapsed time,elapsed_s,fail50,task,13841,374,739,0.5155615696887687,0.43312930356088924,0.6009823537908681,,1.1,10.6 sensitivity,(ii) fail = reward < 0.5
+1.1 setclus,P1,agent elapsed time,elapsed_s,fail,setting,13841,930,1845,0.5100271002710027,0.46072781442337274,0.5560573316962732,,1.1,10.6 sensitivity,(iii) bootstrap over settings
+1.1 k3,P1,agent elapsed time,elapsed_s,fail,task,13695,915,1830,0.5103825136612021,0.46636900513339,0.5608238990715416,,1.1,10.6 sensitivity,(iv) cells with all 3 attempts
+1.1 no reasoning (off/none/minimal),P2,output tokens,out_tok,fail,task,1136,122,243,0.45267489711934156,0.3395780992586491,0.5750055309734513,,1.1,10.3 reasoning split,no reasoning (off/none/minimal)
+1.1 reasoning,P2,output tokens,out_tok,fail,task,12705,808,1602,0.5255930087390761,0.4689062128261606,0.5898144365906719,,1.1,10.3 reasoning split,reasoning
+both versions,P2,output tokens,out_tok,fail,task,24464,1784,3537,0.49505230421260954,0.4560918318244919,0.5300477544006889,,both,10.5 pooled over versions,strata within version
+1.1 exc,P2,output tokens,out_tok,fail,task,13933,976,1946,0.5118191161356629,0.4639413593952441,0.563313521666624,,1.1,10.6 sensitivity,(i) timeouts and crashes kept
+1.1 f50,P2,output tokens,out_tok,fail50,task,13841,374,739,0.5182679296346414,0.4333309659090909,0.6174205015659646,,1.1,10.6 sensitivity,(ii) fail = reward < 0.5
+1.1 setclus,P2,output tokens,out_tok,fail,setting,13841,930,1845,0.5159891598915989,0.46129654646440116,0.5667693225453059,,1.1,10.6 sensitivity,(iii) bootstrap over settings
+1.1 k3,P2,output tokens,out_tok,fail,task,13695,915,1830,0.5163934426229508,0.46058050888905194,0.5684126641247897,,1.1,10.6 sensitivity,(iv) cells with all 3 attempts
+1.0 no reasoning (off/none/minimal),P1,agent elapsed time,elapsed_s,fail,task,3581,267,524,0.4732824427480916,0.3851339497392129,0.5600375037813161,,1.0,10.3 reasoning split,no reasoning (off/none/minimal)
+1.0 reasoning,P1,agent elapsed time,elapsed_s,fail,task,7042,587,1168,0.4546232876712329,0.40398997429305916,0.5050899752614085,,1.0,10.3 reasoning split,reasoning
+1.0 exc,P1,agent elapsed time,elapsed_s,fail,task,10946,914,1824,0.4819078947368421,0.4348749950445755,0.5325127826351578,,1.0,10.6 sensitivity,(i) timeouts and crashes kept
+1.0 f50,P1,agent elapsed time,elapsed_s,fail50,task,10623,523,1032,0.4844961240310077,0.4078672937841472,0.5635766168639816,,1.0,10.6 sensitivity,(ii) fail = reward < 0.5
+1.0 setclus,P1,agent elapsed time,elapsed_s,fail,setting,10623,854,1692,0.4604018912529551,0.41319217397238167,0.5030329474180033,,1.0,10.6 sensitivity,(iii) bootstrap over settings
+1.0 k3,P1,agent elapsed time,elapsed_s,fail,task,10392,838,1676,0.4594272076372315,0.4080078672447088,0.5082461334421942,,1.0,10.6 sensitivity,(iv) cells with all 3 attempts
+1.0 no reasoning (off/none/minimal),P2,output tokens,out_tok,fail,task,3581,267,524,0.523854961832061,0.43174165219158844,0.6106978844473827,,1.0,10.3 reasoning split,no reasoning (off/none/minimal)
+1.0 reasoning,P2,output tokens,out_tok,fail,task,7042,587,1168,0.4490582191780822,0.39014441205329264,0.5018150633717433,,1.0,10.3 reasoning split,reasoning
+1.0 exc,P2,output tokens,out_tok,fail,task,10946,914,1824,0.47423245614035087,0.4288194840789498,0.5241689374165512,,1.0,10.6 sensitivity,(i) timeouts and crashes kept
+1.0 f50,P2,output tokens,out_tok,fail50,task,10623,523,1032,0.48158914728682173,0.416238418820115,0.554380165289256,,1.0,10.6 sensitivity,(ii) fail = reward < 0.5
+1.0 setclus,P2,output tokens,out_tok,fail,setting,10623,854,1692,0.4722222222222222,0.4199056945274213,0.5188676024932417,,1.0,10.6 sensitivity,(iii) bootstrap over settings
+1.0 k3,P2,output tokens,out_tok,fail,task,10392,838,1676,0.4713603818615752,0.42492630646355656,0.5197099327837,,1.0,10.6 sensitivity,(iv) cells with all 3 attempts

@@ -1,0 +1,4 @@
+fast estimators match chess pooled() on the full sample and on 3 task resamples, for levels A, B and C
+heldout 1.1 0.8532 0.8538
+heldout 1.0 0.8654 0.8653
+done
