@@ -1,0 +1,4 @@
+contrast,difference,ci_lo,ci_hi
+"Sonnet 5.5 high minus low, hard mix (paired over positions)",0.028639968279143502,-0.02183579253491287,0.07776921847608996
+haiku-medium: natural minus hard mix (independent positions),0.021237459016980265,-0.030761084896920157,0.07161492704755154
+luna-medium: natural minus hard mix (independent positions),-0.011298776319481563,-0.05515572864834634,0.028936682812927658

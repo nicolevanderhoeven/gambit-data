@@ -1,0 +1,627 @@
+# Sampling runs (runner.py and plan.py stdout), 12 Dec 2026
+## smoke tests: 2 samples each of opus-medium, sonnet-low, sonnet-high, and of gemini-medium with gemini-4-carbon, gemini-4-hydrogen and gemini-3.8-flash (runner output not kept; 12 samples, USD 0.16 in all)
+## dryrun-hard-gemini-medium
+ledger <work_dir>/runs: $2.6618 spent of the $120.0 cap (reserve $3.0)
+gemini-medium: 20 positions x 2 = 40; 0 done; 40 to do; spent so far $0.0000; budget $2.0
+gemini-medium: finished 40 samples in 1.8 min; spent $0.2860; requeued 0; stopped_by_budget=False; cap_hit=False
+## dryrun-hard-haiku-high
+ledger <work_dir>/runs: $3.2402 spent of the $120.0 cap (reserve $3.0)
+haiku-high: 20 positions x 2 = 40; 0 done; 40 to do; spent so far $0.0000; budget $1.0
+haiku-high: finished 40 samples in 1.3 min; spent $0.0546; requeued 0; stopped_by_budget=False; cap_hit=False
+## dryrun-hard-haiku-low
+ledger <work_dir>/runs: $3.2402 spent of the $120.0 cap (reserve $3.0)
+haiku-low: 20 positions x 2 = 40; 0 done; 40 to do; spent so far $0.0000; budget $1.0
+haiku-low: finished 40 samples in 0.6 min; spent $0.0262; requeued 0; stopped_by_budget=False; cap_hit=False
+## dryrun-hard-opus-medium
+ledger <work_dir>/runs: $0.0697 spent of the $120.0 cap (reserve $3.0)
+opus-medium: 20 positions x 2 = 40; 0 done; 40 to do; spent so far $0.0000; budget $2.0
+(the process stopped here: the disk was full, OSError ENOSPC; it was resumed later with the same resumable command)
+ledger <work_dir>/runs: $2.0985 spent of the $120.0 cap (reserve $3.0)
+opus-medium: 20 positions x 2 = 40; 17 done; 23 to do; spent so far $0.3141; budget $2.0
+opus-medium: finished 23 samples in 0.4 min; spent $0.6460; requeued 0; stopped_by_budget=False; cap_hit=False
+## dryrun-hard-sonnet-high
+ledger <work_dir>/runs: $0.0697 spent of the $120.0 cap (reserve $3.0)
+sonnet-high: 20 positions x 2 = 40; 0 done; 40 to do; spent so far $0.0000; budget $2.0
+sonnet-high: finished 40 samples in 0.8 min; spent $0.3976; requeued 0; stopped_by_budget=False; cap_hit=False
+## dryrun-hard-sonnet-low
+ledger <work_dir>/runs: $0.0697 spent of the $120.0 cap (reserve $3.0)
+sonnet-low: 20 positions x 2 = 40; 0 done; 40 to do; spent so far $0.0000; budget $2.0
+sonnet-low: finished 40 samples in 0.5 min; spent $0.2486; requeued 0; stopped_by_budget=False; cap_hit=False
+## dryrun-natural-gemini-medium
+ledger <work_dir>/runs: $2.6618 spent of the $120.0 cap (reserve $3.0)
+gemini-medium: 20 positions x 2 = 40; 0 done; 40 to do; spent so far $0.0000; budget $2.0
+gemini-medium: finished 40 samples in 1.6 min; spent $0.2923; requeued 0; stopped_by_budget=False; cap_hit=False
+## dryrun-natural-haiku-medium
+ledger <work_dir>/runs: $3.2402 spent of the $120.0 cap (reserve $3.0)
+haiku-medium: 20 positions x 2 = 40; 0 done; 40 to do; spent so far $0.0000; budget $1.0
+haiku-medium: finished 40 samples in 1.0 min; spent $0.0356; requeued 0; stopped_by_budget=False; cap_hit=False
+## dryrun-natural-luna-medium
+ledger <work_dir>/runs: $3.2402 spent of the $120.0 cap (reserve $3.0)
+luna-medium: 20 positions x 2 = 40; 0 done; 40 to do; spent so far $0.0000; budget $1.0
+luna-medium: finished 40 samples in 0.7 min; spent $0.0203; requeued 0; stopped_by_budget=False; cap_hit=False
+## dryrun-natural-opus-medium
+ledger <work_dir>/runs: $0.0697 spent of the $120.0 cap (reserve $3.0)
+opus-medium: 20 positions x 2 = 40; 0 done; 40 to do; spent so far $0.0000; budget $2.0
+opus-medium: finished 40 samples in 0.8 min; spent $0.6261; requeued 0; stopped_by_budget=False; cap_hit=False
+## dryrun-natural-sonnet-high
+ledger <work_dir>/runs: $0.0697 spent of the $120.0 cap (reserve $3.0)
+sonnet-high: 20 positions x 2 = 40; 0 done; 40 to do; spent so far $0.0000; budget $2.0
+(the process stopped here: the disk was full, OSError ENOSPC; it was resumed later with the same resumable command)
+ledger <work_dir>/runs: $2.0985 spent of the $120.0 cap (reserve $3.0)
+sonnet-high: 20 positions x 2 = 40; 20 done; 20 to do; spent so far $0.2302; budget $2.0
+sonnet-high: finished 20 samples in 0.3 min; spent $0.3705; requeued 0; stopped_by_budget=False; cap_hit=False
+## dryrun-natural-sonnet-low
+ledger <work_dir>/runs: $0.0697 spent of the $120.0 cap (reserve $3.0)
+sonnet-low: 20 positions x 2 = 40; 0 done; 40 to do; spent so far $0.0000; budget $2.0
+sonnet-low: finished 40 samples in 0.4 min; spent $0.2121; requeued 0; stopped_by_budget=False; cap_hit=False
+## main-hard-gemini-medium
+ledger <work_dir>/runs: $3.3768 spent of the $450.0 cap (reserve $3.0)
+gemini-medium: 593 positions x 8 = 4744; 0 done; 4744 to do; spent so far $0.0000; budget $77.0
+gemini-medium: 100/4744 in 1.2 min, spent $0.6714, requeued 0
+gemini-medium: 200/4744 in 2.3 min, spent $1.4142, requeued 0
+gemini-medium: 300/4744 in 3.4 min, spent $2.1359, requeued 0
+gemini-medium: 400/4744 in 4.5 min, spent $2.8924, requeued 0
+gemini-medium: 500/4744 in 5.6 min, spent $3.6132, requeued 0
+gemini-medium: 600/4744 in 6.7 min, spent $4.3512, requeued 0
+gemini-medium: 700/4744 in 7.9 min, spent $5.1023, requeued 0
+gemini-medium: 800/4744 in 9.1 min, spent $5.9158, requeued 0
+gemini-medium: 900/4744 in 10.2 min, spent $6.6563, requeued 0
+gemini-medium: 1000/4744 in 11.4 min, spent $7.4511, requeued 0
+gemini-medium: 1100/4744 in 12.5 min, spent $8.1600, requeued 1
+gemini-medium: 1200/4744 in 13.7 min, spent $8.9972, requeued 1
+gemini-medium: 1300/4744 in 14.8 min, spent $9.7400, requeued 1
+gemini-medium: 1400/4744 in 15.9 min, spent $10.4955, requeued 1
+gemini-medium: 1500/4744 in 17.0 min, spent $11.2391, requeued 3
+gemini-medium: 1600/4744 in 18.2 min, spent $12.0379, requeued 3
+gemini-medium: 1700/4744 in 19.3 min, spent $12.7567, requeued 3
+gemini-medium: 1800/4744 in 20.5 min, spent $13.5189, requeued 3
+gemini-medium: 1900/4744 in 21.5 min, spent $14.2425, requeued 3
+gemini-medium: 2000/4744 in 22.6 min, spent $14.9276, requeued 3
+gemini-medium: 2100/4744 in 23.8 min, spent $15.7416, requeued 3
+gemini-medium: 2200/4744 in 24.9 min, spent $16.4705, requeued 3
+gemini-medium: 2300/4744 in 25.9 min, spent $17.1502, requeued 3
+gemini-medium: 2400/4744 in 27.1 min, spent $17.9453, requeued 3
+gemini-medium: 2500/4744 in 28.2 min, spent $18.7021, requeued 3
+gemini-medium: 2600/4744 in 29.4 min, spent $19.5508, requeued 3
+gemini-medium: 2700/4744 in 30.8 min, spent $20.4251, requeued 3
+gemini-medium: 2800/4744 in 31.9 min, spent $21.1939, requeued 4
+gemini-medium: 2900/4744 in 33.0 min, spent $21.9387, requeued 4
+gemini-medium: 3000/4744 in 34.1 min, spent $22.6723, requeued 4
+gemini-medium: 3100/4744 in 35.2 min, spent $23.3757, requeued 4
+gemini-medium: 3200/4744 in 36.3 min, spent $24.1313, requeued 4
+gemini-medium: 3300/4744 in 37.5 min, spent $24.9315, requeued 4
+gemini-medium: 3400/4744 in 38.6 min, spent $25.6495, requeued 4
+gemini-medium: 3500/4744 in 39.7 min, spent $26.3974, requeued 4
+gemini-medium: 3600/4744 in 40.8 min, spent $27.1507, requeued 4
+gemini-medium: 3700/4744 in 41.9 min, spent $27.8662, requeued 5
+gemini-medium: 3800/4744 in 43.0 min, spent $28.6589, requeued 5
+gemini-medium: 3900/4744 in 44.0 min, spent $29.3542, requeued 5
+gemini-medium: 4000/4744 in 45.0 min, spent $30.0896, requeued 5
+gemini-medium: 4100/4744 in 46.2 min, spent $30.8792, requeued 5
+gemini-medium: 4200/4744 in 47.2 min, spent $31.6141, requeued 5
+gemini-medium: 4300/4744 in 48.3 min, spent $32.3693, requeued 5
+gemini-medium: 4400/4744 in 49.4 min, spent $33.1322, requeued 5
+gemini-medium: 4500/4744 in 50.4 min, spent $33.8728, requeued 5
+gemini-medium: 4600/4744 in 51.5 min, spent $34.6165, requeued 5
+gemini-medium: 4700/4744 in 52.7 min, spent $35.5035, requeued 6
+gemini-medium: finished 4744 samples in 53.3 min; spent $35.8809; requeued 6; stopped_by_budget=False; cap_hit=False
+phase 2: 4744 phase-1 samples cost $35.8809 ($0.00756 each); budget $77.0; 647 extra positions -> 1240 in all
+ledger <work_dir>/runs: $275.6701 spent of the $450.0 cap (reserve $3.0)
+gemini-medium: 1240 positions x 8 = 9920; 4744 done; 5176 to do; spent so far $35.8809; budget $77.0
+gemini-medium: 100/5176 in 1.1 min, spent $36.5616, requeued 0
+gemini-medium: 200/5176 in 2.2 min, spent $37.2867, requeued 0
+gemini-medium: 300/5176 in 3.2 min, spent $38.0715, requeued 0
+gemini-medium: 400/5176 in 4.4 min, spent $38.8332, requeued 0
+gemini-medium: 500/5176 in 5.5 min, spent $39.7456, requeued 0
+gemini-medium: 600/5176 in 6.7 min, spent $40.5137, requeued 0
+gemini-medium: 700/5176 in 7.7 min, spent $41.2827, requeued 0
+gemini-medium: 800/5176 in 8.8 min, spent $42.0025, requeued 0
+gemini-medium: 900/5176 in 9.9 min, spent $42.7672, requeued 0
+gemini-medium: 1000/5176 in 11.1 min, spent $43.5628, requeued 1
+gemini-medium: 1100/5176 in 12.2 min, spent $44.3574, requeued 1
+gemini-medium: 1200/5176 in 13.4 min, spent $45.1446, requeued 1
+gemini-medium: 1300/5176 in 14.5 min, spent $45.9367, requeued 1
+gemini-medium: 1400/5176 in 15.6 min, spent $46.6889, requeued 2
+gemini-medium: 1500/5176 in 16.7 min, spent $47.4600, requeued 2
+gemini-medium: 1600/5176 in 18.0 min, spent $48.2688, requeued 2
+gemini-medium: 1700/5176 in 19.0 min, spent $49.0809, requeued 3
+gemini-medium: 1800/5176 in 20.1 min, spent $49.8433, requeued 3
+gemini-medium: 1900/5176 in 21.3 min, spent $50.6262, requeued 3
+gemini-medium: 2000/5176 in 22.4 min, spent $51.3806, requeued 3
+gemini-medium: 2100/5176 in 23.6 min, spent $52.1577, requeued 3
+gemini-medium: 2200/5176 in 24.6 min, spent $52.9200, requeued 3
+gemini-medium: 2300/5176 in 25.7 min, spent $53.6997, requeued 3
+gemini-medium: 2400/5176 in 26.9 min, spent $54.4886, requeued 3
+gemini-medium: 2500/5176 in 28.1 min, spent $55.3594, requeued 3
+gemini-medium: 2600/5176 in 29.3 min, spent $56.1619, requeued 3
+gemini-medium: 2700/5176 in 30.4 min, spent $57.0492, requeued 3
+gemini-medium: 2800/5176 in 31.5 min, spent $57.7979, requeued 3
+gemini-medium: 2900/5176 in 32.5 min, spent $58.4985, requeued 3
+gemini-medium: 3000/5176 in 33.7 min, spent $59.3180, requeued 3
+gemini-medium: 3100/5176 in 34.9 min, spent $60.1701, requeued 3
+gemini-medium: 3200/5176 in 36.0 min, spent $60.9716, requeued 3
+gemini-medium: 3300/5176 in 37.2 min, spent $61.7835, requeued 3
+gemini-medium: 3400/5176 in 38.5 min, spent $62.6513, requeued 3
+gemini-medium: 3500/5176 in 39.5 min, spent $63.4228, requeued 3
+gemini-medium: 3600/5176 in 40.6 min, spent $64.1983, requeued 3
+gemini-medium: 3700/5176 in 41.6 min, spent $64.9307, requeued 3
+gemini-medium: 3800/5176 in 42.7 min, spent $65.6816, requeued 3
+gemini-medium: 3900/5176 in 43.8 min, spent $66.4384, requeued 3
+gemini-medium: 4000/5176 in 44.9 min, spent $67.2364, requeued 3
+gemini-medium: 4100/5176 in 46.1 min, spent $68.0556, requeued 3
+gemini-medium: 4200/5176 in 47.2 min, spent $68.8449, requeued 3
+gemini-medium: 4300/5176 in 48.3 min, spent $69.6398, requeued 3
+gemini-medium: 4400/5176 in 49.5 min, spent $70.4730, requeued 3
+gemini-medium: 4500/5176 in 50.6 min, spent $71.2808, requeued 3
+gemini-medium: 4600/5176 in 51.7 min, spent $72.0499, requeued 3
+gemini-medium: 4700/5176 in 52.9 min, spent $72.8635, requeued 3
+gemini-medium: 4800/5176 in 53.9 min, spent $73.6644, requeued 3
+gemini-medium: 4900/5176 in 55.1 min, spent $74.4210, requeued 3
+gemini-medium: 5000/5176 in 56.1 min, spent $75.2067, requeued 3
+gemini-medium: 5100/5176 in 57.2 min, spent $75.9713, requeued 3
+gemini-medium: finished 5176 samples in 58.6 min; spent $76.6261; requeued 3; stopped_by_budget=False; cap_hit=False
+## main-hard-opus-medium
+ledger <work_dir>/runs: $3.3768 spent of the $450.0 cap (reserve $3.0)
+opus-medium: 593 positions x 8 = 4744; 0 done; 4744 to do; spent so far $0.0000; budget $174.0
+opus-medium: 100/4744 in 1.0 min, spent $1.7777, requeued 0
+opus-medium: 200/4744 in 2.1 min, spent $3.6578, requeued 0
+opus-medium: 300/4744 in 3.1 min, spent $5.4578, requeued 0
+opus-medium: 400/4744 in 4.0 min, spent $7.2208, requeued 0
+opus-medium: 500/4744 in 5.0 min, spent $8.9244, requeued 0
+opus-medium: 600/4744 in 6.0 min, spent $10.5955, requeued 0
+opus-medium: 700/4744 in 7.0 min, spent $12.5397, requeued 0
+opus-medium: 800/4744 in 8.0 min, spent $14.3911, requeued 0
+opus-medium: 900/4744 in 9.0 min, spent $16.1253, requeued 0
+opus-medium: 1000/4744 in 9.9 min, spent $17.9194, requeued 0
+opus-medium: 1100/4744 in 10.8 min, spent $19.5203, requeued 0
+opus-medium: 1200/4744 in 11.7 min, spent $21.2131, requeued 0
+opus-medium: 1300/4744 in 12.6 min, spent $22.9767, requeued 0
+opus-medium: 1400/4744 in 13.5 min, spent $24.6670, requeued 0
+opus-medium: 1500/4744 in 14.4 min, spent $26.3823, requeued 0
+opus-medium: 1600/4744 in 15.4 min, spent $28.1368, requeued 0
+opus-medium: 1700/4744 in 16.3 min, spent $29.9962, requeued 0
+opus-medium: 1800/4744 in 17.3 min, spent $31.6826, requeued 0
+opus-medium: 1900/4744 in 18.2 min, spent $33.4833, requeued 0
+opus-medium: 2000/4744 in 19.0 min, spent $35.0529, requeued 0
+opus-medium: 2100/4744 in 20.0 min, spent $36.9075, requeued 0
+opus-medium: 2200/4744 in 20.9 min, spent $38.6772, requeued 0
+opus-medium: 2300/4744 in 21.8 min, spent $40.3482, requeued 0
+opus-medium: 2400/4744 in 22.8 min, spent $42.1734, requeued 0
+opus-medium: 2500/4744 in 23.8 min, spent $43.9445, requeued 0
+opus-medium: 2600/4744 in 24.7 min, spent $45.8433, requeued 0
+opus-medium: 2700/4744 in 25.8 min, spent $47.7855, requeued 0
+opus-medium: 2800/4744 in 26.8 min, spent $49.5917, requeued 0
+opus-medium: 2900/4744 in 27.7 min, spent $51.4381, requeued 0
+opus-medium: 3000/4744 in 28.6 min, spent $53.1293, requeued 0
+opus-medium: 3100/4744 in 29.6 min, spent $54.8868, requeued 0
+opus-medium: 3200/4744 in 30.5 min, spent $56.6133, requeued 0
+opus-medium: 3300/4744 in 31.5 min, spent $58.4037, requeued 0
+opus-medium: 3400/4744 in 32.4 min, spent $60.1207, requeued 0
+opus-medium: 3500/4744 in 33.4 min, spent $61.9270, requeued 0
+opus-medium: 3600/4744 in 34.3 min, spent $63.7179, requeued 0
+opus-medium: 3700/4744 in 35.3 min, spent $65.4586, requeued 0
+opus-medium: 3800/4744 in 36.2 min, spent $67.2518, requeued 0
+opus-medium: 3900/4744 in 37.2 min, spent $69.0267, requeued 0
+opus-medium: 4000/4744 in 38.2 min, spent $70.9793, requeued 0
+opus-medium: 4100/4744 in 39.2 min, spent $72.8968, requeued 0
+opus-medium: 4200/4744 in 40.2 min, spent $74.7390, requeued 0
+opus-medium: 4300/4744 in 41.2 min, spent $76.4987, requeued 0
+opus-medium: 4400/4744 in 42.1 min, spent $78.3323, requeued 0
+opus-medium: 4500/4744 in 43.0 min, spent $79.9533, requeued 0
+opus-medium: 4600/4744 in 44.0 min, spent $81.7851, requeued 0
+opus-medium: 4700/4744 in 45.0 min, spent $83.5718, requeued 0
+opus-medium: finished 4744 samples in 45.7 min; spent $84.4214; requeued 0; stopped_by_budget=False; cap_hit=False
+phase 2: 4744 phase-1 samples cost $84.4214 ($0.01780 each); budget $174.0; 599 extra positions -> 1192 in all
+ledger <work_dir>/runs: $237.2257 spent of the $450.0 cap (reserve $3.0)
+opus-medium: 1192 positions x 8 = 9536; 4744 done; 4792 to do; spent so far $84.4214; budget $174.0
+opus-medium: 100/4792 in 1.0 min, spent $86.2248, requeued 0
+opus-medium: 200/4792 in 2.1 min, spent $88.0771, requeued 0
+opus-medium: 300/4792 in 3.0 min, spent $89.9789, requeued 0
+opus-medium: 400/4792 in 4.0 min, spent $91.6902, requeued 0
+opus-medium: 500/4792 in 4.9 min, spent $93.5456, requeued 0
+opus-medium: 600/4792 in 6.0 min, spent $95.4212, requeued 0
+opus-medium: 700/4792 in 7.0 min, spent $97.3050, requeued 0
+opus-medium: 800/4792 in 8.0 min, spent $99.1687, requeued 0
+opus-medium: 900/4792 in 9.1 min, spent $101.0997, requeued 0
+opus-medium: 1000/4792 in 10.0 min, spent $103.0070, requeued 0
+opus-medium: 1100/4792 in 11.0 min, spent $104.7575, requeued 0
+opus-medium: 1200/4792 in 12.0 min, spent $106.6693, requeued 0
+opus-medium: 1300/4792 in 13.1 min, spent $108.6401, requeued 0
+opus-medium: 1400/4792 in 14.1 min, spent $110.4451, requeued 0
+opus-medium: 1500/4792 in 15.0 min, spent $112.3045, requeued 0
+opus-medium: 1600/4792 in 16.1 min, spent $114.1546, requeued 0
+opus-medium: 1700/4792 in 17.0 min, spent $115.9292, requeued 0
+opus-medium: 1800/4792 in 18.1 min, spent $118.0050, requeued 0
+opus-medium: 1900/4792 in 19.2 min, spent $119.9684, requeued 0
+opus-medium: 2000/4792 in 20.2 min, spent $121.8295, requeued 0
+opus-medium: 2100/4792 in 21.2 min, spent $123.6840, requeued 0
+opus-medium: 2200/4792 in 22.2 min, spent $125.5709, requeued 0
+opus-medium: 2300/4792 in 23.3 min, spent $127.5355, requeued 0
+opus-medium: 2400/4792 in 24.3 min, spent $129.3613, requeued 0
+opus-medium: 2500/4792 in 25.4 min, spent $131.3894, requeued 0
+opus-medium: 2600/4792 in 26.4 min, spent $133.4182, requeued 0
+opus-medium: 2700/4792 in 27.4 min, spent $135.2947, requeued 0
+opus-medium: 2800/4792 in 28.5 min, spent $137.2768, requeued 0
+opus-medium: 2900/4792 in 29.5 min, spent $139.2832, requeued 0
+opus-medium: 3000/4792 in 30.6 min, spent $141.2889, requeued 0
+opus-medium: 3100/4792 in 31.6 min, spent $143.1044, requeued 0
+opus-medium: 3200/4792 in 32.6 min, spent $144.9642, requeued 0
+opus-medium: 3300/4792 in 33.7 min, spent $147.0852, requeued 0
+opus-medium: 3400/4792 in 34.7 min, spent $148.9102, requeued 0
+opus-medium: 3500/4792 in 35.6 min, spent $150.6127, requeued 0
+opus-medium: 3600/4792 in 36.5 min, spent $152.3033, requeued 0
+opus-medium: 3700/4792 in 37.5 min, spent $154.2010, requeued 0
+opus-medium: 3800/4792 in 38.6 min, spent $156.0609, requeued 0
+opus-medium: 3900/4792 in 39.6 min, spent $158.1044, requeued 0
+opus-medium: 4000/4792 in 40.8 min, spent $160.1604, requeued 0
+opus-medium: 4100/4792 in 41.8 min, spent $162.0649, requeued 0
+opus-medium: 4200/4792 in 42.8 min, spent $163.9026, requeued 0
+opus-medium: 4300/4792 in 43.9 min, spent $165.9399, requeued 0
+opus-medium: 4400/4792 in 45.0 min, spent $167.7789, requeued 0
+opus-medium: 4500/4792 in 46.0 min, spent $169.8643, requeued 0
+opus-medium: 4600/4792 in 47.0 min, spent $171.7276, requeued 0
+opus-medium: 4700/4792 in 48.0 min, spent $173.5382, requeued 0
+BUDGET REACHED: $174.0105 >= $174.0; stopping
+opus-medium: finished 4740 samples in 48.4 min; spent $174.3131; requeued 0; stopped_by_budget=True; cap_hit=False
+exit 3 (hard-opus-medium)
+## main-hard-sonnet-high
+ledger <work_dir>/runs: $3.3768 spent of the $450.0 cap (reserve $3.0)
+sonnet-high: 593 positions x 8 = 4744; 0 done; 4744 to do; spent so far $0.0000; budget $106.0
+sonnet-high: 100/4744 in 1.1 min, spent $1.2321, requeued 0
+sonnet-high: 200/4744 in 2.2 min, spent $2.4078, requeued 0
+sonnet-high: 300/4744 in 3.4 min, spent $3.7739, requeued 0
+sonnet-high: 400/4744 in 4.4 min, spent $5.1573, requeued 0
+sonnet-high: 500/4744 in 5.4 min, spent $6.3326, requeued 0
+sonnet-high: 600/4744 in 6.5 min, spent $7.4801, requeued 0
+sonnet-high: 700/4744 in 7.7 min, spent $8.9857, requeued 0
+sonnet-high: 800/4744 in 8.8 min, spent $10.2489, requeued 0
+sonnet-high: 900/4744 in 9.9 min, spent $11.5780, requeued 0
+sonnet-high: 1000/4744 in 10.9 min, spent $12.7608, requeued 0
+sonnet-high: 1100/4744 in 11.9 min, spent $13.9248, requeued 0
+sonnet-high: 1200/4744 in 12.9 min, spent $15.1362, requeued 0
+sonnet-high: 1300/4744 in 13.9 min, spent $16.3929, requeued 0
+sonnet-high: 1400/4744 in 14.8 min, spent $17.4646, requeued 0
+sonnet-high: 1500/4744 in 15.9 min, spent $18.6748, requeued 0
+sonnet-high: 1600/4744 in 16.9 min, spent $20.0586, requeued 0
+sonnet-high: 1700/4744 in 18.0 min, spent $21.3064, requeued 0
+sonnet-high: 1800/4744 in 18.9 min, spent $22.4985, requeued 0
+sonnet-high: 1900/4744 in 20.0 min, spent $23.8017, requeued 0
+sonnet-high: 2000/4744 in 20.9 min, spent $24.8862, requeued 0
+sonnet-high: 2100/4744 in 21.9 min, spent $26.0538, requeued 0
+sonnet-high: 2200/4744 in 23.0 min, spent $27.4498, requeued 0
+sonnet-high: 2300/4744 in 24.0 min, spent $28.6260, requeued 0
+sonnet-high: 2400/4744 in 25.0 min, spent $29.8409, requeued 0
+sonnet-high: 2500/4744 in 26.0 min, spent $31.0109, requeued 0
+sonnet-high: 2600/4744 in 27.2 min, spent $32.4630, requeued 0
+sonnet-high: 2700/4744 in 28.3 min, spent $33.8614, requeued 0
+sonnet-high: 2800/4744 in 29.4 min, spent $35.1858, requeued 0
+sonnet-high: 2900/4744 in 30.5 min, spent $36.5110, requeued 0
+sonnet-high: 3000/4744 in 31.5 min, spent $37.8352, requeued 0
+sonnet-high: 3100/4744 in 32.6 min, spent $39.1182, requeued 0
+sonnet-high: 3200/4744 in 33.7 min, spent $40.3611, requeued 0
+sonnet-high: 3300/4744 in 34.8 min, spent $41.6508, requeued 0
+sonnet-high: 3400/4744 in 35.8 min, spent $42.9213, requeued 0
+sonnet-high: 3500/4744 in 36.8 min, spent $44.1889, requeued 0
+sonnet-high: 3600/4744 in 37.8 min, spent $45.4415, requeued 0
+sonnet-high: 3700/4744 in 38.8 min, spent $46.6491, requeued 0
+sonnet-high: 3800/4744 in 39.9 min, spent $47.9504, requeued 0
+sonnet-high: 3900/4744 in 41.0 min, spent $49.2421, requeued 0
+sonnet-high: 4000/4744 in 42.0 min, spent $50.5891, requeued 0
+sonnet-high: 4100/4744 in 43.2 min, spent $51.9114, requeued 0
+sonnet-high: 4200/4744 in 44.1 min, spent $53.1488, requeued 0
+sonnet-high: 4300/4744 in 45.2 min, spent $54.4038, requeued 0
+sonnet-high: 4400/4744 in 46.3 min, spent $55.7893, requeued 0
+sonnet-high: 4500/4744 in 47.2 min, spent $56.8559, requeued 0
+sonnet-high: 4600/4744 in 48.3 min, spent $58.2139, requeued 0
+sonnet-high: 4700/4744 in 49.6 min, spent $59.7730, requeued 0
+sonnet-high: finished 4744 samples in 50.2 min; spent $60.4125; requeued 0; stopped_by_budget=False; cap_hit=False
+phase 2: 4744 phase-1 samples cost $60.4125 ($0.01273 each); budget $106.0; 426 extra positions -> 1019 in all
+ledger <work_dir>/runs: $260.0672 spent of the $450.0 cap (reserve $3.0)
+sonnet-high: 1019 positions x 8 = 8152; 4744 done; 3408 to do; spent so far $60.4125; budget $106.0
+sonnet-high: 100/3408 in 1.2 min, spent $61.6267, requeued 0
+sonnet-high: 200/3408 in 2.3 min, spent $63.0907, requeued 0
+sonnet-high: 300/3408 in 3.4 min, spent $64.3538, requeued 0
+sonnet-high: 400/3408 in 4.4 min, spent $65.6680, requeued 0
+sonnet-high: 500/3408 in 5.5 min, spent $66.9831, requeued 0
+sonnet-high: 600/3408 in 6.7 min, spent $68.3435, requeued 0
+sonnet-high: 700/3408 in 7.8 min, spent $69.6859, requeued 0
+sonnet-high: 800/3408 in 8.9 min, spent $71.0056, requeued 0
+sonnet-high: 900/3408 in 10.1 min, spent $72.4941, requeued 0
+sonnet-high: 1000/3408 in 11.2 min, spent $73.7792, requeued 0
+sonnet-high: 1100/3408 in 12.2 min, spent $75.0746, requeued 0
+sonnet-high: 1200/3408 in 13.3 min, spent $76.3678, requeued 0
+sonnet-high: 1300/3408 in 14.5 min, spent $77.8649, requeued 0
+sonnet-high: 1400/3408 in 15.5 min, spent $79.0960, requeued 0
+sonnet-high: 1500/3408 in 16.6 min, spent $80.3209, requeued 0
+sonnet-high: 1600/3408 in 17.9 min, spent $81.9498, requeued 0
+sonnet-high: 1700/3408 in 19.0 min, spent $83.4205, requeued 0
+sonnet-high: 1800/3408 in 20.2 min, spent $84.8126, requeued 0
+sonnet-high: 1900/3408 in 21.1 min, spent $85.9850, requeued 0
+sonnet-high: 2000/3408 in 22.3 min, spent $87.3634, requeued 0
+sonnet-high: 2100/3408 in 23.3 min, spent $88.6689, requeued 0
+sonnet-high: 2200/3408 in 24.4 min, spent $89.8486, requeued 0
+sonnet-high: 2300/3408 in 25.5 min, spent $91.2153, requeued 0
+sonnet-high: 2400/3408 in 26.7 min, spent $92.6109, requeued 0
+sonnet-high: 2500/3408 in 27.8 min, spent $93.9699, requeued 0
+sonnet-high: 2600/3408 in 28.8 min, spent $95.2841, requeued 0
+sonnet-high: 2700/3408 in 30.0 min, spent $96.6607, requeued 0
+sonnet-high: 2800/3408 in 31.4 min, spent $98.3569, requeued 0
+sonnet-high: 2900/3408 in 32.4 min, spent $99.6371, requeued 0
+sonnet-high: 3000/3408 in 33.6 min, spent $101.0779, requeued 0
+sonnet-high: 3100/3408 in 34.7 min, spent $102.4142, requeued 0
+sonnet-high: 3200/3408 in 35.8 min, spent $103.7436, requeued 0
+sonnet-high: 3300/3408 in 36.9 min, spent $105.0528, requeued 0
+BUDGET REACHED: $106.0030 >= $106.0; stopping
+sonnet-high: finished 3379 samples in 38.0 min; spent $106.3245; requeued 0; stopped_by_budget=True; cap_hit=False
+exit 3 (hard-sonnet-high)
+## main-hard-sonnet-low
+ledger <work_dir>/runs: $3.3768 spent of the $450.0 cap (reserve $3.0)
+sonnet-low: 593 positions x 8 = 4744; 0 done; 4744 to do; spent so far $0.0000; budget $66.0
+sonnet-low: 100/4744 in 0.6 min, spent $0.6897, requeued 0
+sonnet-low: 200/4744 in 1.1 min, spent $1.3967, requeued 0
+sonnet-low: 300/4744 in 1.7 min, spent $2.0479, requeued 0
+sonnet-low: 400/4744 in 2.2 min, spent $2.7000, requeued 0
+sonnet-low: 500/4744 in 2.9 min, spent $3.4798, requeued 0
+sonnet-low: 600/4744 in 3.4 min, spent $4.1322, requeued 0
+sonnet-low: 700/4744 in 4.1 min, spent $4.9328, requeued 0
+sonnet-low: 800/4744 in 4.6 min, spent $5.6033, requeued 0
+sonnet-low: 900/4744 in 5.2 min, spent $6.2903, requeued 0
+sonnet-low: 1000/4744 in 5.7 min, spent $6.9500, requeued 0
+sonnet-low: 1100/4744 in 6.2 min, spent $7.5595, requeued 0
+sonnet-low: 1200/4744 in 6.8 min, spent $8.1818, requeued 0
+sonnet-low: 1300/4744 in 7.3 min, spent $8.8524, requeued 0
+sonnet-low: 1400/4744 in 7.9 min, spent $9.5020, requeued 0
+sonnet-low: 1500/4744 in 8.4 min, spent $10.1549, requeued 0
+sonnet-low: 1600/4744 in 8.9 min, spent $10.8179, requeued 0
+sonnet-low: 1700/4744 in 9.5 min, spent $11.5699, requeued 0
+sonnet-low: 1800/4744 in 10.0 min, spent $12.2119, requeued 0
+sonnet-low: 1900/4744 in 10.6 min, spent $12.9134, requeued 0
+sonnet-low: 2000/4744 in 11.1 min, spent $13.5142, requeued 0
+sonnet-low: 2100/4744 in 11.6 min, spent $14.2076, requeued 0
+sonnet-low: 2200/4744 in 12.2 min, spent $14.8251, requeued 0
+sonnet-low: 2300/4744 in 12.7 min, spent $15.4768, requeued 0
+sonnet-low: 2400/4744 in 13.2 min, spent $16.1192, requeued 0
+sonnet-low: 2500/4744 in 13.7 min, spent $16.7862, requeued 0
+sonnet-low: 2600/4744 in 14.4 min, spent $17.5541, requeued 0
+sonnet-low: 2700/4744 in 15.0 min, spent $18.3103, requeued 0
+sonnet-low: 2800/4744 in 15.5 min, spent $18.9465, requeued 0
+sonnet-low: 2900/4744 in 16.0 min, spent $19.6284, requeued 0
+sonnet-low: 3000/4744 in 16.6 min, spent $20.2685, requeued 0
+sonnet-low: 3100/4744 in 17.1 min, spent $20.8803, requeued 0
+sonnet-low: 3200/4744 in 17.6 min, spent $21.5724, requeued 0
+sonnet-low: 3300/4744 in 18.2 min, spent $22.2481, requeued 0
+sonnet-low: 3400/4744 in 18.7 min, spent $22.8976, requeued 0
+sonnet-low: 3500/4744 in 19.2 min, spent $23.5653, requeued 0
+sonnet-low: 3600/4744 in 19.8 min, spent $24.2423, requeued 0
+sonnet-low: 3700/4744 in 20.3 min, spent $24.8648, requeued 0
+sonnet-low: 3800/4744 in 20.9 min, spent $25.5749, requeued 0
+sonnet-low: 3900/4744 in 21.5 min, spent $26.2647, requeued 0
+sonnet-low: 4000/4744 in 22.0 min, spent $26.9165, requeued 0
+sonnet-low: 4100/4744 in 22.6 min, spent $27.6204, requeued 0
+sonnet-low: 4200/4744 in 23.1 min, spent $28.2922, requeued 0
+sonnet-low: 4300/4744 in 23.6 min, spent $28.9501, requeued 0
+sonnet-low: 4400/4744 in 24.2 min, spent $29.6173, requeued 0
+sonnet-low: 4500/4744 in 24.7 min, spent $30.2341, requeued 0
+sonnet-low: 4600/4744 in 25.2 min, spent $30.9120, requeued 0
+sonnet-low: 4700/4744 in 25.8 min, spent $31.6186, requeued 0
+sonnet-low: finished 4744 samples in 26.1 min; spent $31.8972; requeued 0; stopped_by_budget=False; cap_hit=False
+phase 2: 4744 phase-1 samples cost $31.8972 ($0.00672 each); budget $66.0; 603 extra positions -> 1196 in all
+ledger <work_dir>/runs: $136.5680 spent of the $450.0 cap (reserve $3.0)
+sonnet-low: 1196 positions x 8 = 9568; 4744 done; 4824 to do; spent so far $31.8972; budget $66.0
+sonnet-low: 100/4824 in 0.6 min, spent $32.5355, requeued 0
+sonnet-low: 200/4824 in 1.1 min, spent $33.2479, requeued 0
+sonnet-low: 300/4824 in 1.7 min, spent $33.9313, requeued 0
+sonnet-low: 400/4824 in 2.2 min, spent $34.6064, requeued 0
+sonnet-low: 500/4824 in 2.8 min, spent $35.3043, requeued 0
+sonnet-low: 600/4824 in 3.3 min, spent $36.0291, requeued 0
+sonnet-low: 700/4824 in 3.9 min, spent $36.7041, requeued 0
+sonnet-low: 800/4824 in 4.4 min, spent $37.4242, requeued 0
+sonnet-low: 900/4824 in 5.0 min, spent $38.1828, requeued 0
+sonnet-low: 1000/4824 in 5.6 min, spent $38.8939, requeued 0
+sonnet-low: 1100/4824 in 6.1 min, spent $39.5715, requeued 0
+sonnet-low: 1200/4824 in 6.7 min, spent $40.2315, requeued 0
+sonnet-low: 1300/4824 in 7.2 min, spent $40.8908, requeued 0
+sonnet-low: 1400/4824 in 7.8 min, spent $41.5874, requeued 0
+sonnet-low: 1500/4824 in 8.4 min, spent $42.3117, requeued 0
+sonnet-low: 1600/4824 in 9.0 min, spent $43.0494, requeued 0
+sonnet-low: 1700/4824 in 9.5 min, spent $43.6991, requeued 0
+sonnet-low: 1800/4824 in 10.0 min, spent $44.3522, requeued 0
+sonnet-low: 1900/4824 in 10.6 min, spent $45.0132, requeued 0
+sonnet-low: 2000/4824 in 11.1 min, spent $45.6978, requeued 0
+sonnet-low: 2100/4824 in 11.7 min, spent $46.3922, requeued 0
+sonnet-low: 2200/4824 in 12.3 min, spent $47.1124, requeued 0
+sonnet-low: 2300/4824 in 12.9 min, spent $47.8208, requeued 0
+sonnet-low: 2400/4824 in 13.4 min, spent $48.4859, requeued 0
+sonnet-low: 2500/4824 in 14.0 min, spent $49.2391, requeued 0
+sonnet-low: 2600/4824 in 14.5 min, spent $49.8611, requeued 0
+sonnet-low: 2700/4824 in 15.1 min, spent $50.5365, requeued 0
+sonnet-low: 2800/4824 in 15.7 min, spent $51.2530, requeued 0
+sonnet-low: 2900/4824 in 16.2 min, spent $51.9297, requeued 0
+sonnet-low: 3000/4824 in 16.7 min, spent $52.6172, requeued 0
+sonnet-low: 3100/4824 in 17.3 min, spent $53.3423, requeued 0
+sonnet-low: 3200/4824 in 17.9 min, spent $54.0702, requeued 0
+sonnet-low: 3300/4824 in 18.5 min, spent $54.8020, requeued 0
+sonnet-low: 3400/4824 in 19.0 min, spent $55.4898, requeued 0
+sonnet-low: 3500/4824 in 19.5 min, spent $56.1543, requeued 0
+sonnet-low: 3600/4824 in 20.1 min, spent $56.8207, requeued 0
+sonnet-low: 3700/4824 in 20.6 min, spent $57.4856, requeued 0
+sonnet-low: 3800/4824 in 21.2 min, spent $58.2622, requeued 0
+sonnet-low: 3900/4824 in 21.8 min, spent $58.9890, requeued 0
+sonnet-low: 4000/4824 in 22.4 min, spent $59.7171, requeued 0
+sonnet-low: 4100/4824 in 23.0 min, spent $60.4507, requeued 0
+sonnet-low: 4200/4824 in 23.5 min, spent $61.1164, requeued 0
+sonnet-low: 4300/4824 in 24.1 min, spent $61.8820, requeued 0
+sonnet-low: 4400/4824 in 24.6 min, spent $62.5357, requeued 0
+sonnet-low: 4500/4824 in 25.2 min, spent $63.2931, requeued 0
+sonnet-low: 4600/4824 in 25.8 min, spent $64.0256, requeued 0
+sonnet-low: 4700/4824 in 26.4 min, spent $64.6927, requeued 0
+sonnet-low: 4800/4824 in 26.9 min, spent $65.3745, requeued 0
+sonnet-low: finished 4824 samples in 27.1 min; spent $65.5593; requeued 0; stopped_by_budget=False; cap_hit=False
+## main-natural-haiku-medium
+ledger <work_dir>/runs: $3.3768 spent of the $450.0 cap (reserve $3.0)
+haiku-medium: 1000 positions x 8 = 8000; 0 done; 8000 to do; spent so far $0.0000; budget $9.5
+haiku-medium: 100/8000 in 1.1 min, spent $0.0832, requeued 0
+haiku-medium: 200/8000 in 2.1 min, spent $0.1837, requeued 0
+haiku-medium: 300/8000 in 3.2 min, spent $0.2861, requeued 0
+haiku-medium: 400/8000 in 4.3 min, spent $0.3849, requeued 0
+haiku-medium: 500/8000 in 5.3 min, spent $0.4853, requeued 0
+haiku-medium: 600/8000 in 6.3 min, spent $0.5758, requeued 0
+haiku-medium: 700/8000 in 7.3 min, spent $0.6653, requeued 0
+haiku-medium: 800/8000 in 8.3 min, spent $0.7558, requeued 0
+haiku-medium: 900/8000 in 9.3 min, spent $0.8546, requeued 0
+haiku-medium: 1000/8000 in 10.4 min, spent $0.9477, requeued 0
+haiku-medium: 1100/8000 in 11.4 min, spent $1.0438, requeued 0
+haiku-medium: 1200/8000 in 12.5 min, spent $1.1357, requeued 0
+haiku-medium: 1300/8000 in 13.4 min, spent $1.2322, requeued 0
+haiku-medium: 1400/8000 in 14.4 min, spent $1.3202, requeued 0
+haiku-medium: 1500/8000 in 15.3 min, spent $1.4018, requeued 0
+haiku-medium: 1600/8000 in 16.4 min, spent $1.5062, requeued 0
+haiku-medium: 1700/8000 in 17.4 min, spent $1.5995, requeued 0
+haiku-medium: 1800/8000 in 18.4 min, spent $1.6971, requeued 0
+haiku-medium: 1900/8000 in 19.6 min, spent $1.8016, requeued 0
+haiku-medium: 2000/8000 in 20.5 min, spent $1.8945, requeued 0
+haiku-medium: 2100/8000 in 21.7 min, spent $2.0025, requeued 0
+haiku-medium: 2200/8000 in 22.6 min, spent $2.0952, requeued 0
+haiku-medium: 2300/8000 in 23.7 min, spent $2.1896, requeued 0
+haiku-medium: 2400/8000 in 24.7 min, spent $2.2923, requeued 0
+haiku-medium: 2500/8000 in 25.8 min, spent $2.3874, requeued 0
+haiku-medium: 2600/8000 in 26.9 min, spent $2.4893, requeued 0
+haiku-medium: 2700/8000 in 27.9 min, spent $2.5901, requeued 0
+haiku-medium: 2800/8000 in 28.9 min, spent $2.6805, requeued 0
+haiku-medium: 2900/8000 in 29.9 min, spent $2.7702, requeued 0
+haiku-medium: 3000/8000 in 30.9 min, spent $2.8659, requeued 0
+haiku-medium: 3100/8000 in 31.9 min, spent $2.9597, requeued 0
+haiku-medium: 3200/8000 in 33.0 min, spent $3.0625, requeued 0
+haiku-medium: 3300/8000 in 34.0 min, spent $3.1563, requeued 0
+haiku-medium: 3400/8000 in 35.1 min, spent $3.2579, requeued 0
+haiku-medium: 3500/8000 in 36.0 min, spent $3.3448, requeued 0
+haiku-medium: 3600/8000 in 37.1 min, spent $3.4452, requeued 0
+haiku-medium: 3700/8000 in 38.1 min, spent $3.5370, requeued 0
+haiku-medium: 3800/8000 in 39.1 min, spent $3.6361, requeued 0
+haiku-medium: 3900/8000 in 40.2 min, spent $3.7317, requeued 0
+haiku-medium: 4000/8000 in 41.2 min, spent $3.8320, requeued 0
+haiku-medium: 4100/8000 in 42.3 min, spent $3.9238, requeued 0
+haiku-medium: 4200/8000 in 43.3 min, spent $4.0214, requeued 0
+haiku-medium: 4300/8000 in 44.3 min, spent $4.1199, requeued 0
+haiku-medium: 4400/8000 in 45.4 min, spent $4.2223, requeued 0
+haiku-medium: 4500/8000 in 46.5 min, spent $4.3173, requeued 0
+haiku-medium: 4600/8000 in 47.5 min, spent $4.4170, requeued 0
+haiku-medium: 4700/8000 in 48.5 min, spent $4.5078, requeued 0
+haiku-medium: 4800/8000 in 49.5 min, spent $4.6069, requeued 0
+haiku-medium: 4900/8000 in 50.5 min, spent $4.6939, requeued 0
+haiku-medium: 5000/8000 in 51.4 min, spent $4.7842, requeued 0
+haiku-medium: 5100/8000 in 52.5 min, spent $4.8806, requeued 0
+haiku-medium: 5200/8000 in 53.5 min, spent $4.9774, requeued 0
+haiku-medium: 5300/8000 in 54.5 min, spent $5.0686, requeued 0
+haiku-medium: 5400/8000 in 55.6 min, spent $5.1674, requeued 0
+haiku-medium: 5500/8000 in 56.5 min, spent $5.2575, requeued 0
+haiku-medium: 5600/8000 in 57.6 min, spent $5.3553, requeued 0
+haiku-medium: 5700/8000 in 58.6 min, spent $5.4429, requeued 0
+haiku-medium: 5800/8000 in 59.6 min, spent $5.5424, requeued 0
+haiku-medium: 5900/8000 in 60.6 min, spent $5.6339, requeued 0
+haiku-medium: 6000/8000 in 61.7 min, spent $5.7303, requeued 0
+haiku-medium: 6100/8000 in 62.8 min, spent $5.8351, requeued 0
+haiku-medium: 6200/8000 in 63.9 min, spent $5.9410, requeued 0
+haiku-medium: 6300/8000 in 64.9 min, spent $6.0419, requeued 0
+haiku-medium: 6400/8000 in 66.0 min, spent $6.1402, requeued 0
+haiku-medium: 6500/8000 in 66.9 min, spent $6.2240, requeued 0
+haiku-medium: 6600/8000 in 67.9 min, spent $6.3117, requeued 0
+haiku-medium: 6700/8000 in 68.9 min, spent $6.4097, requeued 0
+haiku-medium: 6800/8000 in 70.0 min, spent $6.5092, requeued 0
+haiku-medium: 6900/8000 in 71.0 min, spent $6.6126, requeued 0
+haiku-medium: 7000/8000 in 72.1 min, spent $6.7145, requeued 0
+haiku-medium: 7100/8000 in 73.1 min, spent $6.8054, requeued 0
+haiku-medium: 7200/8000 in 74.1 min, spent $6.8951, requeued 0
+haiku-medium: 7300/8000 in 75.1 min, spent $6.9927, requeued 0
+haiku-medium: 7400/8000 in 76.1 min, spent $7.0799, requeued 0
+haiku-medium: 7500/8000 in 77.1 min, spent $7.1799, requeued 0
+haiku-medium: 7600/8000 in 78.1 min, spent $7.2710, requeued 0
+haiku-medium: 7700/8000 in 79.2 min, spent $7.3704, requeued 0
+haiku-medium: 7800/8000 in 80.2 min, spent $7.4636, requeued 0
+haiku-medium: 7900/8000 in 81.3 min, spent $7.5685, requeued 0
+haiku-medium: 8000/8000 in 82.5 min, spent $7.6676, requeued 0
+haiku-medium: finished 8000 samples in 82.5 min; spent $7.6676; requeued 0; stopped_by_budget=False; cap_hit=False
+## main-natural-luna-medium
+ledger <work_dir>/runs: $3.3768 spent of the $450.0 cap (reserve $3.0)
+luna-medium: 1000 positions x 8 = 8000; 0 done; 8000 to do; spent so far $0.0000; budget $5.5
+luna-medium: 100/8000 in 0.8 min, spent $0.0486, requeued 0
+luna-medium: 200/8000 in 1.7 min, spent $0.1156, requeued 0
+luna-medium: 300/8000 in 2.7 min, spent $0.1740, requeued 0
+luna-medium: 400/8000 in 3.5 min, spent $0.2373, requeued 0
+luna-medium: 500/8000 in 4.5 min, spent $0.3003, requeued 0
+luna-medium: 600/8000 in 5.3 min, spent $0.3584, requeued 0
+luna-medium: 700/8000 in 6.2 min, spent $0.4207, requeued 0
+luna-medium: 800/8000 in 7.0 min, spent $0.4797, requeued 0
+luna-medium: 900/8000 in 7.9 min, spent $0.5355, requeued 0
+luna-medium: 1000/8000 in 8.8 min, spent $0.5966, requeued 0
+luna-medium: 1100/8000 in 9.8 min, spent $0.6626, requeued 0
+luna-medium: 1200/8000 in 10.7 min, spent $0.7234, requeued 0
+luna-medium: 1300/8000 in 11.7 min, spent $0.7881, requeued 0
+luna-medium: 1400/8000 in 12.6 min, spent $0.8509, requeued 0
+luna-medium: 1500/8000 in 13.4 min, spent $0.9029, requeued 0
+luna-medium: 1600/8000 in 14.4 min, spent $0.9682, requeued 0
+luna-medium: 1700/8000 in 15.2 min, spent $1.0240, requeued 0
+luna-medium: 1800/8000 in 16.1 min, spent $1.0872, requeued 0
+luna-medium: 1900/8000 in 17.1 min, spent $1.1569, requeued 0
+luna-medium: 2000/8000 in 18.1 min, spent $1.2162, requeued 0
+luna-medium: 2100/8000 in 19.0 min, spent $1.2782, requeued 0
+luna-medium: 2200/8000 in 20.0 min, spent $1.3484, requeued 0
+luna-medium: 2300/8000 in 20.9 min, spent $1.4126, requeued 0
+luna-medium: 2400/8000 in 21.8 min, spent $1.4678, requeued 0
+luna-medium: 2500/8000 in 22.7 min, spent $1.5350, requeued 0
+luna-medium: 2600/8000 in 23.5 min, spent $1.5954, requeued 0
+luna-medium: 2700/8000 in 24.5 min, spent $1.6618, requeued 0
+luna-medium: 2800/8000 in 25.3 min, spent $1.7258, requeued 0
+luna-medium: 2900/8000 in 26.1 min, spent $1.7860, requeued 0
+luna-medium: 3000/8000 in 27.0 min, spent $1.8511, requeued 0
+luna-medium: 3100/8000 in 27.8 min, spent $1.9038, requeued 0
+luna-medium: 3200/8000 in 28.7 min, spent $1.9644, requeued 0
+luna-medium: 3300/8000 in 29.5 min, spent $2.0258, requeued 0
+luna-medium: 3400/8000 in 30.4 min, spent $2.0840, requeued 0
+luna-medium: 3500/8000 in 31.2 min, spent $2.1388, requeued 0
+luna-medium: 3600/8000 in 32.1 min, spent $2.2029, requeued 0
+luna-medium: 3700/8000 in 32.9 min, spent $2.2615, requeued 0
+luna-medium: 3800/8000 in 33.7 min, spent $2.3170, requeued 0
+luna-medium: 3900/8000 in 34.6 min, spent $2.3764, requeued 0
+luna-medium: 4000/8000 in 35.5 min, spent $2.4417, requeued 0
+luna-medium: 4100/8000 in 36.2 min, spent $2.4937, requeued 0
+luna-medium: 4200/8000 in 37.2 min, spent $2.5587, requeued 0
+luna-medium: 4300/8000 in 38.2 min, spent $2.6347, requeued 0
+luna-medium: 4400/8000 in 39.2 min, spent $2.7042, requeued 0
+luna-medium: 4500/8000 in 40.2 min, spent $2.7649, requeued 0
+luna-medium: 4600/8000 in 41.1 min, spent $2.8244, requeued 0
+luna-medium: 4700/8000 in 41.9 min, spent $2.8793, requeued 0
+luna-medium: 4800/8000 in 42.7 min, spent $2.9382, requeued 0
+luna-medium: 4900/8000 in 43.6 min, spent $2.9989, requeued 0
+luna-medium: 5000/8000 in 44.5 min, spent $3.0590, requeued 0
+luna-medium: 5100/8000 in 45.3 min, spent $3.1245, requeued 0
+luna-medium: 5200/8000 in 46.2 min, spent $3.1884, requeued 0
+luna-medium: 5300/8000 in 47.0 min, spent $3.2450, requeued 0
+luna-medium: 5400/8000 in 47.8 min, spent $3.3053, requeued 0
+luna-medium: 5500/8000 in 48.5 min, spent $3.3570, requeued 0
+luna-medium: 5600/8000 in 49.4 min, spent $3.4144, requeued 0
+luna-medium: 5700/8000 in 50.1 min, spent $3.4697, requeued 0
+luna-medium: 5800/8000 in 51.0 min, spent $3.5310, requeued 0
+luna-medium: 5900/8000 in 51.8 min, spent $3.5861, requeued 0
+luna-medium: 6000/8000 in 52.5 min, spent $3.6385, requeued 0
+luna-medium: 6100/8000 in 53.3 min, spent $3.6940, requeued 0
+luna-medium: 6200/8000 in 54.2 min, spent $3.7538, requeued 0
+luna-medium: 6300/8000 in 55.2 min, spent $3.8240, requeued 0
+luna-medium: 6400/8000 in 56.0 min, spent $3.8866, requeued 0
+luna-medium: 6500/8000 in 56.8 min, spent $3.9434, requeued 0
+luna-medium: 6600/8000 in 57.6 min, spent $4.0001, requeued 0
+luna-medium: 6700/8000 in 58.6 min, spent $4.0663, requeued 0
+luna-medium: 6800/8000 in 59.4 min, spent $4.1314, requeued 0
+luna-medium: 6900/8000 in 60.2 min, spent $4.1819, requeued 0
+luna-medium: 7000/8000 in 61.1 min, spent $4.2486, requeued 0
+luna-medium: 7100/8000 in 62.0 min, spent $4.3159, requeued 0
+luna-medium: 7200/8000 in 62.8 min, spent $4.3678, requeued 0
+luna-medium: 7300/8000 in 63.6 min, spent $4.4280, requeued 0
+luna-medium: 7400/8000 in 64.5 min, spent $4.4855, requeued 0
+luna-medium: 7500/8000 in 65.4 min, spent $4.5468, requeued 0
+luna-medium: 7600/8000 in 66.2 min, spent $4.6074, requeued 0
+luna-medium: 7700/8000 in 67.0 min, spent $4.6658, requeued 0
+luna-medium: 7800/8000 in 68.0 min, spent $4.7333, requeued 0
+luna-medium: 7900/8000 in 69.0 min, spent $4.7969, requeued 0
+luna-medium: 8000/8000 in 70.2 min, spent $4.8691, requeued 0
+luna-medium: finished 8000 samples in 70.2 min; spent $4.8691; requeued 0; stopped_by_budget=False; cap_hit=False
