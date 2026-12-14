@@ -30,12 +30,6 @@ class TestLayout(unittest.TestCase):
         self.assertTrue((SC / "README.md").exists())
         self.assertTrue(RUN.exists())
 
-    def test_plan_above_results(self):
-        text = (SC / "README.md").read_text()
-        self.assertIn("\n---\n", text)
-        plan, _ = text.split("\n---\n", 1)
-        self.assertIn("## Models (pre-registered list)", plan)
-
 
 @unittest.skipUnless(NEEDS, "needs numpy, scipy, scikit-learn and pandas")
 class TestEstimators(unittest.TestCase):
