@@ -1,6 +1,7 @@
 # gambit-data
 
 Run recordings for the Observability Gambit talk (Open Source Summit Japan, 7 Dec 2026).
+Talk recording: [The Observability Gambit: Can Traces Predict When an LLM Blunders?](https://www.youtube.com/watch?v=jLAEidpfwxE).
 Code lives in the public repo sonalgaud12/Observability-Gambit; this repo holds only run data.
 
 **For the dataset itself, use the Hugging Face dataset: it is the canonical download and the one to cite.** It holds the `moves`, `games` and `positions` of the 14 real-1, real-2 and real-3 settings: <https://huggingface.co/datasets/nicolevdh/observability-gambit> (release `hf-v1`). This repo holds the raw recordings it was built from, and the analysis.
