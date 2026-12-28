@@ -59,6 +59,7 @@ The dataset was built to test one question: **can an agent's observability signa
 - **Code that produced the data:** https://github.com/sonalgaud12/Observability-Gambit (the Go harness `gambit`)
 - **Raw recordings and analysis:** https://github.com/nicolevanderhoeven/gambit-data
 - **Talk:** *Observability Gambit*, Open Source Summit Japan, 7 December 2026
+- **Findings:** [The Observability Gambit: Telemetry, Difficulty and Evaluation as Predictors of LLM Chess Blunders](https://nicolevanderhoeven.com/blog/20261228-the-observability-gambit-telemetry-difficulty-and-evaluation-as-predictors-of-llm-chess-blunders/)
 
 ### What is in it
 
